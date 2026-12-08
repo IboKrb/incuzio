@@ -1,0 +1,10 @@
+{
+  "name": "incuzio",
+  "version": "0.3.0",
+  "description": "Works with your project's Incuzio board: briefing at the start, file → building block lookup, work marks, code map, playable flows, project map and a report back at the end.",
+  "author": { "name": "Incuzio" },
+  "homepage": "https://incuzio.com",
+  "repository": "https://github.com/IboKrb/incuzio",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "keywords": ["incuzio", "planning", "board", "project-map", "mcp"]
+}

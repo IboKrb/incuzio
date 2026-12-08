@@ -1,0 +1,102 @@
+{
+  "title": "Reports",
+  "intro": "Snapshots of your sprints, weeks and project – saved as they were, ready to pass on.",
+  "new": "New report",
+  "partFailed": "Couldn't load the reports. Reload the page to try again.",
+  "kind": {
+    "sprint": "Sprint report",
+    "weekly": "Weekly status",
+    "project": "Project status"
+  },
+  "kindHint": {
+    "sprint": "Plan against result for one sprint: what got done, what is still open, what changed along the way, plus the burndown.",
+    "weekly": "One week from Monday to Sunday: done, started, overdue and due next, plus decisions and activity.",
+    "project": "The whole project right now: sprints, milestones, tasks, goals, decisions and building blocks."
+  },
+  "filter": {
+    "aria": "Show reports of one kind",
+    "all": "All",
+    "sprint": "Sprint",
+    "weekly": "Week",
+    "project": "Project"
+  },
+  "list": {
+    "by": "by {{name}}",
+    "ai": "AI",
+    "aiHint": "Created by an AI agent",
+    "hasNote": "with conclusion",
+    "range": "{{from}} – {{to}}",
+    "options": "Options for “{{title}}”",
+    "more": "Load older",
+    "loadingMore": "Loading…",
+    "none": "No reports of this kind."
+  },
+  "empty": {
+    "title": "No reports yet",
+    "text": "A report freezes the numbers of a sprint, a week or the whole project – to read later, with your conclusion, and to pass on as Markdown or PDF.",
+    "action": "Create first report",
+    "agents": "AIs create reports with incuzio_create_report and add their conclusion with incuzio_update_report."
+  },
+  "create": {
+    "title": "New report",
+    "kind": "Kind",
+    "sprint": "Sprint",
+    "sprintOption": "{{name}} ({{status}})",
+    "noSprints": "This team has no sprints yet. Plan one on the task board first.",
+    "week": "Week",
+    "weekOption": {
+      "current": "This week",
+      "last": "Last week",
+      "pick": "Other…"
+    },
+    "weekDay": "Any day of that week",
+    "range": "{{from}} – {{to}}",
+    "project": "The report captures the whole project as it is right now.",
+    "titleLabel": "Title (optional)",
+    "noteLabel": "Conclusion (optional)",
+    "notePlaceholder": "What went well, what didn't, what comes next – Markdown works.",
+    "submit": "Create report",
+    "creating": "Creating…",
+    "saved": "Report saved"
+  },
+  "view": {
+    "back": "All reports",
+    "asOf": "As of {{date}}",
+    "by": "by {{name}}",
+    "markdown": "Markdown",
+    "pdf": "PDF",
+    "downloadAria": "Download as {{format}}",
+    "saved": "Saved {{name}}",
+    "failed": "Couldn't download the report.",
+    "again": "Create again with current numbers",
+    "againHint": "Creates a new report with the same settings – this one stays as it is.",
+    "againDone": "New report with current numbers saved",
+    "more": "More actions",
+    "rename": "Rename",
+    "renameTitle": "Rename report",
+    "renameLabel": "Title",
+    "renameHint": "Leave empty to use the automatic title.",
+    "renamed": "Report renamed",
+    "delete": "Delete",
+    "deleteTitle": "Delete report?",
+    "deleteText": "“{{title}}” will be deleted for good. Downloaded files are not affected.",
+    "deleted": "Report deleted",
+    "notFound": "This report doesn't exist (anymore).",
+    "loadFailed": "Couldn't load the report.",
+    "caveats": "Good to know",
+    "graphLink": "Show in the knowledge graph"
+  },
+  "note": {
+    "title": "Conclusion",
+    "empty": "No conclusion yet. Write one – or let an AI add it via incuzio_update_report.",
+    "write": "Write conclusion",
+    "edit": "Edit",
+    "label": "Conclusion (Markdown)",
+    "hint": "Ctrl+Enter saves · Esc cancels",
+    "hintMac": "⌘+Enter saves · Esc cancels",
+    "by": "Conclusion by {{name}} · {{date}}",
+    "count": "{{n}} / {{max}}",
+    "saved": "Conclusion saved",
+    "removed": "Conclusion removed"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "range": {
+    "today": "Today",
+    "yesterday": "Since yesterday",
+    "week": "7 days"
+  },
+  "op": {
+    "created": "created",
+    "changed": "changed",
+    "deleted": "deleted"
+  },
+  "status": {
+    "open": "open",
+    "accepted": "accepted",
+    "reverted": "reverted",
+    "mixed": "partly done"
+  },
+  "failed": "That didn't work",
+  "loadFailed": "Couldn't load the overview",
+  "proposal": {
+    "suggests": "suggests",
+    "meta": "{{ago}} · Board <board>{{name}}</board>",
+    "accepted": "accepted",
+    "rejected": "rejected",
+    "acceptedBy": "accepted by {{name}}",
+    "rejectedBy": "rejected by {{name}}",
+    "accept": "Accept",
+    "reject": "Reject",
+    "rejectTitle": "Reject this proposal?",
+    "rejectText": "Nothing will change. The AI learns in its briefing that the proposal was rejected.",
+    "acceptedToast_one": "Accepted – {{count}} change made and marked as verified. Anything deleted is in the trash.",
+    "acceptedToast_other": "Accepted – {{count}} changes made and marked as verified. Anything deleted is in the trash.",
+    "rejectedToast": "Proposal rejected – nothing changed"
+  },
+  "proposals": {
+    "title": "Proposals",
+    "open": "{{n}} open",
+    "none": "No open proposals.",
+    "decided": "Decided proposals ({{n}})"
+  },
+  "changes": {
+    "title": "Changes",
+    "range": "Time range",
+    "acceptAll": "Accept all ({{n}})",
+    "revertAll": "Revert all",
+    "none": "No AI changed anything in this period."
+  },
+  "batch": {
+    "board": "Board",
+    "acceptHint": "Accept – marks it as verified",
+    "accept": "Accept",
+    "revert": "Revert",
+    "collapse": "Collapse",
+    "details": "Details",
+    "show": "show",
+    "tasks": "Tasks"
+  },
+  "accepted_one": "{{count}} change accepted and marked as verified",
+  "accepted_other": "{{count}} changes accepted and marked as verified",
+  "nothingOpen": "Nothing left open",
+  "revert": {
+    "titleBatch": "Revert these changes?",
+    "titleAll": "Revert all open AI changes?",
+    "text": "The previous state comes back, and whatever the AI created goes to the trash. Anything someone else changed afterwards stays as it is, and you'll be told about it.",
+    "confirm": "Revert",
+    "done": "{{reverted}} reverted",
+    "doneSkipped": "{{reverted}} reverted, {{skipped}} skipped"
+  },
+  "skipped": {
+    "title": "Not reverted because something changed afterwards:",
+    "item": "“{{name}}” – {{reason}}",
+    "hide": "Hide"
+  }
+}

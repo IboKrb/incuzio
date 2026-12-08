@@ -1,0 +1,280 @@
+{
+  "type": {
+    "note": "Notiz",
+    "text": "Text",
+    "image": "Bild",
+    "video": "Video",
+    "file": "Datei",
+    "link": "Link",
+    "embed": "Einbettung",
+    "shape": "Form",
+    "line": "Pfeil / Linie",
+    "draw": "Zeichnung",
+    "frame": "Rahmen",
+    "checklist": "Checkliste",
+    "entity": "Tabelle"
+  },
+  "note": {
+    "placeholder": "Notiz …"
+  },
+  "text": {
+    "placeholder": "Text …"
+  },
+  "image": {
+    "unavailable": "Bild nicht verfügbar"
+  },
+  "video": {
+    "play": "Abspielen"
+  },
+  "file": {
+    "fallbackName": "Datei",
+    "fallbackExt": "DATEI"
+  },
+  "link": {
+    "fallbackSite": "Link",
+    "openInNewTab": "In neuem Tab öffnen",
+    "open": "Link öffnen"
+  },
+  "embed": {
+    "openInNewTab": "Im neuen Tab öffnen",
+    "hint": "Doppelklick zum Bedienen",
+    "load": "{{provider}} laden",
+    "loadAsk": "{{provider}} laden …",
+    "askTitle": "{{provider}} laden?",
+    "consent": "Lädt erst nach deinem Klick. {{provider}} erhält dann Daten wie deine IP-Adresse und kann Cookies setzen. Die Daten können in die USA gehen, wo Behörden darauf zugreifen können und du weniger Rechtsschutz hast als in der EU.",
+    "privacy": "Datenschutzerklärung"
+  },
+  "entity": {
+    "placeholder": "Tabelle",
+    "keyHint": "Schlüssel: Klick wechselt zwischen PK, FK, beidem und keinem",
+    "pkFk": "Primär- und Fremdschlüssel",
+    "pk": "Primärschlüssel",
+    "fk": "Fremdschlüssel",
+    "fkRef": "Fremdschlüssel → {{ref}}",
+    "fieldPlaceholder": "feld",
+    "typePlaceholder": "TYP",
+    "removeField": "Feld entfernen",
+    "noFields": "Noch keine Felder",
+    "addField": "Feld"
+  },
+  "frame": {
+    "placeholder": "Rahmen"
+  },
+  "checklist": {
+    "placeholder": "Checkliste",
+    "entry": "Eintrag",
+    "entryPlaceholder": "Eintrag …",
+    "removeEntry": "Eintrag entfernen",
+    "addEntry": "Eintrag"
+  },
+  "badge": {
+    "ai": "Von einer KI geschrieben oder geändert – noch nicht geprüft (Details: „Als geprüft markieren“)",
+    "old_one": "Lange nicht geprüft (über {{count}} Tag) – stimmt das noch? Details: „Erneut prüfen“",
+    "old_other": "Lange nicht geprüft (über {{count}} Tage) – stimmt das noch? Details: „Erneut prüfen“",
+    "openDetails": "Details und Thread öffnen"
+  },
+  "origin": {
+    "createdBy": "Angelegt von <b>{{name}}</b>",
+    "createdByWithClaude": "Angelegt von <b>{{name}}</b> mit Claude im Chat",
+    "createdByWithAi": "Angelegt von <b>{{name}}</b> mit der eigenen KI",
+    "createdByClaude": "Angelegt von <b>Claude</b> im Chat",
+    "createdByApi": "Angelegt von einer <b>KI über die API</b>",
+    "changedBy": "Zuletzt geändert von <b>{{name}}</b>, {{ago}}",
+    "verifiedBy": "Geprüft von <b>{{name}}</b> am {{date}}",
+    "changedSince": "– seitdem geändert",
+    "aiUnverified": "Von einer KI – noch nicht geprüft",
+    "old_one": "Lange nicht geprüft (über {{count}} Tag) – stimmt das noch?",
+    "old_other": "Lange nicht geprüft (über {{count}} Tage) – stimmt das noch?",
+    "verifyHint": "Bestätigen, dass der Inhalt stimmt – sichtbar für alle und für KIs",
+    "reverify": "Erneut prüfen",
+    "markVerified": "Als geprüft markieren",
+    "unverify": "Prüfung zurücknehmen"
+  },
+  "prop": {
+    "requiredMissing": "· Pflichtfeld fehlt",
+    "codePlaceholder": "z. B. server/ws.ts oder src/board/store.ts:120",
+    "codePlaceholderRepos": "z. B. server/ws.ts · bei mehreren Repos: api:server/ws.ts"
+  },
+  "kind": {
+    "connectionType": "Verbindungs-Art",
+    "none": "Keine",
+    "kindAndFields": "Art und Felder",
+    "kind": "Art",
+    "noKind": "Keine Art",
+    "status": "Status"
+  },
+  "roleMenu": {
+    "kind": "Art",
+    "connectionType": "Verbindungs-Art",
+    "currentKind": "Art: {{name}}",
+    "currentConnectionType": "Verbindungs-Art: {{name}}",
+    "pickKind": "Art wählen (Struktur des Teams)",
+    "pickConnectionType": "Verbindungs-Art wählen (Struktur des Teams)",
+    "noKind": "Keine Art",
+    "noConnectionType": "Keine Verbindungs-Art"
+  },
+  "details": {
+    "aria": "Details",
+    "untitled": "Ohne Titel",
+    "viewLarge": "Groß ansehen",
+    "caption": "Beschriftung",
+    "title": "Titel",
+    "titlePlaceholderImage": "z. B. Entwurf Startseite",
+    "titlePlaceholderLine": "z. B. ja, nein, HTTPS",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Worum geht es hier? Was ist daran wichtig?",
+    "link": "Link",
+    "linkedTasks": "Verknüpfte Aufgaben",
+    "unlinkTask": "Verknüpfung lösen",
+    "taskTitlePlaceholder": "Titel der Aufgabe",
+    "linkExisting": "Bestehende Aufgabe verknüpfen",
+    "linkTaskOption": "Aufgabe verknüpfen …",
+    "newTask": "Neu",
+    "thread": "Thread",
+    "noComments": "Noch keine Kommentare. Schreib dazu, was dir an diesem Element wichtig ist.",
+    "deleteComment": "Kommentar löschen",
+    "commentPlaceholder": "Kommentar schreiben … (Enter sendet)",
+    "send": "Senden",
+    "commentFailed": "Kommentar konnte nicht gesendet werden",
+    "deleteFailed": "Löschen fehlgeschlagen",
+    "linkFailed": "Verknüpfen fehlgeschlagen",
+    "unlinkFailed": "Lösen fehlgeschlagen",
+    "taskCreated": "Aufgabe angelegt und verknüpft",
+    "taskCreateFailed": "Aufgabe konnte nicht angelegt werden",
+    "showInGraph": "Im Wissensgraphen zeigen"
+  },
+  "taskStatus": {
+    "backlog": "Backlog",
+    "todo": "To-do",
+    "doing": "In Arbeit",
+    "review": "Review",
+    "done": "Fertig"
+  },
+  "outline": {
+    "title": "Ebenen",
+    "group": "Gruppe",
+    "rowHint": "Klick: hinfliegen",
+    "rowHintGroup": "Klick: hinfliegen · Doppelklick: umbenennen",
+    "collapse": "Zuklappen",
+    "expand": "Aufklappen",
+    "collapseAll": "Alle zuklappen",
+    "expandAll": "Alle aufklappen",
+    "searchPlaceholder": "Suchen …",
+    "searchAria": "Elemente suchen",
+    "legendAria": "Arten auf diesem Board",
+    "noResults": "Nichts gefunden.",
+    "empty": "Noch keine Elemente in diesem Bereich."
+  },
+  "marks": {
+    "minutes_one": "{{count}} Minute",
+    "minutes_other": "{{count}} Minuten",
+    "hours_one": "{{count}} Stunde",
+    "hours_other": "{{count}} Stunden",
+    "tip": "{{actor}} arbeitet hier: {{note}} (bis {{time}} Uhr)",
+    "item": "Element",
+    "failed": "Das hat nicht geklappt",
+    "quoted": "„{{name}}“",
+    "wholeBoard": "ganzer Bereich",
+    "until": "bis {{time}} Uhr",
+    "endAria": "Markierung beenden",
+    "end": "Beenden",
+    "removeAsAdmin": "Entfernen (als Admin)",
+    "marked": "Markiert – alle sehen jetzt, dass du hier arbeitest",
+    "markFailed": "Markieren hat nicht geklappt",
+    "notePlaceholder": "Woran arbeitest du? z. B. Login-Ablauf umbauen",
+    "noteAria": "Woran du arbeitest",
+    "durationAria": "Wie lange",
+    "mark": "Markieren",
+    "workHereHint": "Zeigt allen – auch KIs –, dass du hier gerade arbeitest. Läuft von selbst ab.",
+    "workHere": "Hier arbeite ich gerade",
+    "whoAria": "Wer arbeitet hier gerade?",
+    "activeTip": "Hier wird gerade gearbeitet ({{n}})",
+    "markTip": "Hier arbeite ich gerade – markieren",
+    "modalTitle": "Hier wird gerade gearbeitet",
+    "intro": "Markierungen zeigen allen – Menschen und KIs –, wer gerade woran arbeitet. Sie sind keine Sperre und laufen von selbst ab. Einen einzelnen Rahmen markierst du in seiner Detail-Leiste.",
+    "none": "Gerade hat hier niemand etwas markiert.",
+    "markBoard": "Den ganzen Bereich markieren"
+  },
+  "code": {
+    "head": "Code",
+    "changed_one": "Code seit Prüfung geändert: {{count}} Commit ({{files}}). Stimmt die Beschreibung noch?",
+    "changed_other": "Code seit Prüfung geändert: {{count}} Commits ({{files}}). Stimmt die Beschreibung noch?",
+    "openOnGithub": "Auf GitHub öffnen",
+    "missingHint": "Im Hauptzweig des Repos gibt es diesen Pfad nicht (mehr).",
+    "outdated": "veraltet",
+    "explainHint": "Claude liest den Code und entwirft eine Erklärung für die Beschreibung. Du schickst die Frage selbst ab und prüfst das Ergebnis.",
+    "explain": "Erklärung entwerfen lassen",
+    "cardFolder": "Ordner",
+    "cardLines": "Zeilen {{range}}",
+    "cardAdded": "„{{name}}“ liegt als Code-Karte auf dem Board",
+    "repoTip": "Repo {{repo}}",
+    "missingHintRepo": "Im Hauptzweig von {{repo}} gibt es diesen Pfad nicht (mehr).",
+    "ambiguous": "mehrdeutig",
+    "ambiguousHint": "Den Pfad gibt es in {{repos}}. Gemeint ist zurzeit {{repo}}.",
+    "pinTo": "{{alias}} festlegen",
+    "pinned": "Der Verweis zeigt jetzt fest auf {{alias}}.",
+    "pinFailed": "Der Verweis konnte nicht geändert werden.",
+    "unknownRepo": "Repo „{{repo}}“ ist nicht verbunden – gesucht wird in allen.",
+    "ambiguousRepo": "„{{repo}}“ passt auf mehrere Repos – nimm stattdessen den Kurznamen, z. B. {{example}}"
+  },
+  "repo": {
+    "title": "Code",
+    "treeFailed": "Die Dateiliste konnte nicht geladen werden.",
+    "fileFailed": "Die Datei konnte nicht geladen werden",
+    "noRepo": "Die GitHub App hat noch kein Repo freigegeben.",
+    "repoAria": "Repo",
+    "branchAria": "Branch",
+    "defaultBranch": "{{name}} (Hauptzweig)",
+    "searchPlaceholder": "Datei suchen …",
+    "searchAria": "Datei suchen",
+    "searchAll": "in allen Repos",
+    "addFolderHint": "Diesen Ordner als Karte aufs Board legen",
+    "card": "Karte",
+    "noMatch": "Keine Datei mit diesem Namen.",
+    "emptyDir": "Leer.",
+    "truncated": "Sehr großes Repo: GitHub liefert nicht alle Dateien.",
+    "secretsHidden": "<code>.env</code>, Schlüssel und Zugangsdaten werden nie angezeigt.",
+    "hint": "Wähl links eine Datei. Mit „Als Karte aufs Board“ entsteht ein Verweis, der merkt, wenn die Datei verschwindet. Für einen Ausschnitt: Zeilennummer anklicken, mit Umschalt-Klick bis zur letzten Zeile.",
+    "addAsCard": "Als Karte aufs Board",
+    "linesAsCard": "Zeilen {{range}} als Karte",
+    "binary": "Binärdatei ({{size}}) – wird nicht angezeigt.",
+    "lineHint": "Klick: Zeile wählen. Umschalt-Klick: bis hierher.",
+    "fileTruncated": "Die Datei ist sehr groß, zu sehen ist nur der Anfang.",
+    "buttonAria": "Code ansehen",
+    "buttonTip": "Code aus dem verbundenen Repo"
+  },
+  "er": {
+    "defaultTable": "tabelle",
+    "defaultField": "feld",
+    "newFieldName": "feld_{{n}}",
+    "nmNoForeignKey": "Bei n:m gibt es keinen einzelnen Fremdschlüssel – leg eine Zwischentabelle an.",
+    "foreignKeyAdded": "Fremdschlüssel {{field}} → {{ref}} angelegt.",
+    "junctionAdded": "Zwischentabelle „{{name}}“ angelegt – n:m ist jetzt zweimal 1:n.",
+    "noTables": "Hier gibt es keine Tabellen.",
+    "sqlCopied_one": "SQL für die Tabelle kopiert.",
+    "sqlCopied_other": "SQL für {{count}} Tabellen kopiert.",
+    "copyFailed": "Kopieren hat nicht geklappt – der Browser hat die Zwischenablage gesperrt.",
+    "noSql": "Kein SQL erkannt.",
+    "tableCount_one": "{{count}} Tabelle",
+    "tableCount_other": "{{count}} Tabellen",
+    "relationCount_one": "{{count}} Beziehung",
+    "relationCount_other": "{{count}} Beziehungen",
+    "imported": "{{tables}} und {{relations}} aus SQL angelegt.",
+    "importedWithHint": "{{tables}} und {{relations}} aus SQL angelegt – Hinweis: {{hint}}."
+  },
+  "card": {
+    "one": "genau 1",
+    "zeroOne": "0 oder 1",
+    "oneMany": "1 oder mehr",
+    "zeroMany": "0 oder mehr",
+    "many": "viele"
+  },
+  "sqlIssue": {
+    "duplicateTable": "Tabelle „{{table}}“ kommt doppelt vor – die zweite wurde übersprungen.",
+    "unknownRef": "{{column}} verweist auf „{{target}}“, die es im SQL nicht gibt.",
+    "noCreateTable": "Keine Anweisung „CREATE TABLE …“ gefunden."
+  },
+  "sql": {
+    "manyToManyNote": "n:m zwischen {{a}} und {{b}}: braucht eine Zwischentabelle"
+  }
+}

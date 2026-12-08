@@ -1,0 +1,36 @@
+{
+  "title": "Decisions",
+  "intro": "What was decided and why – otherwise the “why” is the first thing to get lost. Here are all decisions from all boards, together with what they affect.",
+  "loadFailed": "Couldn't load the decisions.",
+  "emptyTitle": "No decisions recorded yet",
+  "emptyHasKind": "Add an item on a board and give it the item type “Decision” – with a state (open, decided, rejected) and a reason. Draw an arrow to the building block it affects. Then it shows up here, and AIs get it in the briefing and with every affected file.",
+  "emptyNoKind": "This team's structure has no “Decision” item type. An admin can add it from a template under “Settings → Structure”.",
+  "stateAria": "Status",
+  "filter": {
+    "all": "All",
+    "open": "Open",
+    "decided": "Decided",
+    "rejected": "Rejected"
+  },
+  "state": {
+    "open": "open",
+    "decided": "decided",
+    "rejected": "rejected",
+    "none": "no status"
+  },
+  "searchPlaceholder": "Search – also by file or building block",
+  "searchAria": "Search decisions",
+  "noMatch": "No decision matches this selection.",
+  "showOnBoard": "Show on board",
+  "reason": "Reason:",
+  "noReason": "No reason entered yet.",
+  "affects": "Affects:",
+  "relatedTitle": "{{kind}} “{{name}}”",
+  "board": "Board {{name}}",
+  "check": {
+    "verified": "verified",
+    "unverifiedAi": "unverified (AI)",
+    "changedSinceCheck": "changed since verified",
+    "checkOutdated": "verification outdated"
+  }
+}

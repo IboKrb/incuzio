@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "incuzio": {
+      "type": "http",
+      "url": "${INCUZIO_URL:-https://app.incuzio.com}/mcp"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+/* ───────── Berichte: Liste, Dialog „Neuer Bericht“, Ansicht ───────── */
+/* Kacheln und Tabellen kommen aus stats.css (.sx-tile, .sx-tiles, .sx-table) – hier nur, was Berichte anders brauchen. */
+.page.rp-page { max-width: 1080px; }
+
+/* ── Liste ── */
+.rp-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.rp-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.rp-row { position: relative; display: flex; align-items: center; gap: 14px; padding: 12px 10px 12px 14px; transition: border-color 0.12s, background 0.12s; }
+.rp-row:hover { border-color: var(--line-strong); }
+.rp-row:focus-within { border-color: var(--accent-line); }
+.rp-row-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.rp-row-title { font-size: 15px; font-weight: 620; color: var(--text); line-height: 1.3; overflow-wrap: anywhere; }
+.rp-row-title:focus-visible { outline: none; }
+/* Statt am Titel liegt der Fokusring um die ganze Karte – sie ist ohnehin vollständig klickbar */
+.rp-row:has(.rp-row-title:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Die ganze Karte ist der Link (der Titel bleibt der eigentliche Link für Tastatur und Screenreader) */
+.rp-row-title::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.rp-row:hover .rp-row-title { color: var(--accent); }
+:root[data-theme='light'] .rp-row:hover .rp-row-title { color: #9a5b00; }
+.rp-row .menu-wrap { z-index: 1; }
+/* Ein offenes Menü liegt über den Karten darunter (auch über deren „…“) */
+.rp-row:has(.menu) { z-index: 3; }
+.rp-row:has(.menu) .menu-wrap { z-index: 3; }
+
+.rp-kind { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; background: var(--surface-3); color: var(--text-2); }
+.rp-kind.is-sprint, .rp-kind-chip.is-sprint { background: var(--accent-soft); color: var(--accent); }
+.rp-kind.is-weekly, .rp-kind-chip.is-weekly { background: color-mix(in srgb, var(--info) 15%, transparent); color: var(--info); }
+.rp-kind.is-project, .rp-kind-chip.is-project { background: color-mix(in srgb, var(--ok) 15%, transparent); color: var(--ok); }
+:root[data-theme='light'] .rp-kind.is-sprint, :root[data-theme='light'] .rp-kind-chip.is-sprint { color: #9a5b00; }
+
+.rp-meta { display: flex; align-items: center; flex-wrap: wrap; row-gap: 2px; font-size: 12.5px; color: var(--text-3); }
+:root[data-theme='light'] .rp-meta { color: #666875; }
+.rp-dot { margin: 0 7px; }
+.rp-by { display: inline-flex; align-items: center; }
+.rp-meta .chip { height: 18px; padding: 0 7px; margin-left: 7px; font-size: 11px; }
+.rp-has-note { display: inline-flex; align-items: center; gap: 4px; }
+.rp-has-note svg { flex: none; }
+.rp-more-row { display: flex; justify-content: center; margin-top: 14px; }
+
+.rp-empty .btn { margin-top: 4px; }
+.rp-agents { display: inline-flex; align-items: flex-start; gap: 7px; margin-top: 6px; max-width: 52ch !important; font-size: 12.5px; color: var(--text-3); text-align: left; }
+.rp-agents svg { flex: none; margin-top: 2px; }
+
+/* ── Dialog ── */
+.rp-kinds button { display: inline-flex; align-items: center; gap: 6px; }
+.rp-kinds button svg { margin: 0; vertical-align: 0; flex: none; }
+.rp-week-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-week-date { width: 160px; }
+.rp-range { color: var(--text-2) !important; font-variant-numeric: tabular-nums; }
+.rp-notice { margin: 0; padding: 10px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); color: var(--text-2); font-size: 13px; line-height: 1.45; }
+.rp-create-note { min-height: 78px; }
+.rp-count { align-self: flex-end; font-variant-numeric: tabular-nums; }
+
+/* ── Ansicht ── */
+.rp-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 14px; font-size: 13px; color: var(--text-2); }
+.rp-back:hover { color: var(--text); }
+.rp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px 24px; flex-wrap: wrap; margin-bottom: 20px; }
+.rp-head-text { flex: 1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.rp-head h1 { overflow-wrap: anywhere; }
+.rp-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.rp-chips .chip svg { flex: none; }
+.rp-subtitle { font-size: 13.5px; }
+.rp-actions { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 6px; padding-top: 4px; }
+
+/* Fazit */
+.rp-note { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; padding: 16px 18px; border-left: 3px solid var(--accent); }
+.rp-note-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.rp-note-head h2 { font-size: 16px; }
+.rp-note-text { max-width: 86ch; }
+.rp-note-by { font-size: 12px; }
+.rp-note-empty { font-size: 13.5px; }
+.rp-note-form { display: flex; flex-direction: column; gap: 8px; }
+.rp-note-form .textarea { min-height: 150px; }
+.rp-note-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.rp-note-foot small { font-size: 12px; }
+
+/* Gut zu wissen */
+.rp-caveats { margin-bottom: 24px; padding: 12px 16px; border-radius: var(--radius); background: color-mix(in srgb, var(--info) 8%, transparent); border: 1px solid color-mix(in srgb, var(--info) 30%, transparent); }
+.rp-caveats h2 { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-family: var(--font); font-size: 13.5px; font-weight: 650; color: var(--info); }
+.rp-caveats ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; line-height: 1.45; color: var(--text-2); }
+
+/* Abschnitte */
+.rp-sections { display: flex; flex-direction: column; gap: 28px; }
+.rp-section { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.rp-section > h2 { font-size: 17px; }
+.sx-tiles.rp-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-bottom: 0; }
+.sx-tiles.rp-kpis.rp-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sx-tiles.rp-kpis.rp-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.rp-kpi { display: flex; min-width: 0; }
+.rp-kpi > .sx-tile { flex: 1; }
+.rp-kpi .sx-tile-value { font-size: 22px; overflow-wrap: anywhere; }
+.rp-kpi.is-ok .sx-tile-value { color: var(--ok); }
+.rp-kpi.is-alert .sx-tile-value { color: var(--danger); }
+.rp-table-card, .rp-list-card { padding: 4px 8px; min-width: 0; }
+.rp-table td { white-space: nowrap; }
+.rp-table .rp-grow { width: 99%; min-width: 180px; white-space: normal; overflow-wrap: anywhere; }
+.rp-table tr.rp-muted td { color: var(--text-3); }
+.rp-table tr.rp-alert td:last-child { color: var(--danger); font-weight: 550; }
+.rp-more { margin: 0; padding: 6px 8px 8px; font-size: 12.5px; border-top: 1px solid var(--line); }
+.rp-list { margin: 0; padding: 8px 10px 8px 26px; display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; line-height: 1.45; }
+.rp-text { max-width: 86ch; font-size: 14px; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; }
+.rp-graph-link { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 550; color: var(--text); }
+.rp-graph-link:hover { color: var(--accent); }
+:root[data-theme='light'] .rp-graph-link:hover { color: #9a5b00; }
+
+@media (max-width: 1240px) {
+  .sx-tiles.rp-kpis.rp-cols-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .sx-tiles.rp-kpis, .sx-tiles.rp-kpis.rp-cols-3, .sx-tiles.rp-kpis.rp-cols-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-actions { justify-content: flex-start; }
+}

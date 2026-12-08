@@ -1,0 +1,32 @@
+{
+  "category": {
+    "tasks": "Tasks",
+    "sprints": "Sprints",
+    "comments": "Comments",
+    "boards": "Boards",
+    "items": "Board changes",
+    "members": "Team"
+  },
+  "day": {
+    "today": "Today",
+    "yesterday": "Yesterday"
+  },
+  "viaApi": "Via the API",
+  "loadFailed": "Couldn't load older entries",
+  "filter": {
+    "label": "Filter by type",
+    "all": "All"
+  },
+  "empty": {
+    "title": "Nothing has happened yet",
+    "text": "As soon as someone on the team creates a task, puts something on a board or leaves a comment, it shows up here."
+  },
+  "emptyFiltered": {
+    "title": "No entries in “{{category}}”",
+    "textMore": "Nothing in the loaded entries – load older ones or pick another filter.",
+    "text": "Pick another filter.",
+    "showAll": "Show all"
+  },
+  "loadOlder": "Load older entries",
+  "loadOlderShort": "Load older"
+}

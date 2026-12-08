@@ -1,0 +1,311 @@
+{
+  "format": {
+    "quoted": "“{{text}}”"
+  },
+  "common": {
+    "notFound": "Bulunamadı",
+    "notSignedIn": "Giriş yapılmamış",
+    "invalidOrigin": "Geçersiz kaynak",
+    "invalidRequest": "Geçersiz istek",
+    "invalidJson": "İstek geçerli bir JSON değil.",
+    "requestTooLarge": "İstek çok büyük.",
+    "serverError": "Sunucuda bir şeyler ters gitti.",
+    "adminRequired": "Bunun için yönetici yetkisine ihtiyacın var.",
+    "noPermission": "Bunun için yetkin yok.",
+    "tooManyRequests": "Çok fazla istek.",
+    "unknownPerson": "Bilinmeyen"
+  },
+  "apiIndex": {
+    "description": "Botlar, betikler ve yapay zekâ sistemleri için arayüz /api/v1 altında ve bir takım API anahtarı gerektiriyor. Tüm uç noktaları açıklama, parametre ve örnekleriyle `endpoints` listeler – anahtar gerekmez.",
+    "mcpAbout": "Yapay zekâ ajanları için Model Context Protocol (Streamable HTTP). Giriş, bir kişinin hesabıyla OAuth 2.1 üzerinden (bkz. oauth) ya da REST API ile aynı API anahtarıyla yapılır."
+  },
+  "auth": {
+    "tooManyAttemptsLater": "Çok fazla deneme. Lütfen daha sonra tekrar dene.",
+    "tooManyAttemptsMinutes": "Çok fazla deneme. Lütfen birkaç dakika sonra tekrar dene.",
+    "usernameInvalid": "Kullanıcı adı: 3–24 karakter; harf, rakam, nokta, tire ve alt çizgi kullanabilirsin.",
+    "emailInvalid": "Lütfen geçerli bir e-posta adresi gir.",
+    "passwordTooShort": "Şifre en az 8 karakter olmalı.",
+    "inviteOnly": "Burada yeni hesap yalnızca bir davet bağlantısıyla açılabilir.",
+    "usernameTaken": "Bu kullanıcı adı zaten alınmış.",
+    "emailTaken": "Bu e-postayla zaten bir hesap var.",
+    "usernameOrEmailTaken": "Kullanıcı adı ya da e-posta zaten kullanılıyor.",
+    "wrongCredentials": "Kullanıcı adı/e-posta ya da şifre yanlış."
+  },
+  "avatar": {
+    "wrongFormat": "Lütfen PNG, JPEG ya da WebP biçiminde bir görsel gönder.",
+    "tooLarge": "Görsel çok büyük (en fazla 400 KB).",
+    "unreadable": "Bu, Incuzio'nun okuyabileceği bir görsel değil.",
+    "tooMany": "Kısa sürede çok fazla görsel. Birazdan tekrar dene.",
+    "notFound": "Görsel bulunamadı"
+  },
+  "team": {
+    "notFound": "Takım bulunamadı",
+    "nameRequired": "Takımına bir ad ver.",
+    "nameEmpty": "Ad boş olamaz.",
+    "iconInvalid": "`icon` bir simge adı olmalı ya da boş kalmalı.",
+    "colorInvalid": "`color` şunlardan biri olmalı: {{colors}} – ya da boş.",
+    "statsPerPersonInvalid": "`statsPerPerson` true ya da false olmalı.",
+    "onlyOwnerDelete": "Takımı yalnızca sahibi silebilir."
+  },
+  "invite": {
+    "invalid": "Bu davet bağlantısı geçerli değil (ya da artık geçerli değil)."
+  },
+  "member": {
+    "notFound": "Üye bulunamadı",
+    "ownRolesOnly": "Yalnızca kendi rollerini değiştirebilirsin.",
+    "onlyOwnerGrants": "Yetkileri yalnızca sahip verebilir.",
+    "ownerRoleFixed": "Sahip rolü burada değiştirilemez.",
+    "ownerCantLeave": "Sahip takımdan ayrılamaz – onun yerine takımı sil."
+  },
+  "structure": {
+    "conflict": "Kaldırılan bazı türler hâlâ kullanılıyor. Bu öğelere ne olacağını söyle."
+  },
+  "board": {
+    "nameRequired": "Panoya bir ad ver.",
+    "notFound": "Pano bulunamadı",
+    "deleteNotAllowed": "Panoyu yalnızca yöneticiler ya da onu oluşturan kişi silebilir."
+  },
+  "event": {
+    "notFound": "Etkinlik bulunamadı",
+    "titleRequired": "Etkinliğin bir başlığı olmalı.",
+    "dateInvalid": "“{{value}}” geçerli bir tarih değil – beklenen biçim YYYY-AA-GG, ör. 2027-03-15.",
+    "endDateInvalid": "“{{value}}” geçerli bir bitiş tarihi değil – beklenen biçim YYYY-AA-GG.",
+    "endBeforeStart": "Bitiş tarihi başlangıç tarihinden önce."
+  },
+  "task": {
+    "titleRequired": "Görevin bir başlığı olmalı.",
+    "effortInvalid": "Puan olarak efor: 1, 2, 3, 5 ya da 8.",
+    "notFound": "Görev bulunamadı",
+    "doesNotExist": "Bu görev mevcut değil."
+  },
+  "sprint": {
+    "nameRequired": "Sprintin bir adı olmalı.",
+    "notFound": "Sprint bulunamadı"
+  },
+  "file": {
+    "noneReceived": "Dosya alınmadı.",
+    "notFound": "Dosya bulunamadı",
+    "tooLarge": "Dosya çok büyük (en fazla {{mb}} MB).",
+    "defaultName": "dosya"
+  },
+  "unfurl": {
+    "invalidUrl": "Geçersiz adres"
+  },
+  "item": {
+    "gone": "Bu öğe artık mevcut değil."
+  },
+  "comment": {
+    "empty": "Yorum boş.",
+    "notFound": "Yorum bulunamadı",
+    "ownOnly": "Yalnızca kendi yorumlarını silebilirsin."
+  },
+  "integrations": {
+    "discordInvalid": "Bu geçerli bir Discord webhook adresi değil (https://discord.com/api/webhooks/…).",
+    "discordMissing": "Henüz bir webhook girilmedi.",
+    "discordTestMessage": "{{name}} bağlantıyı test etti. Bundan sonra takımdan haberler buraya gelecek.",
+    "discordRejected": "Discord mesajı kabul etmedi. Adres hâlâ doğru mu?",
+    "tokenNameRequired": "Anahtara bir ad ver, ör. “Discord botu”.",
+    "tokenLimit": "Takım başına {{max}} anahtardan fazlası mümkün değil.",
+    "tokenNotFound": "Anahtar bulunamadı"
+  },
+  "oauth": {
+    "returnsTo": {
+      "localhost": "bu cihaza (localhost)",
+      "web": "{{host}} adresine",
+      "app": "“{{app}}” uygulamasına"
+    },
+    "aiLabel": "Yapay zekâ",
+    "defaultClientName": "Yapay zekâ istemcisi",
+    "tooManyRegistrations": "Çok fazla kayıt – lütfen daha sonra tekrar dene.",
+    "redirectUrisMissing": "redirect_uris eksik (1 ila 10 adres).",
+    "redirectUrisInsecure": "Dönüş adresleri https olmalı; http yalnızca localhost için.",
+    "unknownClient": "Bu yapay zekâ Incuzio'da kayıtlı değil (bilinmeyen client_id).",
+    "redirectMismatch": "Dönüş adresi bu yapay zekâyla eşleşmiyor.",
+    "responseTypeCode": "Yalnızca response_type=code.",
+    "pkceRequired": "code_challenge_method=S256 ile PKCE zorunlu.",
+    "wrongResource": "Bu giriş yalnızca {{resource}} için geçerli.",
+    "tooManyPending": "Şu anda çok fazla açık giriş var – lütfen birazdan tekrar dene.",
+    "tooManyRequests": "Çok fazla istek – lütfen biraz bekle.",
+    "invalidClient": "Bilinmeyen yapay zekâ ya da yanlış gizli anahtar.",
+    "codeInvalid": "Kod geçersiz ya da süresi dolmuş.",
+    "codeRedirectMismatch": "redirect_uri kodla eşleşmiyor.",
+    "verifierMismatch": "code_verifier eşleşmiyor (PKCE).",
+    "notMemberAnymore": "Artık bu takımın üyesi değilsin.",
+    "refreshInvalid": "Yenileme anahtarı geçersiz. Lütfen yeniden giriş yap.",
+    "expired": "Girişin süresi doldu. Lütfen yeniden giriş yap.",
+    "unsupportedGrant": "Desteklenenler: authorization_code, refresh_token.",
+    "accessExpired": "Girişin süresi doldu ya da bağlantı kesildi. Lütfen yeniden giriş yap.",
+    "accessNotMember": "Artık bu takımın üyesi değilsin – bağlantı kesildi.",
+    "rateLimit": "Çok fazla istek – dakikada en fazla {{max}}.",
+    "pendingExpired": "Bu girişin süresi doldu. Yapay zekânda yeniden başlat.",
+    "denied": "Giriş reddedildi.",
+    "chooseTeam": "Üyesi olduğun bir takım seç.",
+    "connectionNotFound": "Bu bağlantı mevcut değil (ya da artık yok)."
+  },
+  "oauthPage": {
+    "title": "Incuzio – Giriş yapılamıyor",
+    "heading": "Giriş yapılamıyor",
+    "hint": "Yapay zekânda girişi yeniden başlat. Yine olmazsa onu Incuzio'da Ayarlar → Entegrasyonlar altında bir API anahtarıyla bağla."
+  },
+  "github": {
+    "keyUnreadable": "GitHub App'in özel anahtarı (GITHUB_APP_PRIVATE_KEY) okunamıyor. Lütfen sunucunun ortam değişkenlerine yeniden gir.",
+    "unreachable": "GitHub'a şu anda ulaşılamıyor ({{reason}}).",
+    "unreachableTimeout": "GitHub'a şu anda ulaşılamıyor (zaman aşımı).",
+    "notInstalled": "GitHub App artık orada yüklü değil. Lütfen yeniden bağla.",
+    "accessDenied": "GitHub erişimi reddetti ({{status}}).",
+    "notFoundOnGithub": "Bu, GitHub'da mevcut değil (ya da artık yok).",
+    "status": "GitHub {{status}} koduyla yanıt verdi.",
+    "repoTooBig": "Repo, otomatik harita için çok büyük.",
+    "noRepo": "Bağlı repo yok.",
+    "fileHidden": "Bu dosya gösterilmiyor.",
+    "branchNotFound": "Bu branch mevcut değil.",
+    "badSignature": "İmza eşleşmiyor.",
+    "invalidJson": "Geçerli bir JSON değil.",
+    "notConfigured": "GitHub entegrasyonu bu sunucuda henüz kurulmadı.",
+    "notConnected": "GitHub bağlı değil.",
+    "repoNotConnected": "Bu repo bağlı değil.",
+    "aliasInvalid": "Kısa ad: 2–30 karakter, küçük harf, rakam, - ve _.",
+    "aliasTaken": "“{{alias}}” zaten {{repo}} tarafından kullanılıyor.",
+    "aliasFormer": "“{{alias}}” eskiden {{repo}} reposunun adıydı – eski başvurular hâlâ oraya gidiyor.",
+    "tooManyRepos": "Projeye en fazla {{max}} repo dahil olabilir.",
+    "badRole": "Bilinmeyen rol. İzin verilenler: {{roles}}.",
+    "primaryInactive": "Yalnızca projeye dahil bir repo ana repo olabilir.",
+    "installationNotFound": "Bu GitHub hesabı takıma bağlı değil."
+  },
+  "githubCode": {
+    "noRepo": "Bu takım bir GitHub reposu bağlamamış (uygulamada Ayarlar → Entegrasyonlar → GitHub altında).",
+    "aiOff": "Takım, yapay zekâların kodu okumasını kapattı (Ayarlar → Entegrasyonlar → GitHub).",
+    "noRepoShared": "GitHub App'e henüz hiçbir repo için erişim verilmedi.",
+    "pickRepo": "Birden fazla repo bağlı – `repo` ile birini belirt: {{repos}}.",
+    "repoNotConnected": "“{{name}}” reposu bağlı değil. Bağlı olanlar: {{repos}}.",
+    "repoAmbiguous": "“{{name}}” birden fazla repoya uyuyor. Kısa adı ya da owner/name kullan: {{repos}}.",
+    "repoAiOff": "Yapay zekâlar {{name}} reposunu okuyamaz (Ayarlar → Entegrasyonlar → GitHub).",
+    "aiOffAllRepos": "Yapay zekâlar bu projenin hiçbir reposunu okuyamaz (Ayarlar → Entegrasyonlar → GitHub).",
+    "branchInSeveral": "“{{branch}}” branch'i {{repos}} içinde var – `repo` ile repoyu belirt.",
+    "fileCount_one": "{{count}} dosya",
+    "fileCount_other": "{{count}} dosya",
+    "listHead": "{{repo}} ({{ref}}): {{files}}{{dir}}{{search}}{{shown}}{{truncated}}. Gizlenenler: .env, anahtarlar ve kimlik bilgileri.",
+    "listDir": " ({{dir}}/ altında)",
+    "listSearch": " (“{{search}}” içeren)",
+    "listShown": ", {{shown}} tanesi gösteriliyor – dir ya da search ile daralt",
+    "listTruncated": " (liste GitHub tarafından kısaltıldı, çok büyük repo)",
+    "binary": "{{path}} ikili bir dosya ({{size}} B) ve gösterilmiyor. {{url}}",
+    "readHead": "{{file}} ({{ref}}), satır {{from}}–{{to}} / {{total}}{{truncated}}{{more}}",
+    "readTruncated": " (dosya çok büyük, yalnızca başı yüklendi)",
+    "readMore": " – devam etmek için from: {{next}}",
+    "alsoIn": "({{repos}} içinde de var – ör. {{example}})",
+    "hiddenForAi_one": "{{count}} repo daha yapay zekâlarla paylaşılmıyor.",
+    "hiddenForAi_other": "{{count}} repo daha yapay zekâlarla paylaşılmıyor."
+  },
+  "marks": {
+    "targetMissing": "Bir pano (board_id, istersen item_id ile) ya da bir görev (task_id) belirt.",
+    "itemNeedsBoard": "item_id ile birlikte panonun board_id'si de gerekli.",
+    "boardUnknown": "“{{id}}” panosu bu takımda yok.",
+    "itemUnknown": "“{{id}}” öğesi bu panoda yok.",
+    "taskUnknown": "“{{id}}” görevi bu takımda yok.",
+    "noteRequired": "Neyin üzerinde çalışıldığını kısa bir cümleyle söyle (note).",
+    "tooMany": "Takımda zaten {{max}} işaret var. Önce kendi işaretlerinden birini bitir.",
+    "lineBoard": "“{{name}}” panosu",
+    "lineFrame": "“{{name}}” çerçevesi [{{id}}]",
+    "lineItem": "“{{name}}” öğesi [{{id}}]",
+    "lineTask": "“{{title}}” görevi [{{id}}]",
+    "line": "{{actor}} – {{where}}: {{note}} ({{until}} saatine kadar)",
+    "notice": "Not: Bu panoda şu anda başka biri çalışıyor – {{marks}}. Orada büyük değişiklikler yapmadan ya da başkalarının işini değiştirmeden önce koordine ol (yorum yaz ya da insanına söyle).",
+    "gone": "Bu işaret artık mevcut değil.",
+    "othersOnlyAdmins": "Başkalarının işaretlerini yalnızca sahipler ve yöneticiler kaldırabilir."
+  },
+  "taskLinks": {
+    "notLinked": "“{{item}}” öğesi göreve bağlı değildi.",
+    "boardUnknown": "“{{item}}” öğesi: “{{board}}” panosu takımda yok, bağlanmadı.",
+    "boardMissing": "“{{item}}” öğesi: pano eksik (board_id), bağlanmadı.",
+    "itemUnknown": "“{{item}}” öğesi bu panoda yok, bağlanmadı."
+  },
+  "stats": {
+    "formerMember": "Eski üyeler",
+    "nobody": "Kimse",
+    "noLabel": "etiketsiz",
+    "featureFallback": "Özellik",
+    "review": {
+      "head_one": "Sprint “{{name}}”{{goal}}: {{count}} görevden {{done}} tanesi tamamlandı",
+      "head_other": "Sprint “{{name}}”{{goal}}: {{count}} görevden {{done}} tanesi tamamlandı",
+      "goal": " (hedef: {{goal}})",
+      "reached": " – hedefe ulaşıldı.",
+      "left": ". Kalanlar: {{tasks}}.",
+      "people": " Tamamlayanlar: {{people}}."
+    },
+    "text": {
+      "range": "{{from}} – {{to}}",
+      "start": "başlangıç",
+      "today": "bugün",
+      "allTime": "tüm zamanlar",
+      "title": "# İstatistik ({{range}})",
+      "totals": "Tamamlanan: {{done}} görev, efor {{effort}} puan · oluşturulan: {{created}} · şu an açık: {{open}} · gecikmiş: {{overdue}}",
+      "cycle": "Döngü süresi (başlandı → bitti): ortalama {{avg}} gün, medyan {{median}} gün",
+      "perPersonOff": "Not: Bu takımda kişi başına istatistik kapalı – yalnızca takım sayıları var, isim yok.",
+      "doneByMonth": "## Aylara göre tamamlanan",
+      "monthLine": "- {{month}}: {{total}} (efor {{effort}}){{people}}",
+      "people": "## Kişiler",
+      "personLine": "- {{name}}: tamamlanan {{done}}, efor {{effort}}, açık {{open}}",
+      "humansVsAi": "## İnsanlar ve yapay zekâ",
+      "humansVsAiLine": "- Tamamlanan görevler: insanlar {{doneHuman}}, yapay zekâ {{doneAi}} · oluşturulan: insanlar {{createdHuman}}, yapay zekâ {{createdAi}} · pano değişiklikleri: insanlar {{boardHuman}}, yapay zekâ {{boardAi}}",
+      "sprints": "## Sprintler",
+      "sprintLine": "- {{name}} ({{status}}): {{planned}} görevden {{done}} tanesi tamamlandı, efor {{effortDone}}/{{effortPlanned}}",
+      "sprintReview": "## Sprint değerlendirmesi",
+      "features": "## Özellikler",
+      "featureLine": "- {{name}}{{state}}: {{done}}/{{tasks}} görev, efor {{effort}}{{finished}}{{code}}",
+      "featureFinished": ", {{date}} tarihinde bitti",
+      "featureFinishedAfter": ", {{days}} gün sonra, {{date}} tarihinde bitti",
+      "featureCode_one": ", {{count}} branch, {{prs}} pull request ({{merged}} birleştirildi)",
+      "featureCode_other": ", {{count}} branch, {{prs}} pull request ({{merged}} birleştirildi)",
+      "bestFeatures": "En çok özelliğin bittiği ay: {{month}} ({{count}})",
+      "bestEffort": "En çok eforun harcandığı ay: {{month}} ({{effort}} puan)",
+      "overdue": "## Gecikmiş",
+      "overdueLine": "- “{{title}}” son tarih {{due}}{{assignee}}",
+      "slowest": "## En uzun döngü süreleri",
+      "slowLine": "- “{{title}}”: {{days}} gün",
+      "peak": "En yoğun zaman: {{weekday}} {{from}}:00–{{to}}:00 · en yoğun panolar: {{boards}}"
+    },
+    "filter": {
+      "perPersonOff": "Bu takımda kişi başına istatistik kapalı – bu yüzden kişiye göre filtrelenemez.",
+      "personUnknown": "Bu kişi takımda değil.",
+      "sprintUnknown": "Bu sprint mevcut değil.",
+      "boardUnknown": "Bu pano mevcut değil."
+    }
+  },
+  "fetch": {
+    "notPublic": "Bu adrese herkese açık olarak ulaşılamıyor (yerel ya da iç ağda) – sunucu yalnızca herkese açık adresleri çağırır.",
+    "httpOnly": "Yalnızca http:// ya da https:// ile başlayan adresler kullanılabilir.",
+    "noPort": "Özel port içeren adreslere izin verilmiyor.",
+    "noCredentials": "Kimlik bilgisi içeren adreslere (ad:şifre@…) izin verilmiyor.",
+    "invalidUrl": "Bu geçerli bir web adresi değil. Bir dosyanın tam adresi bekleniyor, ör. https://example.com/resim.png.",
+    "tooSlow": "İndirme çok uzun sürdü ({{seconds}} saniyeden fazla).",
+    "tooBig": "Dosya çok büyük – bir web adresinden en fazla {{mb}} MB alınabilir.",
+    "hostUnknown": "“{{host}}” sunucusu yok ya da şu anda bulunamıyor.",
+    "unreachable": "“{{host}}” adresine ulaşılamıyor{{code}}.",
+    "badRedirect": "Adres geçersiz bir adrese yönlendiriyor.",
+    "status": "Adres {{status}} durum koduyla yanıt veriyor.",
+    "statusAuth": "Adres {{status}} durum koduyla yanıt veriyor – giriş istiyor ya da sunuculardan gelen isteklere izin vermiyor. Yalnızca giriş yapmadan erişilebilen içerik alınabilir.",
+    "statusGone": "Adres {{status}} durum koduyla yanıt veriyor – orada bir şey yok (artık).",
+    "isWebpage": "Adreste bir dosya değil, bir web sayfası var. Görselin ya da dosyanın doğrudan adresini kullan – ya da sayfayı panoya bağlantı olarak ekle.",
+    "interrupted": "Aktarım, dosya tamamlanmadan kesildi.",
+    "empty": "Adres boş bir dosya döndürüyor.",
+    "tooManyRedirects": "Adres çok fazla yönlendiriyor."
+  },
+  "report": {
+    "notFound": "Bu rapor yok.",
+    "kind": "Rapor türünü seç: {{values}}.",
+    "noSprint": "Sprint raporu için devam eden ya da tamamlanmış bir sprint yok.",
+    "noActiveSprint": "Şu anda devam eden bir sprint yok.",
+    "sprintUnknown": "Bu takımda böyle bir sprint yok.",
+    "week": "Haftayı current, last ya da bir tarih (YYYY-AA-GG) olarak belirt.",
+    "weekFuture": "Bu hafta henüz başlamadı.",
+    "weekTooOld": "Haftalık raporlar en fazla iki yıl geriye gider.",
+    "titleTooLong": "Başlık en fazla {{max}} karakter olabilir.",
+    "noteTooLong": "Sonuç en fazla {{max}} karakter olabilir.",
+    "nothingToChange": "Yeni bir başlık ya da sonuç belirt.",
+    "limit": "Bu takımın zaten {{max}} raporu var. Önce eskileri sil.",
+    "tooBig": "Bu rapor kaydedilemeyecek kadar büyük olurdu.",
+    "rateLimit": "Kısa sürede çok fazla rapor – biraz bekle.",
+    "deleteNotAllowed": "Raporu yalnızca oluşturan kişi veya bir yönetici silebilir."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "claude-opus-5-5": {
+    "hint": "Standard – am gründlichsten beim Planen"
+  },
+  "claude-sonnet-5-5": {
+    "hint": "schneller und etwa halb so teuer"
+  },
+  "claude-haiku-5-5": {
+    "hint": "am schnellsten und günstigsten, für einfache Fragen"
+  }
+}

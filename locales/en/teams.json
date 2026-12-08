@@ -1,0 +1,228 @@
+{
+  "gate": {
+    "goneTitle": "This team doesn't exist (anymore)",
+    "goneText": "Maybe it was deleted, or you're no longer a member.",
+    "toTeams": "Go to my teams"
+  },
+  "lobby": {
+    "hello": "Hi {{name}}",
+    "intro": "Pick a team – or start one for your project.",
+    "joinWithInvite": "Join with invite",
+    "loadFailed": "Couldn't load teams",
+    "reload": "Please reload the page.",
+    "emptyTitle": "No team yet",
+    "emptyText": "A team is your shared space: as many boards as you like, a task board and all members with their roles.",
+    "firstTeam": "Start your first team",
+    "boardCount_one": "{{count}} board",
+    "boardCount_other": "{{count}} boards"
+  },
+  "newTeam": {
+    "title": "New team",
+    "name": "Name of the team or project",
+    "placeholder": "e.g. Project Stardust",
+    "hint": "Afterwards you can create as many boards as you like and invite people.",
+    "submit": "Create team",
+    "failed": "Couldn't create the team"
+  },
+  "joinTeam": {
+    "title": "Join a team",
+    "label": "Invite link or code"
+  },
+  "nav": {
+    "allTeams": "All teams",
+    "switchTeam": "Switch team",
+    "boards": "Boards",
+    "tasks": "Tasks",
+    "myOpenTasks": "Your open tasks",
+    "code": "Code",
+    "decisions": "Decisions",
+    "settingsHint": "Name and image, members, structure, integrations, activity",
+    "aiProposalsHint": "Open proposals from AIs (under Settings → Activity)",
+    "graph": "Knowledge graph",
+    "reports": "Reports"
+  },
+  "settingsTabs": {
+    "general": "General",
+    "members": "Members",
+    "structure": "Structure",
+    "integrations": "Integrations",
+    "activity": "Activity",
+    "activityHint": "Log and AI changes",
+    "aiProposals": "Open proposals from AIs"
+  },
+  "activityHub": {
+    "title": "Activity",
+    "aiIntro": "What AIs and bots changed on the boards and in the tasks. Small things they change directly; big rebuilds come as a proposal. Accept marks it as verified, Revert restores the previous state – anything someone else changed afterwards stays untouched.",
+    "logIntro": "Who added, edited, completed or deleted what – newest first.",
+    "view": "View",
+    "log": "Log",
+    "aiChanges": "AI changes"
+  },
+  "boards": {
+    "title": "Boards",
+    "intro": "Each board is an infinite canvas – for references, sketches, notes and everything else.",
+    "activeSprint": "Active sprint",
+    "sprintDone": "{{done}}/{{total}} done",
+    "myTasks": "Your tasks",
+    "openCount": "{{count}} open",
+    "andMore": "and {{count}} more",
+    "toTaskBoard": "Go to task board",
+    "emptyTitle": "Create your first board",
+    "emptyText": "For example one for the project plan, one for brainstorming and one per topic. You can create as many as you need.",
+    "firstBoard": "Create first board",
+    "cardMeta_one": "{{count}} item · {{ago}}",
+    "cardMeta_other": "{{count}} items · {{ago}}",
+    "options": "Options",
+    "deleteTitle": "Delete “{{name}}”?",
+    "deleteText": "The board and everything on it will be deleted permanently. This can't be undone.",
+    "deleteConfirm": "Delete board",
+    "deleted": "Board deleted"
+  },
+  "boardModal": {
+    "editTitle": "Edit board",
+    "newTitle": "New board",
+    "name": "Name",
+    "namePlaceholder": "e.g. Project plan, Research, Marketing…",
+    "description": "Short description",
+    "icon": "Icon",
+    "template": "Template",
+    "create": "Create board"
+  },
+  "templates": {
+    "blank": {
+      "name": "Blank",
+      "hint": "Empty canvas"
+    },
+    "project": {
+      "name": "Project plan",
+      "hint": "Goal, milestones, risks, questions"
+    },
+    "brainstorm": {
+      "name": "Brainstorming",
+      "hint": "Collect, group, rate"
+    },
+    "sprint": {
+      "name": "Sprint planning",
+      "hint": "Goals, ideas, blockers, retro"
+    },
+    "moodboard": {
+      "name": "Moodboard",
+      "hint": "Inspiration, style, drafts"
+    },
+    "gdd": {
+      "name": "Game design",
+      "hint": "For games: vision, core loop"
+    },
+    "level": {
+      "name": "Level design",
+      "hint": "For games: layouts, encounters"
+    }
+  },
+  "news": {
+    "title": "New since your last visit",
+    "markRead": "Mark as read",
+    "markReadHint": "Start counting from now",
+    "category": {
+      "tasks_one": "change to tasks",
+      "tasks_other": "changes to tasks",
+      "sprints_one": "change to sprints",
+      "sprints_other": "changes to sprints",
+      "comments_one": "comment",
+      "comments_other": "comments",
+      "boards_one": "change to boards",
+      "boards_other": "changes to boards",
+      "items_one": "change on boards",
+      "items_other": "changes on boards",
+      "members_one": "change in the team",
+      "members_other": "changes in the team"
+    },
+    "commits_one": "commit in the code",
+    "commits_other": "commits in the code",
+    "inBoards": "In <boards/>.",
+    "byPeople": "By {{people}}.",
+    "codeChanged": "Changed in the code:",
+    "seeAll": "See everything in the activity log"
+  },
+  "general": {
+    "intro": "What the team is called and looks like, what it's about – and what only owners and admins can change.",
+    "look": {
+      "title": "Name and look",
+      "readOnly": "Owners and admins can change the team's name and look.",
+      "imageHint": "The image appears in the sidebar and in the team picker.",
+      "noImageHint": "Without an image, the team shows the icon below – or its initials.",
+      "name": "Team name",
+      "icon": "Icon",
+      "iconWithImage": "Icon (used when no image is set)",
+      "initials": "Initials",
+      "defaultColor": "Default"
+    },
+    "project": {
+      "title": "What it's about",
+      "hint": "A few sentences about the project: what you're building, for whom, with what. It's shown at the very top of the briefing every connected AI reads first.",
+      "placeholder": "e.g. A 2D platformer for phones. Server in Node, client in Godot. Goal: first playable level by March.",
+      "label": "Project description",
+      "save": "Save description",
+      "saved": "Project description saved",
+      "empty": "No description yet. Owners and admins can add one here."
+    },
+    "stats": {
+      "title": "Statistics",
+      "turnedOn": "Per-person statistics are on",
+      "turnedOff": "Per-person statistics are off",
+      "label": "Show statistics per person",
+      "hint": "Who completed how much, with what effort. When off, everyone – connected AIs too – sees only team numbers. Assignees on tasks stay visible."
+    },
+    "danger": {
+      "title": "Danger zone",
+      "intro": "Delete the team with all boards, tasks and files – for everyone, permanently.",
+      "deleteTitle": "Permanently delete the team “{{name}}”?",
+      "deleteText": "All boards, tasks, sprints and uploaded files will be deleted for all members. This can't be undone.",
+      "deleteConfirm": "Delete team",
+      "deleted": "Team deleted"
+    }
+  },
+  "leave": {
+    "title": "Leave the team “{{name}}”?",
+    "text": "You'll lose access to all boards and tasks. You can only come back with a new invite link.",
+    "confirm": "Leave team",
+    "intro": "You'll lose access to all boards and tasks. Your tasks are kept but won't be assigned to anyone afterwards."
+  },
+  "members": {
+    "intro": "Who's in, who does what – and who can manage what.",
+    "explain": "Owners and admins manage members and settings. Everyone in the team can edit boards and tasks. Each person changes their own name and picture – bottom left under “Edit profile”.",
+    "you": "You",
+    "openTasks_zero": "no open tasks",
+    "openTasks_one": "{{count}} open task",
+    "openTasks_other": "{{count}} open tasks",
+    "permissionsOf": "Permissions of {{name}}",
+    "optionsFor": "Options for {{name}}",
+    "removeFromTeam": "Remove from team",
+    "roleChanged": "{{name}}'s role is now {{role}}",
+    "roleChangeFailed": "Couldn't change permissions",
+    "removeTitle": "Remove {{name}} from the team?",
+    "removeText": "They lose access to all boards right away. Their tasks are kept but won't be assigned to anyone afterwards.",
+    "removed": "{{name}} was removed"
+  },
+  "roles": {
+    "removeRole": "Remove role {{role}}",
+    "none": "No role",
+    "add": "Role",
+    "popup": "Roles for {{name}}",
+    "customPlaceholder": "Custom role…",
+    "customLabel": "Custom role",
+    "saveFailed": "Couldn't save roles",
+    "tooMany": "No more than {{max}} roles per person."
+  },
+  "invite": {
+    "title": "Invite people",
+    "intro": "Anyone who opens this link can join the team.",
+    "linkLabel": "Invite link",
+    "copied": "Invite link copied",
+    "copyFailed": "Copying didn't work – select the link by hand.",
+    "regenerateTitle": "Create a new invite link?",
+    "regenerateText": "The current link will stop working. Anyone already in the team stays in.",
+    "regenerate": "Create new link",
+    "regenerated": "New invite link is active",
+    "leakHint": "Link in the wrong hands? A new link invalidates the old one."
+  }
+}

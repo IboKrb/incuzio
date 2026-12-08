@@ -1,0 +1,321 @@
+{
+  "root": "(Wurzel)",
+  "inside": "Darin: {{list}}",
+  "units": {
+    "files_one": "{{num}} Datei",
+    "files_other": "{{num}} Dateien",
+    "lines_one": "{{num}} Zeile",
+    "lines_other": "{{num}} Zeilen",
+    "modules_one": "{{num}} Baustein",
+    "modules_other": "{{num}} Bausteine",
+    "packages_one": "{{num}} Paket",
+    "packages_other": "{{num}} Pakete",
+    "folders_one": "{{num}} Ordner",
+    "folders_other": "{{num}} Ordner",
+    "symbols_one": "{{num}} Funktion/Typ",
+    "symbols_other": "{{num}} Funktionen/Typen",
+    "routes_one": "{{num}} Schnittstelle",
+    "routes_other": "{{num}} Schnittstellen",
+    "connections_one": "{{num}} Verbindung",
+    "connections_other": "{{num}} Verbindungen"
+  },
+  "layers": {
+    "api": {
+      "label": "Schnittstellen",
+      "hint": "Nehmen Anfragen von außen an und reichen sie weiter."
+    },
+    "logic": {
+      "label": "Logik",
+      "hint": "Hier wird geprüft, gerechnet und entschieden."
+    },
+    "data": {
+      "label": "Daten",
+      "hint": "Beschreiben, wie Daten aussehen und gespeichert werden."
+    },
+    "ui": {
+      "label": "Oberfläche",
+      "hint": "Was man auf dem Bildschirm sieht."
+    },
+    "setup": {
+      "label": "Aufbau",
+      "hint": "Verbindet die Teile miteinander und enthält Einstellungen."
+    },
+    "other": {
+      "label": "Weiteres",
+      "hint": "Hilfsfunktionen und alles, was in keine andere Gruppe passt."
+    },
+    "test": {
+      "label": "Tests",
+      "hint": "Prüfen automatisch, ob der Code tut, was er soll."
+    }
+  },
+  "descFrom": {
+    "package": "aus der Paket-Beschreibung",
+    "readme": "aus der README",
+    "list": "aus der README darüber",
+    "file": "aus dem Code-Kommentar",
+    "fallback": "aus dem Code"
+  },
+  "chips": {
+    "none": "auf keinem Board",
+    "noneTitle": "Kein Element auf einem Board zeigt hierher.",
+    "verified": "{{kind}} „{{name}}“ im Bereich {{board}} – geprüft",
+    "unverified": "{{kind}} „{{name}}“ im Bereich {{board}} – noch nicht geprüft"
+  },
+  "card": {
+    "autoTitle": "Im Code steht dazu keine Beschreibung. Das hier ist abgezählt: welche Arten von Dateien darin liegen.",
+    "usesTitle": "So viele andere Karten dieser Stufe benutzt sie",
+    "uses": "benutzt {{n}}",
+    "usedByTitle": "Von so vielen anderen Karten dieser Stufe wird sie benutzt",
+    "usedBy": "von {{n}} benutzt",
+    "heatTitle": "Commits in den letzten 30 Tagen",
+    "touched_one": "{{num}} Datei im Branch",
+    "touched_other": "{{num}} Dateien im Branch"
+  },
+  "symbolKind": {
+    "function": "Funktion",
+    "class": "Klasse",
+    "component": "Oberfläche",
+    "type": "Typ",
+    "const": "Wert",
+    "method": "Methode"
+  },
+  "file": {
+    "aria": "Datei {{path}}",
+    "internal": "intern",
+    "line": "Zeile {{line}}",
+    "inModule": "Baustein <mono>{{name}}</mono>",
+    "heat_one": "{{num}} Commit in 30 Tagen",
+    "heat_other": "{{num}} Commits in 30 Tagen",
+    "said": "Was die Datei über sich sagt",
+    "belongs": "Wozu gehört das?",
+    "noElements": "Kein Element auf einem Board beschreibt diese Datei.",
+    "decisions": "Entscheidungen dazu",
+    "symbols": "Funktionen und Typen ({{n}})",
+    "routes": "Schnittstellen ({{n}})",
+    "servedBy": "bedient von <mono>{{name}}</mono>",
+    "tables": "Tabellen",
+    "imports": "Benutzt ({{n}})",
+    "noImports": "Keine andere Datei aus dem Repo.",
+    "packages": "Pakete von außen: {{list}}",
+    "importedBy": "Wird benutzt von ({{n}})",
+    "noImportedBy": "Von keiner anderen Datei (Einstiegspunkt, Test oder Skript).",
+    "openLabel": "Funktionen zeigen"
+  },
+  "search": {
+    "placeholder": "Datei oder Funktion suchen – wozu gehört sie?",
+    "aria": "Datei oder Funktion suchen",
+    "hits": "Treffer",
+    "table": "Tabelle",
+    "empty": "Nichts gefunden. Gesucht wird in Dateinamen, Funktionen, Schnittstellen und Tabellen."
+  },
+  "pr": {
+    "open": "PR #{{n}} offen",
+    "merged": "PR #{{n}} gemerged",
+    "closed": "PR #{{n}} geschlossen"
+  },
+  "checks": {
+    "success": "Tests grün",
+    "failure": "Tests rot",
+    "pending": "Tests laufen"
+  },
+  "branches": {
+    "emptyTitle": "Noch keine Branches",
+    "emptyText": "Im Repo gibt es außer dem Hauptzweig keinen Branch. Sobald jemand einen anlegt oder pusht, steht er hier – mit Aufgabe, Pull Request und Testergebnis – und du kannst in seinen Stand hineinschauen. Ein Branch namens <code>qb-12-…</code> gehört automatisch zu Aufgabe #12.",
+    "toTasks": "Zur Aufgaben-Seite",
+    "task": "Aufgabe #{{num}} „{{title}}“",
+    "taskNoNum": "Aufgabe „{{title}}“",
+    "noTask": "Keine Aufgabe verknüpft (Branch-Name ohne <code>qb-Nummer</code>)",
+    "aheadBehind": "{{ahead}} voraus · {{behind}} zurück gegenüber dem Hauptzweig",
+    "viewTitle": "Die Landkarte mit dem Stand dieses Branches zeigen",
+    "viewing": "Wird gezeigt",
+    "view": "Hineinschauen",
+    "marked": "Auf der Karte markiert",
+    "touch": "Was berührt dieser Branch?",
+    "noChanges": "Keine geänderten Dateien gegenüber dem Hauptzweig.",
+    "otherRepo": "aus {{repo}} – „Hineinschauen“ wechselt das Repo"
+  },
+  "toast": {
+    "branchGone": "Diesen Branch gibt es nicht mehr",
+    "mapFailed": "Die Landkarte konnte nicht geladen werden.",
+    "fileFailed": "Die Datei konnte nicht geladen werden",
+    "areaGone": "Den Bereich „{{name}}“ gibt es auf der Landkarte nicht (mehr).",
+    "moduleGone": "Den Baustein „{{name}}“ gibt es auf der Landkarte nicht (mehr).",
+    "scanFailed": "Das Einlesen hat nicht geklappt",
+    "branchRescanned": "Branch „{{name}}“ neu eingelesen",
+    "mapRescanned": "Landkarte neu eingelesen",
+    "branchFilesFailed": "Die Dateien des Branches konnten nicht geladen werden",
+    "repoGone": "Dieses Repo gehört nicht (mehr) zum Projekt."
+  },
+  "head": {
+    "title": "Code",
+    "intro": "Die Landkarte entsteht aus dem Code selbst und bleibt bei jedem Push aktuell. Von oben nach unten: System, Bausteine, Dateien, Funktionen – mit dem, was README-Dateien und Kommentare im Code darüber sagen.",
+    "pickTitle": "Welchen Stand zeigt die Landkarte? Der Hauptzweig – oder schau in einen Branch hinein.",
+    "pickAria": "Zweig, den die Landkarte zeigt",
+    "mainOption": "{{name}} (Hauptzweig)",
+    "building": "wird eingelesen …",
+    "failedAt": "Einlesen {{when}} gescheitert",
+    "failed": "Einlesen gescheitert",
+    "stand": "Stand {{when}}",
+    "stale": "neuer Code, wird aktualisiert",
+    "rescan": "Neu einlesen",
+    "repoAria": "Welches Repo die Seite zeigt",
+    "repoOption": "{{alias}} – {{name}}",
+    "queued": "wartet auf einen freien Platz …"
+  },
+  "noRepo": {
+    "title": "Noch kein Repo verbunden",
+    "text": "Verbinde das GitHub-Repo des Teams – Incuzio liest nur. Danach zeichnet es die Landkarte von selbst: welche Datei welche benutzt, welche Funktionen, Tabellen und Schnittstellen es gibt.",
+    "link": "Zu den Integrationen"
+  },
+  "empty": {
+    "branchTitle": "Im Branch „{{name}}“ liegt kein Code",
+    "mainTitle": "Im Hauptzweig „{{name}}“ liegt kein Code",
+    "read": "Incuzio hat „{{ref}}“ von {{repo}} gelesen.",
+    "readFiles_one": "Incuzio hat „{{ref}}“ von {{repo}} gelesen: {{num}} Datei, aber keine davon ist Code, den es auswertet.",
+    "readFiles_other": "Incuzio hat „{{ref}}“ von {{repo}} gelesen: {{num}} Dateien, aber keine davon ist Code, den es auswertet.",
+    "skipped_one": "{{num}} Datei wurde nicht eingelesen (zu groß, Pfad zu lang oder kein lesbarer Text).",
+    "skipped_other": "{{num}} Dateien wurden nicht eingelesen (zu groß, Pfad zu lang oder kein lesbarer Text).",
+    "languages": "Ausgewertet werden TypeScript, JavaScript, Python, C#, Go, Rust, Lua, GDScript und SQL.",
+    "inBranch": "<b>Liegt euer Code in einem Branch?</b> Schau hinein – die Landkarte zeigt dann seinen Stand:",
+    "noOthers": "Andere Branches gibt es in diesem Repo nicht. Sobald Code im Hauptzweig liegt, erscheint die Landkarte.",
+    "noOthersAdmin": "Andere Branches gibt es in diesem Repo nicht. Sobald Code im Hauptzweig liegt, erscheint die Landkarte – oder gleich mit „Neu einlesen“.",
+    "defaultBranch": "Soll die Landkarte von sich aus einen anderen Stand zeigen, stellt ihn auf GitHub als Hauptzweig ein (Settings → General → Default branch)."
+  },
+  "toMain": "Zum Hauptzweig „{{name}}“",
+  "toMainShort": "Zum Hauptzweig",
+  "building": {
+    "failed": "Die Landkarte konnte nicht erzeugt werden",
+    "branch": "Der Branch „{{name}}“ wird eingelesen …",
+    "map": "Die Landkarte wird eingelesen …",
+    "text": "Incuzio holt den Code einmal von GitHub und wertet ihn aus. Das dauert meist unter einer Minute; die Seite aktualisiert sich von selbst."
+  },
+  "branchNote": "Du schaust in den Branch <b>{{branch}}</b> – nicht in den Hauptzweig „{{main}}“. Landkarte, Suche, Abgleich und Daten zeigen seinen Stand.",
+  "failedNote": "Du siehst noch die ältere Karte, weil das Einlesen nicht geklappt hat.",
+  "tabs": {
+    "aria": "Ansicht",
+    "map": "Landkarte",
+    "check": "Abgleich",
+    "branches": "Branches",
+    "data": "Daten & Schnittstellen"
+  },
+  "totals": {
+    "skipped": "{{num}} übersprungen"
+  },
+  "badge": {
+    "tests": "Tests"
+  },
+  "module": {
+    "direct": "direkt im Ordner",
+    "openDirect": "Dateien zeigen, die unmittelbar in {{name}} liegen (nicht in einem Unterordner)",
+    "open": "Dateien in {{name}} zeigen",
+    "noDesc": "Im Code steht keine Beschreibung zu diesem Baustein.",
+    "uses": "Benutzt:",
+    "usedBy": "Wird benutzt von:"
+  },
+  "steps": {
+    "system": "System",
+    "modules": "Bausteine",
+    "files": "Dateien",
+    "symbols": "Funktionen"
+  },
+  "zoom": {
+    "backTop": "Du bist ganz oben, beim System",
+    "backStep": "Einen Schritt zurück (wie „Zurück“ im Browser)",
+    "up": "Eine Stufe höher",
+    "aria": "Zoomstufe",
+    "stepTitle": "Zurück zur Stufe „{{name}}“"
+  },
+  "crumbs": {
+    "repo": "Repo",
+    "aria": "Wo bin ich?",
+    "here": "Hierhin zurück",
+    "all": "Alle Repos"
+  },
+  "tools": {
+    "untouch": "Markierung aufheben",
+    "heatTitle": "Wo wurde in den letzten {{days}} Tagen am meisten geändert?",
+    "heat": "Wärmebild"
+  },
+  "about": {
+    "title": "Worum es geht",
+    "from": "{{from}} ganz oben im Repo"
+  },
+  "groups": {
+    "otherFolders": "Weitere Ordner",
+    "top": "Oberste Ebene"
+  },
+  "area": {
+    "open": "In {{name}} hineinzoomen",
+    "pkgTitle": "So heißt dieses Paket in seiner Paket-Datei",
+    "pkg": "Paket {{name}}",
+    "noDesc": "Im Code steht keine Beschreibung zu diesem Bereich (keine README, keine Paket-Beschreibung)."
+  },
+  "legend": {
+    "hover": "Mauszeiger auf eine Karte:",
+    "out": "davon hängt sie ab",
+    "in": "das hängt von ihr ab",
+    "heat": "je kräftiger, desto mehr Commits in {{days}} Tagen"
+  },
+  "check": {
+    "unmappedTitle": "Bausteine ohne Element auf einem Board",
+    "unmappedText": "Diese Ordner gibt es im Code, aber kein Element eines Boards zeigt auf sie. Leg sie mit einem Klick als Element mit Code-Pfad auf einen Bereich – dort gibst du ihnen Namen, Beschreibung und Verbindungen. Oder lass Claude Code mit <code>/incuzio:landkarte</code> eine fachlich gruppierte Karte zeichnen.",
+    "board": "Bereich",
+    "boardAria": "Bereich, auf den die Bausteine gelegt werden",
+    "placeAll": "Alle {{n}} aufs Board",
+    "noBoards": "Leg zuerst einen Bereich an, dann kannst du die Bausteine dort ablegen.",
+    "placeTitle": "Als Element mit Code-Pfad auf den gewählten Bereich legen",
+    "place": "Aufs Board",
+    "allMapped": "Jeder Baustein steht auf einem Board.",
+    "deadTitle": "Verweise ins Leere",
+    "deadBranch": "Diese Elemente zeigen auf Pfade, die es im Branch „{{branch}}“ nicht gibt. Das Schild „veraltet“ auf dem Board richtet sich weiter nach dem Hauptzweig.",
+    "deadMain": "Diese Elemente zeigen auf Pfade, die es im Hauptzweig nicht (mehr) gibt – umbenannt oder gelöscht. Auf dem Board tragen sie das Schild „veraltet“.",
+    "deadMainRepo": "Diese Elemente zeigen auf Pfade, die es im Hauptzweig von {{repo}} nicht (mehr) gibt – umbenannt oder gelöscht. Auf dem Board tragen sie das Schild „veraltet“.",
+    "ambiguousTitle": "Verweise, die in mehreren Repos passen",
+    "ambiguousText": "Diese Elemente nennen einen Pfad ohne Repo, den es in mehreren Repos gibt. Bis jemand festlegt, gilt das Haupt-Repo (oder das erste mit dem Pfad).",
+    "deadItem": "{{kind}} „{{name}}“",
+    "deadWhere": "in {{board}} → <mono>{{path}}</mono>",
+    "allAlive": "Alle Code-Verweise zeigen auf etwas, das es gibt."
+  },
+  "data": {
+    "model": "Datenmodell",
+    "showFile": "Datei zeigen",
+    "refs": "verweist auf",
+    "noTables": "Im Code wurden keine Tabellen gefunden (gesucht wird nach <code>CREATE TABLE</code> und Prisma-Modellen).",
+    "routes": "Schnittstellen",
+    "servedBy": "bedient von {{name}}",
+    "noRoutes": "Keine Schnittstellen erkannt.",
+    "routesNote": "Erkannt aus dem Code (Express, Fastify, Hono, NestJS, Flask, FastAPI). Ungewöhnlich gebaute Schnittstellen können fehlen. Mauszeiger auf eine Zeile: welche Funktion sie bedient.",
+    "packages": "Pakete von außen",
+    "packageUsed_one": "in {{num}} Datei benutzt",
+    "packageUsed_other": "in {{num}} Dateien benutzt"
+  },
+  "overview": {
+    "option": "Alle Repos",
+    "intro": "{{n}} Repos gehören zu diesem Projekt. Jede Karte zeigt, was darin liegt; darunter, wie sie zusammenhängen.",
+    "primary": "Haupt-Repo",
+    "open": "Landkarte öffnen",
+    "elements_one": "{{count}} Element auf dem Board",
+    "elements_other": "{{count}} Elemente auf dem Board",
+    "openPrs_one": "{{count}} offener Pull Request",
+    "openPrs_other": "{{count}} offene Pull Requests",
+    "state": {
+      "ready": "Karte fertig",
+      "building": "Wird eingelesen …",
+      "queued": "Wartet auf einen freien Platz …",
+      "error": "Einlesen gescheitert",
+      "none": "Noch nicht eingelesen"
+    },
+    "linksTitle": "Wie die Repos zusammenhängen",
+    "linksHint": "Im Code gefunden: gemeinsame Pakete, gleiche Tabellen und gleiche Adressen (meist ruft ein Repo das andere auf).",
+    "link": {
+      "package": "nutzt Paket {{names}}",
+      "table": "gleiche Tabellen: {{names}}",
+      "address_one": "gleiche Adresse: {{names}}",
+      "address_other": "gleiche Adressen: {{count}}, z. B. {{names}}"
+    },
+    "linksNone": "Zwischen den Repos wurden keine Verbindungen gefunden.",
+    "samples": "Beispiele",
+    "searchPlaceholder": "In allen Repos suchen …"
+  }
+}

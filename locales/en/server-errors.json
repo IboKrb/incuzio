@@ -1,0 +1,311 @@
+{
+  "format": {
+    "quoted": "“{{text}}”"
+  },
+  "common": {
+    "notFound": "Not found",
+    "notSignedIn": "Not signed in",
+    "invalidOrigin": "Invalid origin",
+    "invalidRequest": "Invalid request",
+    "invalidJson": "The request isn't valid JSON.",
+    "requestTooLarge": "The request is too large.",
+    "serverError": "Something went wrong on the server.",
+    "adminRequired": "You need admin rights for this.",
+    "noPermission": "You don't have the rights for this.",
+    "tooManyRequests": "Too many requests.",
+    "unknownPerson": "Unknown"
+  },
+  "apiIndex": {
+    "description": "The interface for bots, scripts and AI systems is at /api/v1 and needs a team API key. `endpoints` lists every endpoint with description, parameters and examples – no key needed.",
+    "mcpAbout": "Model Context Protocol (Streamable HTTP) for AI agents. Sign in with a person's account via OAuth 2.1 (see oauth) or with the same API key as for the REST API."
+  },
+  "auth": {
+    "tooManyAttemptsLater": "Too many attempts. Please try again later.",
+    "tooManyAttemptsMinutes": "Too many attempts. Please try again in a few minutes.",
+    "usernameInvalid": "Username: 3–24 characters; letters, numbers, dot, hyphen and underscore are allowed.",
+    "emailInvalid": "Please enter a valid email address.",
+    "passwordTooShort": "The password needs at least 8 characters.",
+    "inviteOnly": "New accounts are only possible here with an invite link.",
+    "usernameTaken": "This username is already taken.",
+    "emailTaken": "There's already an account with this email.",
+    "usernameOrEmailTaken": "Username or email is already taken.",
+    "wrongCredentials": "Wrong username/email or password."
+  },
+  "avatar": {
+    "wrongFormat": "Please send an image as PNG, JPEG or WebP.",
+    "tooLarge": "The image is too large (400 KB max).",
+    "unreadable": "That's not an image Incuzio can read.",
+    "tooMany": "Too many images in a short time. Try again in a moment.",
+    "notFound": "Image not found"
+  },
+  "team": {
+    "notFound": "Team not found",
+    "nameRequired": "Give your team a name.",
+    "nameEmpty": "The name can't be empty.",
+    "iconInvalid": "`icon` is the name of an icon or empty.",
+    "colorInvalid": "`color` is one of: {{colors}} – or empty.",
+    "statsPerPersonInvalid": "`statsPerPerson` is true or false.",
+    "onlyOwnerDelete": "Only the owner can delete the team."
+  },
+  "invite": {
+    "invalid": "This invite link isn't valid (anymore)."
+  },
+  "member": {
+    "notFound": "Member not found",
+    "ownRolesOnly": "You can only change your own roles.",
+    "onlyOwnerGrants": "Only the owner can grant rights.",
+    "ownerRoleFixed": "The owner role can't be changed here.",
+    "ownerCantLeave": "The owner can't leave the team – delete it instead."
+  },
+  "structure": {
+    "conflict": "Some removed types are still in use. Say what should happen to those items."
+  },
+  "board": {
+    "nameRequired": "Give the board a name.",
+    "notFound": "Board not found",
+    "deleteNotAllowed": "Only admins or whoever created the board can delete it."
+  },
+  "event": {
+    "notFound": "Event not found",
+    "titleRequired": "The event needs a title.",
+    "dateInvalid": "“{{value}}” isn't a valid date – expected is YYYY-MM-DD, e.g. 2027-03-15.",
+    "endDateInvalid": "“{{value}}” isn't a valid end date – expected is YYYY-MM-DD.",
+    "endBeforeStart": "The end date is before the start date."
+  },
+  "task": {
+    "titleRequired": "The task needs a title.",
+    "effortInvalid": "Effort in points: 1, 2, 3, 5 or 8.",
+    "notFound": "Task not found",
+    "doesNotExist": "This task doesn't exist."
+  },
+  "sprint": {
+    "nameRequired": "The sprint needs a name.",
+    "notFound": "Sprint not found"
+  },
+  "file": {
+    "noneReceived": "No file received.",
+    "notFound": "File not found",
+    "tooLarge": "The file is too large ({{mb}} MB max).",
+    "defaultName": "file"
+  },
+  "unfurl": {
+    "invalidUrl": "Invalid address"
+  },
+  "item": {
+    "gone": "This item doesn't exist anymore."
+  },
+  "comment": {
+    "empty": "The comment is empty.",
+    "notFound": "Comment not found",
+    "ownOnly": "You can only delete your own comments."
+  },
+  "integrations": {
+    "discordInvalid": "That's not a valid Discord webhook address (https://discord.com/api/webhooks/…).",
+    "discordMissing": "No webhook has been set yet.",
+    "discordTestMessage": "{{name}} tested the connection. From now on, news from the team will show up here.",
+    "discordRejected": "Discord didn't accept the message. Is the address still correct?",
+    "tokenNameRequired": "Give the key a name, e.g. “Discord bot”.",
+    "tokenLimit": "More than {{max}} keys per team aren't possible.",
+    "tokenNotFound": "Key not found"
+  },
+  "oauth": {
+    "returnsTo": {
+      "localhost": "to this device (localhost)",
+      "web": "to {{host}}",
+      "app": "to the app “{{app}}”"
+    },
+    "aiLabel": "AI",
+    "defaultClientName": "AI client",
+    "tooManyRegistrations": "Too many registrations – please try again later.",
+    "redirectUrisMissing": "redirect_uris is missing (1 to 10 addresses).",
+    "redirectUrisInsecure": "Redirect addresses must use https; http only for localhost.",
+    "unknownClient": "This AI isn't registered with Incuzio (unknown client_id).",
+    "redirectMismatch": "The redirect address doesn't match this AI.",
+    "responseTypeCode": "Only response_type=code.",
+    "pkceRequired": "PKCE with code_challenge_method=S256 is required.",
+    "wrongResource": "This sign-in is only valid for {{resource}}.",
+    "tooManyPending": "Too many open sign-ins right now – please try again in a moment.",
+    "tooManyRequests": "Too many requests – please wait a moment.",
+    "invalidClient": "Unknown AI or wrong secret.",
+    "codeInvalid": "The code is invalid or has expired.",
+    "codeRedirectMismatch": "redirect_uri doesn't match the code.",
+    "verifierMismatch": "code_verifier doesn't match (PKCE).",
+    "notMemberAnymore": "You're no longer a member of this team.",
+    "refreshInvalid": "The refresh token is invalid. Please sign in again.",
+    "expired": "The sign-in has expired. Please sign in again.",
+    "unsupportedGrant": "Supported: authorization_code, refresh_token.",
+    "accessExpired": "The sign-in has expired or was disconnected. Please sign in again.",
+    "accessNotMember": "You're no longer a member of this team – the connection was removed.",
+    "rateLimit": "Too many requests – at most {{max}} per minute.",
+    "pendingExpired": "This sign-in has expired. Start it again in your AI.",
+    "denied": "The sign-in was declined.",
+    "chooseTeam": "Choose a team you're a member of.",
+    "connectionNotFound": "This connection doesn't exist (anymore)."
+  },
+  "oauthPage": {
+    "title": "Incuzio – Sign-in not possible",
+    "heading": "Sign-in not possible",
+    "hint": "Start the sign-in again in your AI. If it still doesn't work, connect it in Incuzio under Settings → Integrations with an API key."
+  },
+  "github": {
+    "keyUnreadable": "The GitHub App's private key (GITHUB_APP_PRIVATE_KEY) can't be read. Please set it again in the server's environment.",
+    "unreachable": "GitHub can't be reached right now ({{reason}}).",
+    "unreachableTimeout": "GitHub can't be reached right now (timeout).",
+    "notInstalled": "The GitHub App is no longer installed there. Please reconnect.",
+    "accessDenied": "GitHub refused access ({{status}}).",
+    "notFoundOnGithub": "That doesn't exist on GitHub (anymore).",
+    "status": "GitHub answered with {{status}}.",
+    "repoTooBig": "The repo is too big for the automatic map.",
+    "noRepo": "No repo connected.",
+    "fileHidden": "This file isn't shown.",
+    "branchNotFound": "This branch doesn't exist.",
+    "badSignature": "Signature doesn't match.",
+    "invalidJson": "Not valid JSON.",
+    "notConfigured": "The GitHub integration isn't set up on this server yet.",
+    "notConnected": "GitHub isn't connected.",
+    "repoNotConnected": "This repo isn't connected.",
+    "aliasInvalid": "Short name: 2–30 characters, lowercase letters, digits, - and _.",
+    "aliasTaken": "“{{alias}}” is already used by {{repo}}.",
+    "aliasFormer": "“{{alias}}” used to be a name of {{repo}} – old references still point there.",
+    "tooManyRepos": "At most {{max}} repos can be part of the project.",
+    "badRole": "Unknown role. Allowed: {{roles}}.",
+    "primaryInactive": "Only a repo that is part of the project can be the main repo.",
+    "installationNotFound": "This GitHub account isn't connected to the team."
+  },
+  "githubCode": {
+    "noRepo": "This team hasn't connected a GitHub repo (in the app under Settings → Integrations → GitHub).",
+    "aiOff": "The team has turned off code reading for AIs (Settings → Integrations → GitHub).",
+    "noRepoShared": "The GitHub App hasn't been given access to any repo yet.",
+    "pickRepo": "Several repos are connected – name one with `repo`: {{repos}}.",
+    "repoNotConnected": "The repo “{{name}}” isn't connected. Connected: {{repos}}.",
+    "repoAmbiguous": "“{{name}}” fits several repos. Use the short name or owner/name: {{repos}}.",
+    "repoAiOff": "AIs may not read the repo {{name}} (Settings → Integrations → GitHub).",
+    "aiOffAllRepos": "AIs may not read any repo of this project (Settings → Integrations → GitHub).",
+    "branchInSeveral": "The branch “{{branch}}” exists in {{repos}} – name the repo with `repo`.",
+    "fileCount_one": "{{count}} file",
+    "fileCount_other": "{{count}} files",
+    "listHead": "{{repo}} ({{ref}}): {{files}}{{dir}}{{search}}{{shown}}{{truncated}}. Hidden: .env, keys and credentials.",
+    "listDir": " in {{dir}}/",
+    "listSearch": " matching “{{search}}”",
+    "listShown": ", showing {{shown}} – narrow down with dir or search",
+    "listTruncated": " (list shortened by GitHub, very large repo)",
+    "binary": "{{path}} is a binary file ({{size}} B) and isn't shown. {{url}}",
+    "readHead": "{{file}} ({{ref}}), lines {{from}}–{{to}} of {{total}}{{truncated}}{{more}}",
+    "readTruncated": " (very large file, only the beginning loaded)",
+    "readMore": " – continue with from: {{next}}",
+    "alsoIn": "(also in {{repos}} – e.g. {{example}})",
+    "hiddenForAi_one": "{{count}} more repo isn't shared with AIs.",
+    "hiddenForAi_other": "{{count}} more repos aren't shared with AIs."
+  },
+  "marks": {
+    "targetMissing": "Name a board (board_id, optionally with item_id) or a task (task_id).",
+    "itemNeedsBoard": "item_id needs the board_id of its board.",
+    "boardUnknown": "The board “{{id}}” doesn't exist in this team.",
+    "itemUnknown": "The item “{{id}}” doesn't exist on this board.",
+    "taskUnknown": "The task “{{id}}” doesn't exist in this team.",
+    "noteRequired": "Say in a short sentence what's being worked on (note).",
+    "tooMany": "The team already has {{max}} marks. End one of yours first.",
+    "lineBoard": "board “{{name}}”",
+    "lineFrame": "frame “{{name}}” [{{id}}]",
+    "lineItem": "item “{{name}}” [{{id}}]",
+    "lineTask": "task “{{title}}” [{{id}}]",
+    "line": "{{actor}} – {{where}}: {{note}} (until {{until}})",
+    "notice": "Note: someone else is working on this board right now – {{marks}}. Coordinate first (comment or tell your human) before you rebuild bigger parts there or change other people's work.",
+    "gone": "This mark doesn't exist anymore.",
+    "othersOnlyAdmins": "Only owners and admins can remove other people's marks."
+  },
+  "taskLinks": {
+    "notLinked": "Item “{{item}}” wasn't linked to the task.",
+    "boardUnknown": "Item “{{item}}”: board “{{board}}” doesn't exist in the team, not linked.",
+    "boardMissing": "Item “{{item}}”: board is missing (board_id), not linked.",
+    "itemUnknown": "Item “{{item}}” doesn't exist on this board, not linked."
+  },
+  "stats": {
+    "formerMember": "Former members",
+    "nobody": "Nobody",
+    "noLabel": "no label",
+    "featureFallback": "Feature",
+    "review": {
+      "head_one": "Sprint “{{name}}”{{goal}}: {{done}} of {{count}} task done",
+      "head_other": "Sprint “{{name}}”{{goal}}: {{done}} of {{count}} tasks done",
+      "goal": " (goal: {{goal}})",
+      "reached": " – goal reached.",
+      "left": ". Left over: {{tasks}}.",
+      "people": " Done by: {{people}}."
+    },
+    "text": {
+      "range": "{{from}} to {{to}}",
+      "start": "start",
+      "today": "today",
+      "allTime": "all time",
+      "title": "# Statistics ({{range}})",
+      "totals": "Done: {{done}} tasks, effort {{effort}} points · created: {{created}} · open now: {{open}} · overdue: {{overdue}}",
+      "cycle": "Cycle time (started → done): average {{avg}} days, median {{median}} days",
+      "perPersonOff": "Note: statistics per person are turned off in this team – there are only team numbers, no names.",
+      "doneByMonth": "## Done per month",
+      "monthLine": "- {{month}}: {{total}} (effort {{effort}}){{people}}",
+      "people": "## People",
+      "personLine": "- {{name}}: done {{done}}, effort {{effort}}, open {{open}}",
+      "humansVsAi": "## Humans and AI",
+      "humansVsAiLine": "- Tasks done: humans {{doneHuman}}, AI {{doneAi}} · created: humans {{createdHuman}}, AI {{createdAi}} · board changes: humans {{boardHuman}}, AI {{boardAi}}",
+      "sprints": "## Sprints",
+      "sprintLine": "- {{name}} ({{status}}): {{done}} of {{planned}} done, effort {{effortDone}}/{{effortPlanned}}",
+      "sprintReview": "## Sprint review",
+      "features": "## Features",
+      "featureLine": "- {{name}}{{state}}: {{done}}/{{tasks}} tasks, effort {{effort}}{{finished}}{{code}}",
+      "featureFinished": ", done on {{date}}",
+      "featureFinishedAfter": ", done on {{date}} after {{days}} days",
+      "featureCode_one": ", {{count}} branch, {{prs}} pull requests ({{merged}} merged)",
+      "featureCode_other": ", {{count}} branches, {{prs}} pull requests ({{merged}} merged)",
+      "bestFeatures": "Month with the most finished features: {{month}} ({{count}})",
+      "bestEffort": "Month with the most effort: {{month}} ({{effort}} points)",
+      "overdue": "## Overdue",
+      "overdueLine": "- “{{title}}” due {{due}}{{assignee}}",
+      "slowest": "## Longest cycle times",
+      "slowLine": "- “{{title}}”: {{days}} days",
+      "peak": "Busiest time: {{weekday}} {{from}}:00–{{to}}:00 · busiest boards: {{boards}}"
+    },
+    "filter": {
+      "perPersonOff": "Statistics per person are turned off in this team – so filtering by person isn't possible.",
+      "personUnknown": "This person isn't in the team.",
+      "sprintUnknown": "This sprint doesn't exist.",
+      "boardUnknown": "This board doesn't exist."
+    }
+  },
+  "fetch": {
+    "notPublic": "This address isn't publicly reachable (local or in an internal network) – the server only fetches public addresses.",
+    "httpOnly": "Only addresses starting with http:// or https:// work.",
+    "noPort": "Addresses with a custom port aren't allowed.",
+    "noCredentials": "Addresses with credentials (name:password@…) aren't allowed.",
+    "invalidUrl": "That's not a valid web address. Expected is the full address of a file, e.g. https://example.com/image.png.",
+    "tooSlow": "The download took too long (over {{seconds}} seconds).",
+    "tooBig": "The file is too large – via a web address at most {{mb}} MB are possible.",
+    "hostUnknown": "The server “{{host}}” doesn't exist or can't be found right now.",
+    "unreachable": "“{{host}}” can't be reached{{code}}.",
+    "badRedirect": "The address redirects to an invalid address.",
+    "status": "The address answers with status {{status}}.",
+    "statusAuth": "The address answers with status {{status}} – it requires a sign-in or doesn't allow requests from servers. Only what's available without signing in can be fetched.",
+    "statusGone": "The address answers with status {{status}} – there's nothing there (anymore).",
+    "isWebpage": "The address points to a web page, not a file. Use the direct address of the image or file – or put the page on the board as a link.",
+    "interrupted": "The transfer stopped before the file was complete.",
+    "empty": "The address returns an empty file.",
+    "tooManyRedirects": "The address redirects too often."
+  },
+  "report": {
+    "notFound": "This report doesn't exist.",
+    "kind": "Choose the kind of report: {{values}}.",
+    "noSprint": "There is no running or completed sprint for a sprint report.",
+    "noActiveSprint": "No sprint is running right now.",
+    "sprintUnknown": "This sprint doesn't exist in this team.",
+    "week": "Give the week as current, last or a date (YYYY-MM-DD).",
+    "weekFuture": "This week hasn't started yet.",
+    "weekTooOld": "Weekly reports go back at most two years.",
+    "titleTooLong": "The title can be at most {{max}} characters long.",
+    "noteTooLong": "The conclusion can be at most {{max}} characters long.",
+    "nothingToChange": "Give a new title or a conclusion.",
+    "limit": "This team already has {{max}} reports. Delete old ones first.",
+    "tooBig": "This report would be too big to save.",
+    "rateLimit": "Too many reports in a short time – wait a moment.",
+    "deleteNotAllowed": "Only whoever created the report or an admin can delete it."
+  }
+}

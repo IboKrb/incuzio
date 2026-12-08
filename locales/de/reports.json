@@ -1,0 +1,102 @@
+{
+  "title": "Berichte",
+  "intro": "Momentaufnahmen eurer Sprints, Wochen und des Projekts – gespeichert, wie sie waren, bereit zum Weitergeben.",
+  "new": "Neuer Bericht",
+  "partFailed": "Die Berichte konnten nicht geladen werden. Lade die Seite neu, um es noch einmal zu versuchen.",
+  "kind": {
+    "sprint": "Sprint-Bericht",
+    "weekly": "Wochenstatus",
+    "project": "Projektstand"
+  },
+  "kindHint": {
+    "sprint": "Plan und Ergebnis eines Sprints: was erledigt ist, was offen blieb, was sich unterwegs geändert hat, dazu der Verlauf.",
+    "weekly": "Eine Woche von Montag bis Sonntag: erledigt, angefangen, überfällig und als Nächstes fällig, dazu Entscheidungen und Aktivität.",
+    "project": "Das ganze Projekt im Moment: Sprints, Meilensteine, Aufgaben, Ziele, Entscheidungen und Bausteine."
+  },
+  "filter": {
+    "aria": "Berichte einer Art zeigen",
+    "all": "Alle",
+    "sprint": "Sprint",
+    "weekly": "Woche",
+    "project": "Projekt"
+  },
+  "list": {
+    "by": "von {{name}}",
+    "ai": "KI",
+    "aiHint": "Von einer KI erstellt",
+    "hasNote": "mit Fazit",
+    "range": "{{from}} – {{to}}",
+    "options": "Optionen für „{{title}}“",
+    "more": "Ältere laden",
+    "loadingMore": "Lädt …",
+    "none": "Keine Berichte dieser Art."
+  },
+  "empty": {
+    "title": "Noch keine Berichte",
+    "text": "Ein Bericht hält die Zahlen eines Sprints, einer Woche oder des ganzen Projekts fest – zum späteren Nachlesen, mit eurem Fazit und zum Weitergeben als Markdown oder PDF.",
+    "action": "Ersten Bericht erstellen",
+    "agents": "KIs erstellen Berichte mit incuzio_create_report und ergänzen ihr Fazit mit incuzio_update_report."
+  },
+  "create": {
+    "title": "Neuer Bericht",
+    "kind": "Art",
+    "sprint": "Sprint",
+    "sprintOption": "{{name}} ({{status}})",
+    "noSprints": "Dieses Team hat noch keine Sprints. Leg zuerst einen auf dem Aufgaben-Board an.",
+    "week": "Woche",
+    "weekOption": {
+      "current": "Diese Woche",
+      "last": "Letzte Woche",
+      "pick": "Andere …"
+    },
+    "weekDay": "Ein beliebiger Tag dieser Woche",
+    "range": "{{from}} – {{to}}",
+    "project": "Der Bericht hält den Stand des ganzen Projekts fest, wie er gerade ist.",
+    "titleLabel": "Titel (optional)",
+    "noteLabel": "Fazit (optional)",
+    "notePlaceholder": "Was lief gut, was nicht, was kommt als Nächstes – Markdown geht.",
+    "submit": "Bericht erstellen",
+    "creating": "Wird erstellt …",
+    "saved": "Bericht gespeichert"
+  },
+  "view": {
+    "back": "Alle Berichte",
+    "asOf": "Stand {{date}}",
+    "by": "von {{name}}",
+    "markdown": "Markdown",
+    "pdf": "PDF",
+    "downloadAria": "Als {{format}} herunterladen",
+    "saved": "{{name}} gespeichert",
+    "failed": "Der Bericht konnte nicht heruntergeladen werden.",
+    "again": "Mit aktuellen Zahlen neu erstellen",
+    "againHint": "Legt einen neuen Bericht mit denselben Einstellungen an – dieser bleibt, wie er ist.",
+    "againDone": "Neuer Bericht mit aktuellen Zahlen gespeichert",
+    "more": "Weitere Aktionen",
+    "rename": "Umbenennen",
+    "renameTitle": "Bericht umbenennen",
+    "renameLabel": "Titel",
+    "renameHint": "Leer lassen für den automatischen Titel.",
+    "renamed": "Bericht umbenannt",
+    "delete": "Löschen",
+    "deleteTitle": "Bericht löschen?",
+    "deleteText": "„{{title}}“ wird endgültig gelöscht. Heruntergeladene Dateien bleiben unberührt.",
+    "deleted": "Bericht gelöscht",
+    "notFound": "Diesen Bericht gibt es nicht (mehr).",
+    "loadFailed": "Der Bericht konnte nicht geladen werden.",
+    "caveats": "Gut zu wissen",
+    "graphLink": "Im Wissensgraph ansehen"
+  },
+  "note": {
+    "title": "Fazit",
+    "empty": "Noch kein Fazit. Schreib eins – oder lass es eine KI über incuzio_update_report ergänzen.",
+    "write": "Fazit schreiben",
+    "edit": "Bearbeiten",
+    "label": "Fazit (Markdown)",
+    "hint": "Strg+Enter speichert · Esc bricht ab",
+    "hintMac": "⌘+Enter speichert · Esc bricht ab",
+    "by": "Fazit von {{name}} · {{date}}",
+    "count": "{{n}} / {{max}}",
+    "saved": "Fazit gespeichert",
+    "removed": "Fazit entfernt"
+  }
+}

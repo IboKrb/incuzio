@@ -1,0 +1,119 @@
+{
+  "title": "Knowledge graph",
+  "intro": "All building blocks from all boards and how they are connected.",
+  "stats": {
+    "nodes_one": "{{n}} item",
+    "nodes_other": "{{n}} items",
+    "edges_one": "{{n}} connection",
+    "edges_other": "{{n}} connections",
+    "boards_one": "{{n}} board",
+    "boards_other": "{{n}} boards"
+  },
+  "reload": "Reload",
+  "updatedAt": "As of {{time}}",
+  "stale": "Something has changed since loading",
+  "staleHint": "Reload to see the current state",
+  "loadFailed": "The graph could not be loaded.",
+  "retry": "Try again",
+  "nodeGone": "This item no longer exists.",
+  "nodeNotInGraph": "This item is not part of the knowledge graph – give it a type or connect it with an arrow.",
+  "nodeCut": "This item is not among the items shown – the project is very large.",
+  "filterAria": "Filter the graph",
+  "scope": {
+    "label": "Show",
+    "core": "Building blocks",
+    "coreHint": "Items with a type or a connection",
+    "all": "Everything",
+    "allHint": "Also notes, texts and links without type or connection"
+  },
+  "board": {
+    "label": "Board",
+    "all": "All boards"
+  },
+  "sameName": "Link same names",
+  "sameNameHint": "Items with the same name and type on different boards get a dashed gray line. Nobody drew it – it is derived.",
+  "kinds": {
+    "label": "Types",
+    "none": "Without type",
+    "toggle": "Show or hide {{name}}"
+  },
+  "search": {
+    "label": "Find an item",
+    "placeholder": "Search in the graph…",
+    "none": "No match",
+    "pickTarget": "Choose the destination…"
+  },
+  "empty": {
+    "title": "Nothing to show yet",
+    "text": "Give items on a board a type or connect them with arrows – they will appear here.",
+    "toBoards": "Go to boards",
+    "noEdges": "No connections yet. Arrows between items appear here as lines.",
+    "filtered": "Nothing matches the filter.",
+    "reset": "Reset filter"
+  },
+  "truncated": "Very large project: showing the {{shown}} most connected of {{total}} items.",
+  "zoom": {
+    "label": "View",
+    "in": "Zoom in",
+    "out": "Zoom out",
+    "fit": "Show everything"
+  },
+  "help": "Drag to move · wheel to zoom · click for details · Shift-click a second item for the path · double-click opens the item · keys: + − 0, arrows, Esc, Enter",
+  "aria": {
+    "graph": "Knowledge graph with {{nodes}} items and {{edges}} connections. Use the search to select an item; its connections are listed next to it.",
+    "selected_one": "Selected: {{name}}, {{kind}}, {{count}} connection",
+    "selected_other": "Selected: {{name}}, {{kind}}, {{count}} connections",
+    "path_one": "Path: {{count}} step",
+    "path_other": "Path: {{count}} steps"
+  },
+  "overview": {
+    "title": "Overview",
+    "nodes": "Items",
+    "edges": "Connections",
+    "boards": "Boards",
+    "islands": "Islands",
+    "islandsHint": "Groups of items connected to each other but not to the rest",
+    "hubs": "Central building blocks",
+    "hubsHint": "The most arrows",
+    "isolated": "Not connected",
+    "isolatedHint": "Items with a type but no arrow – often a missing link.",
+    "isolatedNone": "Everything with a type is connected.",
+    "more": "+ {{n}} more"
+  },
+  "panel": {
+    "aria": "Details in the knowledge graph",
+    "close": "Close details",
+    "open": "Open on board",
+    "board": "Board",
+    "group": "Frame",
+    "code": "Code",
+    "connections_one": "{{count}} connection",
+    "connections_other": "{{count}} connections",
+    "none": "No connections – draw an arrow on the board.",
+    "out": "outgoing",
+    "in": "incoming",
+    "undirected": "without direction",
+    "sameName": "same name",
+    "connected": "connected",
+    "connAria": "{{dir}}: {{rel}}, {{name}}",
+    "pathTo": "Path to…"
+  },
+  "path": {
+    "title": "Path",
+    "pickHint": "Click a second item or choose it in the search.",
+    "directed": "Follow arrow direction",
+    "steps_one": "{{count}} step",
+    "steps_other": "{{count}} steps",
+    "none": "No connection within {{max}} steps.",
+    "differentIslands": "The two items are on different islands – nothing connects them yet.",
+    "noneDirected": "No path along the arrows – ignoring the direction, the two are connected.",
+    "clear": "Close path",
+    "showStep": "Show {{name}} in the graph"
+  },
+  "check": {
+    "verified": "verified",
+    "unverifiedAi": "unverified (AI)",
+    "changedSinceVerification": "changed since verification",
+    "verificationOutdated": "verification outdated"
+  }
+}

@@ -1,0 +1,119 @@
+{
+  "title": "Wissensgraph",
+  "intro": "Alle Bausteine aus allen Bereichen und wie sie zusammenhängen.",
+  "stats": {
+    "nodes_one": "{{n}} Element",
+    "nodes_other": "{{n}} Elemente",
+    "edges_one": "{{n}} Verbindung",
+    "edges_other": "{{n}} Verbindungen",
+    "boards_one": "{{n}} Bereich",
+    "boards_other": "{{n}} Bereiche"
+  },
+  "reload": "Neu laden",
+  "updatedAt": "Stand {{time}}",
+  "stale": "Seit dem Laden hat sich etwas geändert",
+  "staleHint": "Neu laden, um den aktuellen Stand zu sehen",
+  "loadFailed": "Der Graph konnte nicht geladen werden.",
+  "retry": "Erneut versuchen",
+  "nodeGone": "Dieses Element gibt es nicht mehr.",
+  "nodeNotInGraph": "Dieses Element gehört nicht zum Wissensgraphen – gib ihm eine Art oder verbinde es mit einem Pfeil.",
+  "nodeCut": "Dieses Element ist nicht unter den gezeigten – das Projekt ist sehr groß.",
+  "filterAria": "Graph filtern",
+  "scope": {
+    "label": "Zeigen",
+    "core": "Bausteine",
+    "coreHint": "Elemente mit Art oder Verbindung",
+    "all": "Alles",
+    "allHint": "Auch Notizen, Texte und Links ohne Art oder Verbindung"
+  },
+  "board": {
+    "label": "Bereich",
+    "all": "Alle Bereiche"
+  },
+  "sameName": "Gleiche Namen verbinden",
+  "sameNameHint": "Elemente mit gleichem Namen und gleicher Art auf verschiedenen Bereichen bekommen eine gestrichelte graue Linie. Niemand hat sie gezeichnet – sie ist abgeleitet.",
+  "kinds": {
+    "label": "Arten",
+    "none": "Ohne Art",
+    "toggle": "{{name}} ein- oder ausblenden"
+  },
+  "search": {
+    "label": "Element finden",
+    "placeholder": "Im Graphen suchen …",
+    "none": "Kein Treffer",
+    "pickTarget": "Ziel wählen …"
+  },
+  "empty": {
+    "title": "Noch nichts zu zeigen",
+    "text": "Gib Elementen auf einem Bereich eine Art oder verbinde sie mit Pfeilen – dann erscheinen sie hier.",
+    "toBoards": "Zu den Bereichen",
+    "noEdges": "Noch keine Verbindungen. Pfeile zwischen Elementen erscheinen hier als Linien.",
+    "filtered": "Nichts passt zum Filter.",
+    "reset": "Filter zurücksetzen"
+  },
+  "truncated": "Sehr großes Projekt: gezeigt werden die {{shown}} am stärksten verbundenen von {{total}} Elementen.",
+  "zoom": {
+    "label": "Ansicht",
+    "in": "Vergrößern",
+    "out": "Verkleinern",
+    "fit": "Alles zeigen"
+  },
+  "help": "Ziehen verschiebt · Mausrad zoomt · Klick zeigt Details · Umschalt-Klick auf ein zweites Element zeigt den Weg · Doppelklick öffnet das Element · Tasten: + − 0, Pfeile, Esc, Enter",
+  "aria": {
+    "graph": "Wissensgraph mit {{nodes}} Elementen und {{edges}} Verbindungen. Über die Suche wählst du ein Element aus; seine Verbindungen stehen daneben.",
+    "selected_one": "Ausgewählt: {{name}}, {{kind}}, {{count}} Verbindung",
+    "selected_other": "Ausgewählt: {{name}}, {{kind}}, {{count}} Verbindungen",
+    "path_one": "Weg: {{count}} Schritt",
+    "path_other": "Weg: {{count}} Schritte"
+  },
+  "overview": {
+    "title": "Überblick",
+    "nodes": "Elemente",
+    "edges": "Verbindungen",
+    "boards": "Bereiche",
+    "islands": "Inseln",
+    "islandsHint": "Gruppen von Elementen, die untereinander, aber nicht mit dem Rest verbunden sind",
+    "hubs": "Zentrale Bausteine",
+    "hubsHint": "Die meisten Pfeile",
+    "isolated": "Ohne Verbindung",
+    "isolatedHint": "Elemente mit Art, aber ohne Pfeil – oft fehlt ein Bezug.",
+    "isolatedNone": "Alles mit Art ist verbunden.",
+    "more": "+ {{n}} weitere"
+  },
+  "panel": {
+    "aria": "Details im Wissensgraphen",
+    "close": "Details schließen",
+    "open": "Auf dem Board öffnen",
+    "board": "Bereich",
+    "group": "Rahmen",
+    "code": "Code",
+    "connections_one": "{{count}} Verbindung",
+    "connections_other": "{{count}} Verbindungen",
+    "none": "Keine Verbindungen – zieh auf dem Board einen Pfeil.",
+    "out": "ausgehend",
+    "in": "eingehend",
+    "undirected": "ohne Richtung",
+    "sameName": "gleicher Name",
+    "connected": "verbunden",
+    "connAria": "{{dir}}: {{rel}}, {{name}}",
+    "pathTo": "Weg zu …"
+  },
+  "path": {
+    "title": "Weg",
+    "pickHint": "Klick auf ein zweites Element oder wähl es in der Suche.",
+    "directed": "Pfeilrichtung beachten",
+    "steps_one": "{{count}} Schritt",
+    "steps_other": "{{count}} Schritte",
+    "none": "Keine Verbindung innerhalb von {{max}} Schritten.",
+    "differentIslands": "Die beiden Elemente liegen auf verschiedenen Inseln – noch verbindet sie nichts.",
+    "noneDirected": "Kein Weg in Pfeilrichtung – ohne Pfeilrichtung hängen die beiden zusammen.",
+    "clear": "Weg schließen",
+    "showStep": "{{name}} im Graphen zeigen"
+  },
+  "check": {
+    "verified": "geprüft",
+    "unverifiedAi": "ungeprüft (KI)",
+    "changedSinceVerification": "seit Prüfung geändert",
+    "verificationOutdated": "Prüfung veraltet"
+  }
+}

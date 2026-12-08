@@ -1,0 +1,119 @@
+{
+  "title": "Bilgi grafiği",
+  "intro": "Tüm panolardaki yapı taşları ve birbirlerine nasıl bağlandıkları.",
+  "stats": {
+    "nodes_one": "{{n}} öğe",
+    "nodes_other": "{{n}} öğe",
+    "edges_one": "{{n}} bağlantı",
+    "edges_other": "{{n}} bağlantı",
+    "boards_one": "{{n}} pano",
+    "boards_other": "{{n}} pano"
+  },
+  "reload": "Yeniden yükle",
+  "updatedAt": "{{time}} itibarıyla",
+  "stale": "Yüklemeden bu yana bir şey değişti",
+  "staleHint": "Güncel durumu görmek için yeniden yükle",
+  "loadFailed": "Grafik yüklenemedi.",
+  "retry": "Tekrar dene",
+  "nodeGone": "Bu öğe artık yok.",
+  "nodeNotInGraph": "Bu öğe bilgi grafiğinin parçası değil – ona bir tür ver veya bir okla bağla.",
+  "nodeCut": "Bu öğe gösterilenler arasında değil – proje çok büyük.",
+  "filterAria": "Grafiği filtrele",
+  "scope": {
+    "label": "Göster",
+    "core": "Yapı taşları",
+    "coreHint": "Türü veya bağlantısı olan öğeler",
+    "all": "Tümü",
+    "allHint": "Türü veya bağlantısı olmayan notlar, metinler ve bağlantılar da"
+  },
+  "board": {
+    "label": "Pano",
+    "all": "Tüm panolar"
+  },
+  "sameName": "Aynı adları bağla",
+  "sameNameHint": "Farklı panolarda aynı ad ve türe sahip öğeler kesikli gri bir çizgi alır. Bunu kimse çizmedi – türetilmiştir.",
+  "kinds": {
+    "label": "Türler",
+    "none": "Türsüz",
+    "toggle": "{{name}} göster veya gizle"
+  },
+  "search": {
+    "label": "Öğe bul",
+    "placeholder": "Grafikte ara…",
+    "none": "Eşleşme yok",
+    "pickTarget": "Hedefi seç…"
+  },
+  "empty": {
+    "title": "Henüz gösterilecek bir şey yok",
+    "text": "Bir panodaki öğelere tür ver veya onları oklarla bağla – burada görünürler.",
+    "toBoards": "Panolara git",
+    "noEdges": "Henüz bağlantı yok. Öğeler arasındaki oklar burada çizgi olarak görünür.",
+    "filtered": "Filtreye uyan bir şey yok.",
+    "reset": "Filtreyi sıfırla"
+  },
+  "truncated": "Çok büyük proje: {{total}} öğeden en çok bağlantılı {{shown}} tanesi gösteriliyor.",
+  "zoom": {
+    "label": "Görünüm",
+    "in": "Yakınlaştır",
+    "out": "Uzaklaştır",
+    "fit": "Tümünü göster"
+  },
+  "help": "Sürükle: taşı · Tekerlek: yakınlaştır · Tıkla: ayrıntılar · İkinci öğeye Shift ile tıkla: yol · Çift tıkla: öğeyi aç · Tuşlar: + − 0, oklar, Esc, Enter",
+  "aria": {
+    "graph": "{{nodes}} öğe ve {{edges}} bağlantı içeren bilgi grafiği. Bir öğe seçmek için aramayı kullan; bağlantıları yanında listelenir.",
+    "selected_one": "Seçildi: {{name}}, {{kind}}, {{count}} bağlantı",
+    "selected_other": "Seçildi: {{name}}, {{kind}}, {{count}} bağlantı",
+    "path_one": "Yol: {{count}} adım",
+    "path_other": "Yol: {{count}} adım"
+  },
+  "overview": {
+    "title": "Genel bakış",
+    "nodes": "Öğeler",
+    "edges": "Bağlantılar",
+    "boards": "Panolar",
+    "islands": "Adalar",
+    "islandsHint": "Birbirine bağlı olup geri kalanla bağlantısı olmayan öğe grupları",
+    "hubs": "Merkezi yapı taşları",
+    "hubsHint": "En çok oka sahip olanlar",
+    "isolated": "Bağlantısız",
+    "isolatedHint": "Türü olan ama oku olmayan öğeler – çoğu zaman bir bağlantı eksiktir.",
+    "isolatedNone": "Türü olan her şey bağlı.",
+    "more": "+ {{n}} tane daha"
+  },
+  "panel": {
+    "aria": "Bilgi grafiğinde ayrıntılar",
+    "close": "Ayrıntıları kapat",
+    "open": "Panoda aç",
+    "board": "Pano",
+    "group": "Çerçeve",
+    "code": "Kod",
+    "connections_one": "{{count}} bağlantı",
+    "connections_other": "{{count}} bağlantı",
+    "none": "Bağlantı yok – panoda bir ok çiz.",
+    "out": "giden",
+    "in": "gelen",
+    "undirected": "yönsüz",
+    "sameName": "aynı ad",
+    "connected": "bağlı",
+    "connAria": "{{dir}}: {{rel}}, {{name}}",
+    "pathTo": "Şuraya yol…"
+  },
+  "path": {
+    "title": "Yol",
+    "pickHint": "İkinci bir öğeye tıkla veya aramada seç.",
+    "directed": "Ok yönünü izle",
+    "steps_one": "{{count}} adım",
+    "steps_other": "{{count}} adım",
+    "none": "{{max}} adım içinde bağlantı yok.",
+    "differentIslands": "İki öğe farklı adalarda – henüz onları bağlayan bir şey yok.",
+    "noneDirected": "Ok yönünde yol yok – yön dikkate alınmadığında iki öğe bağlı.",
+    "clear": "Yolu kapat",
+    "showStep": "{{name}} öğesini grafikte göster"
+  },
+  "check": {
+    "verified": "doğrulandı",
+    "unverifiedAi": "doğrulanmadı (YZ)",
+    "changedSinceVerification": "doğrulamadan sonra değişti",
+    "verificationOutdated": "doğrulama eski"
+  }
+}

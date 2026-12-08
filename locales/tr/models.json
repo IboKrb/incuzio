@@ -1,0 +1,11 @@
+{
+  "claude-opus-5-5": {
+    "hint": "Varsayılan – planlamada en titiz olanı"
+  },
+  "claude-sonnet-5-5": {
+    "hint": "daha hızlı ve yaklaşık yarı fiyatına"
+  },
+  "claude-haiku-5-5": {
+    "hint": "en hızlı ve en ucuzu, basit sorular için"
+  }
+}

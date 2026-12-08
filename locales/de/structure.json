@@ -1,0 +1,375 @@
+{
+  "page": {
+    "title": "Struktur",
+    "intro": "Der gemeinsame Wortschatz für euer Team und eure KIs: welche Arten von Elementen es gibt (z. B. Modul, Schnittstelle, Entscheidung), welche Felder sie haben, wie Verbindungen heißen und welche Status es gibt. KIs halten sich daran – so bleibt eure Projektkarte einheitlich.",
+    "readOnly": "Nur Besitzer und Admins können die Struktur ändern.",
+    "loadFailed": "Das hat nicht geklappt",
+    "unsaved": "Du hast ungespeicherte Änderungen an der Struktur.",
+    "discard": "Verwerfen",
+    "saving": "Speichert …",
+    "saved": "Struktur gespeichert",
+    "savedChanged_one": "Struktur gespeichert – ein Element umgestellt",
+    "savedChanged_other": "Struktur gespeichert – {{count}} Elemente umgestellt",
+    "saveFailed": "Speichern hat nicht geklappt"
+  },
+  "usePreset": {
+    "title": "Vorlage „{{name}}“ übernehmen?",
+    "text": "Arten, Verbindungs-Arten und Status werden durch die Vorlage ersetzt. Beim Speichern fragt Incuzio, was aus Elementen mit entfernten Arten werden soll – gelöscht wird nichts."
+  },
+  "kindList": {
+    "title": "Element-Arten",
+    "add": "Art hinzufügen",
+    "newName": "Neue Art"
+  },
+  "kindCard": {
+    "nameAria": "Name der Art",
+    "noFields": "keine Felder",
+    "used": "{{n}}× benutzt",
+    "unused": "nicht benutzt",
+    "collapse": "Zuklappen",
+    "expand": "Aufklappen",
+    "description": "Beschreibung – wofür diese Art da ist (lesen auch KIs)",
+    "icon": "Symbol",
+    "shape": "Form im Diagramm",
+    "color": "Farbe",
+    "fields": "Felder",
+    "fieldsHint": "erscheinen in der Detail-Leiste jedes Elements dieser Art",
+    "fieldName": "Feldname",
+    "fieldType": "Feldart",
+    "options": "Möglichkeiten",
+    "optionsPlaceholder": "Möglichkeiten, mit Komma getrennt",
+    "requiredTitle": "Pflichtfeld: Elemente dieser Art brauchen einen Wert – KIs werden darauf festgehalten",
+    "required": "Pflicht",
+    "removeField": "Feld entfernen",
+    "newField": "Neues Feld",
+    "addField": "Feld hinzufügen",
+    "remove": "Art entfernen",
+    "defaultYes": "ja",
+    "defaultNo": "nein",
+    "optionsShown": "Angezeigt als: {{list}}"
+  },
+  "shapes": {
+    "rect": "Rechteck",
+    "ellipse": "Ellipse",
+    "diamond": "Raute",
+    "note": "Notizzettel"
+  },
+  "relationList": {
+    "title": "Verbindungs-Arten",
+    "intro": "Wie Pfeile zwischen Elementen heißen. Der Name steht auf dem Pfeil.",
+    "name": "Name",
+    "meaning": "Bedeutung",
+    "dashed": "gestrichelt",
+    "add": "Verbindungs-Art hinzufügen",
+    "newName": "Neue Verbindung"
+  },
+  "statusList": {
+    "title": "Status",
+    "intro": "Wie weit ein Element ist – z. B. geplant, in Arbeit, fertig, veraltet.",
+    "name": "Name",
+    "color": "Farbe",
+    "add": "Status hinzufügen",
+    "newName": "Neuer Status"
+  },
+  "review": {
+    "title": "Prüfvermerk",
+    "intro": "Wer ein Element als geprüft markiert, sagt: „Das stimmt.“ Nach einer Weile kann es veraltet sein. Ab wann sollen geprüfte Elemente den Hinweis „lange nicht geprüft“ bekommen? Den sehen alle auf dem Board, und KIs erfahren es auch.",
+    "aria": "Frist für den Prüfvermerk",
+    "never": "Nie",
+    "year": "Nach einem Jahr",
+    "days": "Nach {{days}} Tagen",
+    "withDefault": "{{label}} (Standard)"
+  },
+  "mapping": {
+    "title": "Was wird aus diesen Elementen?",
+    "confirm": "Umstellen und speichern",
+    "intro": "Du entfernst Arten, die auf Boards noch vorkommen. Die Elemente bleiben – sie bekommen eine andere Art oder keine. Gleichnamige Felder werden übernommen.",
+    "row": "<b>{{label}}</b> <muted>({{n}}×)</muted> wird zu",
+    "relation": "Verbindung „{{name}}“",
+    "status": "Status „{{name}}“",
+    "noKind": "Keine Art mehr",
+    "noRelation": "Keine Verbindungs-Art",
+    "noStatus": "Kein Status"
+  },
+  "fieldTypes": {
+    "text": "Text (kurz)",
+    "longtext": "Text (lang)",
+    "select": "Auswahl",
+    "person": "Person",
+    "date": "Datum",
+    "link": "Link",
+    "code": "Code-Verweis"
+  },
+  "presets": {
+    "software": {
+      "label": "Software-Projekt",
+      "hint": "Anwendung, Modul, Schnittstelle, Datenspeicher, Ablauf, Entscheidung, Ziel/Feature, Begriff, Hinweis"
+    },
+    "game": {
+      "label": "Game Dev",
+      "hint": "Mechanik, Level, Charakter, Asset, Quest, Entscheidung, Feature, Begriff, Hinweis"
+    },
+    "project": {
+      "label": "Allgemeines Projekt",
+      "hint": "Ziel, Arbeitspaket, Risiko, Entscheidung, Beteiligte, Begriff, Hinweis"
+    },
+    "custom": {
+      "label": "Eigene Struktur"
+    }
+  },
+  "kinds": {
+    "app": {
+      "name": "Anwendung",
+      "description": "Das große Ganze: eine App, ein Server, ein Spiel-Client.",
+      "fields": {
+        "purpose": "Zweck",
+        "tech": "Technik",
+        "repo": "Repo"
+      }
+    },
+    "module": {
+      "name": "Modul",
+      "description": "Ein Baustein innerhalb einer Anwendung.",
+      "fields": {
+        "purpose": "Zweck",
+        "code": "Code-Pfad",
+        "owner": "Verantwortlich"
+      }
+    },
+    "api": {
+      "name": "Schnittstelle",
+      "description": "Wie Teile miteinander reden: Endpunkt, Ereignis, Funktion.",
+      "fields": {
+        "kind": "Art",
+        "path": "Pfad / Name",
+        "code": "Code-Verweis"
+      }
+    },
+    "store": {
+      "name": "Datenspeicher",
+      "description": "Datenbank, Tabelle, Datei-Ablage, Cache.",
+      "fields": {
+        "kind": "Art",
+        "where": "Ort"
+      }
+    },
+    "flow": {
+      "name": "Ablauf",
+      "description": "Ein Prozess oder User-Flow.",
+      "fields": {
+        "trigger": "Auslöser",
+        "steps": "Schritte"
+      }
+    },
+    "decision": {
+      "name": "Entscheidung",
+      "description": "Was entschieden wurde und warum – das „Warum“ geht sonst als Erstes verloren.",
+      "fields": {
+        "state": "Stand",
+        "reason": "Begründung",
+        "date": "Datum"
+      }
+    },
+    "goal": {
+      "name": "Ziel / Feature",
+      "nameGame": "Feature",
+      "nameProject": "Ziel",
+      "description": "Eine Anforderung, ein Feature oder ein Ziel – verknüpfte Aufgaben zeigen den Fortschritt.",
+      "fields": {
+        "priority": "Priorität",
+        "milestone": "Meilenstein"
+      }
+    },
+    "term": {
+      "name": "Begriff",
+      "description": "Ein Fachbegriff aus dem Projekt (Glossar).",
+      "fields": {
+        "meaning": "Erklärung"
+      }
+    },
+    "hint": {
+      "name": "Hinweis",
+      "description": "Stolperfallen, Regeln und Erkenntnisse – auch das Gedächtnis für KIs.",
+      "fields": {
+        "weight": "Wichtigkeit"
+      }
+    },
+    "mechanic": {
+      "name": "Mechanik",
+      "description": "Eine Spielmechanik: Springen, Kampf, Crafting …",
+      "fields": {
+        "rules": "Regeln",
+        "code": "Code-Verweis",
+        "owner": "Verantwortlich"
+      }
+    },
+    "level": {
+      "name": "Level",
+      "description": "Ein Level, eine Welt oder ein Bereich im Spiel.",
+      "fields": {
+        "mood": "Stimmung",
+        "goal": "Ziel im Level"
+      }
+    },
+    "character": {
+      "name": "Charakter",
+      "description": "Spielfigur, Gegner, NPC.",
+      "fields": {
+        "role": "Rolle",
+        "traits": "Eigenschaften"
+      }
+    },
+    "asset": {
+      "name": "Asset",
+      "description": "Grafik, Modell, Sound, Musik.",
+      "fields": {
+        "kind": "Art",
+        "file": "Datei / Ort",
+        "owner": "Verantwortlich"
+      }
+    },
+    "quest": {
+      "name": "Quest",
+      "description": "Eine Aufgabe oder Geschichte für die Spielenden.",
+      "fields": {
+        "story": "Handlung",
+        "reward": "Belohnung"
+      }
+    },
+    "package": {
+      "name": "Arbeitspaket",
+      "description": "Ein abgegrenzter Teil der Arbeit.",
+      "fields": {
+        "result": "Ergebnis",
+        "owner": "Verantwortlich",
+        "due": "Fertig bis"
+      }
+    },
+    "risk": {
+      "name": "Risiko",
+      "description": "Was schiefgehen kann – und was wir dagegen tun.",
+      "fields": {
+        "chance": "Wahrscheinlichkeit",
+        "impact": "Auswirkung",
+        "measure": "Maßnahme"
+      }
+    },
+    "people": {
+      "name": "Beteiligte",
+      "description": "Personen, Gruppen oder Firmen, die betroffen sind oder mitentscheiden.",
+      "fields": {
+        "interest": "Interesse",
+        "contact": "Ansprechperson"
+      }
+    }
+  },
+  "relations": {
+    "calls": {
+      "name": "ruft auf",
+      "description": "A nutzt B, z. B. über eine Schnittstelle"
+    },
+    "reads": {
+      "name": "liest / schreibt",
+      "description": "A liest oder schreibt Daten in B"
+    },
+    "depends": {
+      "name": "hängt ab von",
+      "description": "A funktioniert nicht ohne B",
+      "descriptionProject": "A geht erst, wenn B fertig ist"
+    },
+    "part": {
+      "name": "gehört zu",
+      "description": "A ist ein Teil von B"
+    },
+    "triggers": {
+      "name": "löst aus",
+      "description": "A stößt B an (Ereignis, nächster Schritt)",
+      "descriptionGame": "A stößt B an"
+    },
+    "replaces": {
+      "name": "ersetzt",
+      "description": "A löst B ab"
+    },
+    "uses": {
+      "name": "nutzt",
+      "description": "A braucht B (Asset, Mechanik)"
+    },
+    "leads": {
+      "name": "führt zu",
+      "description": "A geht über in B (Level, Quest)"
+    },
+    "threatens": {
+      "name": "gefährdet",
+      "description": "Ein Risiko gefährdet A"
+    },
+    "owns": {
+      "name": "verantwortet",
+      "description": "Beteiligte verantworten A"
+    }
+  },
+  "statuses": {
+    "planned": "geplant",
+    "wip": "in Arbeit",
+    "done": "fertig",
+    "stale": "veraltet",
+    "idea": "Idee",
+    "proto": "Prototyp",
+    "cut": "gestrichen"
+  },
+  "options": {
+    "open": "offen",
+    "decided": "entschieden",
+    "rejected": "verworfen",
+    "high": "hoch",
+    "medium": "mittel",
+    "low": "niedrig",
+    "slight": "gering",
+    "info": "Info",
+    "important": "Wichtig",
+    "critical": "Kritisch",
+    "rest": "REST",
+    "event": "Event",
+    "function": "Funktion",
+    "file": "Datei",
+    "other": "Sonstiges",
+    "database": "Datenbank",
+    "table": "Tabelle",
+    "fileStorage": "Datei-Ablage",
+    "cache": "Cache",
+    "playerCharacter": "Spielfigur",
+    "enemy": "Gegner",
+    "npc": "NPC",
+    "boss": "Boss",
+    "graphics": "Grafik",
+    "model3d": "3D-Modell",
+    "animation": "Animation",
+    "sound": "Sound",
+    "music": "Musik"
+  },
+  "errors": {
+    "noStructure": "Keine Struktur übergeben.",
+    "tooManyKinds": "Höchstens {{max}} Element-Arten.",
+    "kindNeedsName": "Element-Art {{n}} braucht einen Namen.",
+    "kindTwice": "Die Element-Art „{{name}}“ gibt es doppelt ({{id}}).",
+    "tooManyFields": "„{{kind}}“: höchstens {{max}} Felder.",
+    "fieldNeedsName": "„{{kind}}“: Feld {{n}} braucht einen Namen.",
+    "fieldTwice": "„{{kind}}“: Das Feld „{{field}}“ gibt es doppelt.",
+    "selectNeedsOption": "„{{kind}}“ → „{{field}}“: Eine Auswahl braucht mindestens eine Möglichkeit.",
+    "tooManyRelations": "Höchstens {{max}} Verbindungs-Arten.",
+    "relationNeedsName": "Verbindungs-Art {{n}} braucht einen Namen.",
+    "relationTwice": "Die Verbindungs-Art „{{name}}“ gibt es doppelt.",
+    "tooManyStatuses": "Höchstens {{max}} Status.",
+    "statusNeedsName": "Status {{n}} braucht einen Namen.",
+    "statusTwice": "Den Status „{{name}}“ gibt es doppelt.",
+    "reviewDays": "Die Frist für den Prüfvermerk muss zwischen 0 (nie) und 3650 Tagen liegen.",
+    "propsNotObject": "`props` muss ein Objekt sein: { \"Feldname\": \"Wert\" }.",
+    "noSuchField": "„{{kind}}“ hat kein Feld „{{field}}“. Felder: {{fields}}.",
+    "none": "keine",
+    "noSuchOption": "„{{kind}}“ → „{{field}}“: „{{value}}“ gibt es nicht. Möglich: {{options}}.",
+    "dateFormat": "„{{kind}}“ → „{{field}}“: Datum als JJJJ-MM-TT.",
+    "linkFormat": "„{{kind}}“ → „{{field}}“: Link mit http:// oder https://.",
+    "requiredMissing_one": "„{{kind}}“ braucht das Pflichtfeld {{fields}}.",
+    "requiredMissing_other": "„{{kind}}“ braucht die Pflichtfelder {{fields}}.",
+    "quoted": "„{{text}}“"
+  }
+}

@@ -1,0 +1,375 @@
+{
+  "page": {
+    "title": "Yapı",
+    "intro": "Takımın ve yapay zekâların için ortak sözlük: hangi öğe türleri var (ör. modül, arayüz, karar), hangi alanları var, bağlantılar nasıl adlandırılıyor ve hangi durumlar var. Yapay zekâlar buna uyar – böylece proje haritan tutarlı kalır.",
+    "readOnly": "Yapıyı yalnızca sahipler ve yöneticiler değiştirebilir.",
+    "loadFailed": "İşlem başarısız oldu",
+    "unsaved": "Yapıda kaydedilmemiş değişikliklerin var.",
+    "discard": "Değişiklikleri at",
+    "saving": "Kaydediliyor…",
+    "saved": "Yapı kaydedildi",
+    "savedChanged_one": "Yapı kaydedildi – bir öğe değiştirildi",
+    "savedChanged_other": "Yapı kaydedildi – {{count}} öğe değiştirildi",
+    "saveFailed": "Kaydetme başarısız oldu"
+  },
+  "usePreset": {
+    "title": "“{{name}}” şablonu kullanılsın mı?",
+    "text": "Öğe türleri, bağlantı türleri ve durumlar şablonla değiştirilir. Kaydederken Incuzio, türü kaldırılan öğelere ne olacağını sorar – hiçbir şey silinmez."
+  },
+  "kindList": {
+    "title": "Öğe türleri",
+    "add": "Tür ekle",
+    "newName": "Yeni tür"
+  },
+  "kindCard": {
+    "nameAria": "Türün adı",
+    "noFields": "alan yok",
+    "used": "{{n}}× kullanıldı",
+    "unused": "kullanılmadı",
+    "collapse": "Daralt",
+    "expand": "Genişlet",
+    "description": "Açıklama – bu tür ne için var (yapay zekâlar da okur)",
+    "icon": "Simge",
+    "shape": "Diyagramdaki şekil",
+    "color": "Renk",
+    "fields": "Alanlar",
+    "fieldsHint": "bu türdeki her öğenin ayrıntı panelinde görünür",
+    "fieldName": "Alan adı",
+    "fieldType": "Alan tipi",
+    "options": "Seçenekler",
+    "optionsPlaceholder": "Seçenekler, virgülle ayrılmış",
+    "requiredTitle": "Zorunlu alan: bu türdeki öğelerin bir değeri olmalı – yapay zekâlar da buna uymak zorunda",
+    "required": "Zorunlu",
+    "removeField": "Alanı kaldır",
+    "newField": "Yeni alan",
+    "addField": "Alan ekle",
+    "remove": "Türü kaldır",
+    "defaultYes": "evet",
+    "defaultNo": "hayır",
+    "optionsShown": "Şöyle görünür: {{list}}"
+  },
+  "shapes": {
+    "rect": "Dikdörtgen",
+    "ellipse": "Elips",
+    "diamond": "Eşkenar dörtgen",
+    "note": "Yapışkan not"
+  },
+  "relationList": {
+    "title": "Bağlantı türleri",
+    "intro": "Öğeler arasındaki okların adı. Ad, okun üzerinde görünür.",
+    "name": "Ad",
+    "meaning": "Anlamı",
+    "dashed": "kesikli",
+    "add": "Bağlantı türü ekle",
+    "newName": "Yeni bağlantı"
+  },
+  "statusList": {
+    "title": "Durumlar",
+    "intro": "Bir öğenin ne kadar ilerlediği – ör. planlandı, devam ediyor, bitti, güncel değil.",
+    "name": "Ad",
+    "color": "Renk",
+    "add": "Durum ekle",
+    "newName": "Yeni durum"
+  },
+  "review": {
+    "title": "Doğrulama",
+    "intro": "Bir öğeyi doğrulandı olarak işaretleyen kişi şunu söyler: “Bu doğru.” Bir süre sonra bilgi eskiyebilir. Doğrulanmış öğeler ne zaman “uzun süredir doğrulanmadı” notunu alsın? Bunu panoda herkes görür, yapay zekâlar da öğrenir.",
+    "aria": "Doğrulama süresi",
+    "never": "Hiçbir zaman",
+    "year": "Bir yıl sonra",
+    "days": "{{days}} gün sonra",
+    "withDefault": "{{label}} (varsayılan)"
+  },
+  "mapping": {
+    "title": "Bu öğelere ne olacak?",
+    "confirm": "Değiştir ve kaydet",
+    "intro": "Panolarda hâlâ kullanılan türleri kaldırıyorsun. Öğeler kalır – başka bir tür alırlar ya da hiç tür almazlar. Aynı adlı alanlar aktarılır.",
+    "row": "<b>{{label}}</b> <muted>({{n}}×)</muted> şuna dönüşür:",
+    "relation": "Bağlantı “{{name}}”",
+    "status": "Durum “{{name}}”",
+    "noKind": "Artık tür yok",
+    "noRelation": "Bağlantı türü yok",
+    "noStatus": "Durum yok"
+  },
+  "fieldTypes": {
+    "text": "Metin (kısa)",
+    "longtext": "Metin (uzun)",
+    "select": "Seçim",
+    "person": "Kişi",
+    "date": "Tarih",
+    "link": "Bağlantı",
+    "code": "Kod referansı"
+  },
+  "presets": {
+    "software": {
+      "label": "Yazılım projesi",
+      "hint": "Uygulama, modül, arayüz, veri deposu, akış, karar, hedef/özellik, terim, ipucu"
+    },
+    "game": {
+      "label": "Oyun geliştirme",
+      "hint": "Mekanik, bölüm, karakter, asset, quest, karar, özellik, terim, ipucu"
+    },
+    "project": {
+      "label": "Genel proje",
+      "hint": "Hedef, iş paketi, risk, karar, paydaşlar, terim, ipucu"
+    },
+    "custom": {
+      "label": "Özel yapı"
+    }
+  },
+  "kinds": {
+    "app": {
+      "name": "Uygulama",
+      "description": "Büyük resim: bir uygulama, bir sunucu, bir oyun istemcisi.",
+      "fields": {
+        "purpose": "Amaç",
+        "tech": "Teknoloji",
+        "repo": "Repo"
+      }
+    },
+    "module": {
+      "name": "Modül",
+      "description": "Bir uygulamanın içindeki yapı taşı.",
+      "fields": {
+        "purpose": "Amaç",
+        "code": "Kod yolu",
+        "owner": "Sorumlu"
+      }
+    },
+    "api": {
+      "name": "Arayüz",
+      "description": "Parçaların birbiriyle nasıl konuştuğu: uç nokta, olay, fonksiyon.",
+      "fields": {
+        "kind": "Tür",
+        "path": "Yol / ad",
+        "code": "Kod referansı"
+      }
+    },
+    "store": {
+      "name": "Veri deposu",
+      "description": "Veritabanı, tablo, dosya deposu, önbellek.",
+      "fields": {
+        "kind": "Tür",
+        "where": "Konum"
+      }
+    },
+    "flow": {
+      "name": "Akış",
+      "description": "Bir süreç ya da kullanıcı akışı.",
+      "fields": {
+        "trigger": "Tetikleyici",
+        "steps": "Adımlar"
+      }
+    },
+    "decision": {
+      "name": "Karar",
+      "description": "Neye karar verildiği ve neden – yoksa ilk kaybolan “neden” olur.",
+      "fields": {
+        "state": "Durum",
+        "reason": "Gerekçe",
+        "date": "Tarih"
+      }
+    },
+    "goal": {
+      "name": "Hedef / özellik",
+      "nameGame": "Özellik",
+      "nameProject": "Hedef",
+      "description": "Bir gereksinim, bir özellik ya da bir hedef – bağlı görevler ilerlemeyi gösterir.",
+      "fields": {
+        "priority": "Öncelik",
+        "milestone": "Kilometre taşı"
+      }
+    },
+    "term": {
+      "name": "Terim",
+      "description": "Projeden bir terim (sözlük).",
+      "fields": {
+        "meaning": "Açıklama"
+      }
+    },
+    "hint": {
+      "name": "İpucu",
+      "description": "Tuzaklar, kurallar ve öğrenilenler – yapay zekâlar için de hafıza.",
+      "fields": {
+        "weight": "Önem"
+      }
+    },
+    "mechanic": {
+      "name": "Mekanik",
+      "description": "Bir oyun mekaniği: zıplama, dövüş, üretim…",
+      "fields": {
+        "rules": "Kurallar",
+        "code": "Kod referansı",
+        "owner": "Sorumlu"
+      }
+    },
+    "level": {
+      "name": "Bölüm",
+      "description": "Oyundaki bir bölüm, bir dünya ya da bir alan.",
+      "fields": {
+        "mood": "Atmosfer",
+        "goal": "Bölümdeki hedef"
+      }
+    },
+    "character": {
+      "name": "Karakter",
+      "description": "Oyuncu karakteri, düşman, NPC.",
+      "fields": {
+        "role": "Rol",
+        "traits": "Özellikler"
+      }
+    },
+    "asset": {
+      "name": "Asset",
+      "description": "Grafik, model, ses, müzik.",
+      "fields": {
+        "kind": "Tür",
+        "file": "Dosya / konum",
+        "owner": "Sorumlu"
+      }
+    },
+    "quest": {
+      "name": "Quest",
+      "description": "Oyuncular için bir görev ya da hikâye.",
+      "fields": {
+        "story": "Hikâye",
+        "reward": "Ödül"
+      }
+    },
+    "package": {
+      "name": "İş paketi",
+      "description": "İşin sınırları belli bir parçası.",
+      "fields": {
+        "result": "Sonuç",
+        "owner": "Sorumlu",
+        "due": "Son tarih"
+      }
+    },
+    "risk": {
+      "name": "Risk",
+      "description": "Neyin ters gidebileceği – ve buna karşı ne yaptığımız.",
+      "fields": {
+        "chance": "Olasılık",
+        "impact": "Etki",
+        "measure": "Önlem"
+      }
+    },
+    "people": {
+      "name": "Paydaşlar",
+      "description": "Etkilenen ya da karara katılan kişiler, gruplar veya şirketler.",
+      "fields": {
+        "interest": "Beklenti",
+        "contact": "İletişim kişisi"
+      }
+    }
+  },
+  "relations": {
+    "calls": {
+      "name": "çağırır",
+      "description": "A, B'yi kullanır, ör. bir arayüz üzerinden"
+    },
+    "reads": {
+      "name": "okur / yazar",
+      "description": "A, B'deki verileri okur ya da yazar"
+    },
+    "depends": {
+      "name": "bağımlı",
+      "description": "A, B olmadan çalışmaz",
+      "descriptionProject": "A ancak B bitince başlayabilir"
+    },
+    "part": {
+      "name": "parçası",
+      "description": "A, B'nin bir parçasıdır"
+    },
+    "triggers": {
+      "name": "tetikler",
+      "description": "A, B'yi başlatır (olay, sonraki adım)",
+      "descriptionGame": "A, B'yi başlatır"
+    },
+    "replaces": {
+      "name": "yerini alır",
+      "description": "A, B'nin yerini alır"
+    },
+    "uses": {
+      "name": "kullanır",
+      "description": "A'nın B'ye ihtiyacı var (asset, mekanik)"
+    },
+    "leads": {
+      "name": "götürür",
+      "description": "A, B'ye geçer (bölüm, quest)"
+    },
+    "threatens": {
+      "name": "tehdit eder",
+      "description": "Bir risk A'yı tehdit eder"
+    },
+    "owns": {
+      "name": "sorumlu",
+      "description": "Paydaşlar A'dan sorumludur"
+    }
+  },
+  "statuses": {
+    "planned": "planlandı",
+    "wip": "devam ediyor",
+    "done": "bitti",
+    "stale": "güncel değil",
+    "idea": "Fikir",
+    "proto": "Prototip",
+    "cut": "iptal"
+  },
+  "options": {
+    "open": "açık",
+    "decided": "karar verildi",
+    "rejected": "reddedildi",
+    "high": "yüksek",
+    "medium": "orta",
+    "low": "düşük",
+    "slight": "düşük",
+    "info": "Bilgi",
+    "important": "Önemli",
+    "critical": "Kritik",
+    "rest": "REST",
+    "event": "Olay",
+    "function": "Fonksiyon",
+    "file": "Dosya",
+    "other": "Diğer",
+    "database": "Veritabanı",
+    "table": "Tablo",
+    "fileStorage": "Dosya deposu",
+    "cache": "Önbellek",
+    "playerCharacter": "Oyuncu karakteri",
+    "enemy": "Düşman",
+    "npc": "NPC",
+    "boss": "Boss",
+    "graphics": "Grafik",
+    "model3d": "3D model",
+    "animation": "Animasyon",
+    "sound": "Ses",
+    "music": "Müzik"
+  },
+  "errors": {
+    "noStructure": "Yapı verilmedi.",
+    "tooManyKinds": "En fazla {{max}} öğe türü.",
+    "kindNeedsName": "{{n}}. öğe türünün bir adı olmalı.",
+    "kindTwice": "“{{name}}” öğe türü iki kez var ({{id}}).",
+    "tooManyFields": "“{{kind}}”: en fazla {{max}} alan.",
+    "fieldNeedsName": "“{{kind}}”: {{n}}. alanın bir adı olmalı.",
+    "fieldTwice": "“{{kind}}”: “{{field}}” alanı iki kez var.",
+    "selectNeedsOption": "“{{kind}}” → “{{field}}”: Bir seçim alanının en az bir seçeneği olmalı.",
+    "tooManyRelations": "En fazla {{max}} bağlantı türü.",
+    "relationNeedsName": "{{n}}. bağlantı türünün bir adı olmalı.",
+    "relationTwice": "“{{name}}” bağlantı türü iki kez var.",
+    "tooManyStatuses": "En fazla {{max}} durum.",
+    "statusNeedsName": "{{n}}. durumun bir adı olmalı.",
+    "statusTwice": "“{{name}}” durumu iki kez var.",
+    "reviewDays": "Doğrulama süresi 0 (hiçbir zaman) ile 3650 gün arasında olmalı.",
+    "propsNotObject": "`props` bir nesne olmalı: { \"Alan adı\": \"Değer\" }.",
+    "noSuchField": "“{{kind}}” türünde “{{field}}” diye bir alan yok. Alanlar: {{fields}}.",
+    "none": "yok",
+    "noSuchOption": "“{{kind}}” → “{{field}}”: “{{value}}” diye bir seçenek yok. Olası değerler: {{options}}.",
+    "dateFormat": "“{{kind}}” → “{{field}}”: Tarih YYYY-AA-GG biçiminde olmalı.",
+    "linkFormat": "“{{kind}}” → “{{field}}”: Bağlantı http:// ya da https:// ile başlamalı.",
+    "requiredMissing_one": "“{{kind}}” için zorunlu alan eksik: {{fields}}.",
+    "requiredMissing_other": "“{{kind}}” için zorunlu alanlar eksik: {{fields}}.",
+    "quoted": "“{{text}}”"
+  }
+}

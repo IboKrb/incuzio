@@ -1,0 +1,44 @@
+/* Bewegung: ruhig, matt, ohne Nachfedern. Nur transform und opacity.
+   Wird als letzte Stildatei geladen (main.tsx) und überschreibt so die alten „pop“-Animationen der Leisten und Dialoge
+   bei gleicher Spezifität. Auf dem Board bewegt sich alles per el.animate() (src/board/motion.ts). */
+:root { --ease-calm: cubic-bezier(0.22, 1, 0.36, 1); --dur-quick: 160ms; --dur-base: 220ms; --dur-slow: 280ms; }
+
+@keyframes panel-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes panel-out { to { opacity: 0; transform: translateX(16px); } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(16px); } }
+@keyframes sheet-out { to { opacity: 0; transform: translateY(16px); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes calm-fade { from { opacity: 0; } }
+
+/* Leisten rechts: gleiten von rechts herein */
+.details, .outline, .ai-panel { animation: panel-in var(--dur-base) var(--ease-calm); }
+/* Wechsel zwischen Elementen: der Hintergrund bleibt stehen, nur der Inhalt blendet über */
+.details.swap { animation: none; }
+.details.swap > * { animation: calm-fade var(--dur-quick) var(--ease-calm); }
+/* Ausgang (usePresence): kurz hinaus, dann ausgehängt */
+.details.leaving, .outline.leaving, .ai-panel.leaving { animation: panel-out var(--dur-quick) var(--ease-calm) forwards; pointer-events: none; }
+
+/* Schmale Fenster: die Leisten liegen unten als Blatt – dann von unten herein */
+@media (max-width: 700px) {
+  .details, .outline, .ai-panel { animation-name: sheet-in; }
+  .details.swap { animation: none; }
+  .details.leaving, .outline.leaving, .ai-panel.leaving { animation-name: sheet-out; }
+}
+
+/* Dialoge: blenden ein, ohne zu skalieren */
+.modal-backdrop { animation: calm-fade var(--dur-quick) var(--ease-calm); }
+.modal { animation: modal-in var(--dur-base) var(--ease-calm); }
+
+/* Kanban: Geist-Karte beim Spaltenwechsel (src/lib/kanban-flip.ts) – unter Dialogen (100) und Toasts (200) */
+.kb-flip-ghost { position: fixed; margin: 0; pointer-events: none; z-index: 60; box-sizing: border-box; transition: none; }
+.kb-flip-hidden { visibility: hidden; }
+
+/* Haken im Benutzermenü (Bewegung reduzieren) */
+.menu-check { margin-left: auto; }
+.menu-item:disabled { cursor: default; opacity: 0.7; }
+.menu-item:disabled:hover { background: none; }
+
+/* App-Schalter „Bewegung reduzieren“ – dieselbe Regel wie base.css für den Wunsch des Systems */
+:root[data-motion='reduce'] *, :root[data-motion='reduce'] *::before, :root[data-motion='reduce'] *::after {
+  animation-duration: 0.01ms !important; transition-duration: 0.01ms !important;
+}

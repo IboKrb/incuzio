@@ -1,0 +1,228 @@
+{
+  "gate": {
+    "goneTitle": "Dieses Team gibt es nicht (mehr)",
+    "goneText": "Vielleicht wurde es gelöscht, oder du bist kein Mitglied mehr.",
+    "toTeams": "Zu meinen Teams"
+  },
+  "lobby": {
+    "hello": "Hallo {{name}}",
+    "intro": "Wähle ein Team – oder gründe eins für euer Projekt.",
+    "joinWithInvite": "Mit Einladung beitreten",
+    "loadFailed": "Teams konnten nicht geladen werden",
+    "reload": "Bitte lade die Seite neu.",
+    "emptyTitle": "Noch kein Team",
+    "emptyText": "Ein Team ist euer gemeinsamer Raum: beliebig viele Bereiche, ein Aufgaben-Board und alle Mitglieder mit ihren Rollen.",
+    "firstTeam": "Erstes Team gründen",
+    "boardCount_one": "{{count}} Bereich",
+    "boardCount_other": "{{count}} Bereiche"
+  },
+  "newTeam": {
+    "title": "Neues Team",
+    "name": "Name des Teams oder Projekts",
+    "placeholder": "z. B. Projekt Sternenstaub",
+    "hint": "Danach kannst du beliebig viele Bereiche anlegen und Leute einladen.",
+    "submit": "Team gründen",
+    "failed": "Team konnte nicht angelegt werden"
+  },
+  "joinTeam": {
+    "title": "Team beitreten",
+    "label": "Einladungslink oder Code"
+  },
+  "nav": {
+    "allTeams": "Alle Teams",
+    "switchTeam": "Team wechseln",
+    "boards": "Bereiche",
+    "tasks": "Aufgaben",
+    "myOpenTasks": "Deine offenen Aufgaben",
+    "code": "Code",
+    "decisions": "Entscheidungen",
+    "settingsHint": "Name und Bild, Mitglieder, Struktur, Integrationen, Aktivität",
+    "aiProposalsHint": "Offene Vorschläge von KIs (unter Einstellungen → Aktivität)",
+    "graph": "Wissensgraph",
+    "reports": "Berichte"
+  },
+  "settingsTabs": {
+    "general": "Allgemein",
+    "members": "Mitglieder",
+    "structure": "Struktur",
+    "integrations": "Integrationen",
+    "activity": "Aktivität",
+    "activityHint": "Protokoll und KI-Änderungen",
+    "aiProposals": "Offene Vorschläge von KIs"
+  },
+  "activityHub": {
+    "title": "Aktivität",
+    "aiIntro": "Was KIs und Bots auf den Boards und bei den Aufgaben geändert haben. Kleines ändern sie direkt, große Umbauten kommen als Vorschlag. Übernehmen setzt den Prüfvermerk, Rückgängig stellt den alten Stand her – was danach jemand anderes geändert hat, bleibt unangetastet.",
+    "logIntro": "Wer hat was hinzugefügt, bearbeitet, erledigt oder gelöscht – das Neueste steht oben.",
+    "view": "Ansicht",
+    "log": "Protokoll",
+    "aiChanges": "KI-Änderungen"
+  },
+  "boards": {
+    "title": "Bereiche",
+    "intro": "Jeder Bereich ist eine unendliche Fläche – für Referenzen, Skizzen, Notizen und alles andere.",
+    "activeSprint": "Aktiver Sprint",
+    "sprintDone": "{{done}}/{{total}} erledigt",
+    "myTasks": "Deine Aufgaben",
+    "openCount": "{{count}} offen",
+    "andMore": "und {{count}} weitere",
+    "toTaskBoard": "Zum Aufgaben-Board",
+    "emptyTitle": "Leg den ersten Bereich an",
+    "emptyText": "Zum Beispiel einen für den Projektplan, einen fürs Brainstorming und einen pro Thema. Du kannst so viele anlegen, wie ihr braucht.",
+    "firstBoard": "Ersten Bereich anlegen",
+    "cardMeta_one": "{{count}} Element · {{ago}}",
+    "cardMeta_other": "{{count}} Elemente · {{ago}}",
+    "options": "Optionen",
+    "deleteTitle": "„{{name}}“ löschen?",
+    "deleteText": "Der Bereich und alles darauf wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
+    "deleteConfirm": "Bereich löschen",
+    "deleted": "Bereich gelöscht"
+  },
+  "boardModal": {
+    "editTitle": "Bereich bearbeiten",
+    "newTitle": "Neuer Bereich",
+    "name": "Name",
+    "namePlaceholder": "z. B. Projektplan, Recherche, Marketing …",
+    "description": "Kurzbeschreibung",
+    "icon": "Symbol",
+    "template": "Vorlage",
+    "create": "Bereich anlegen"
+  },
+  "templates": {
+    "blank": {
+      "name": "Leer",
+      "hint": "Freie Fläche"
+    },
+    "project": {
+      "name": "Projektplan",
+      "hint": "Ziel, Meilensteine, Risiken, Fragen"
+    },
+    "brainstorm": {
+      "name": "Brainstorming",
+      "hint": "Sammeln, gruppieren, bewerten"
+    },
+    "sprint": {
+      "name": "Sprint-Planung",
+      "hint": "Ziele, Ideen, Blocker, Retro"
+    },
+    "moodboard": {
+      "name": "Moodboard",
+      "hint": "Inspiration, Stil, Entwürfe"
+    },
+    "gdd": {
+      "name": "Game Design",
+      "hint": "Für Spiele: Vision, Core Loop"
+    },
+    "level": {
+      "name": "Level Design",
+      "hint": "Für Spiele: Layouts, Encounter"
+    }
+  },
+  "news": {
+    "title": "Neu seit deinem letzten Besuch",
+    "markRead": "Gelesen",
+    "markReadHint": "Ab jetzt neu zählen",
+    "category": {
+      "tasks_one": "Änderung an Aufgaben",
+      "tasks_other": "Änderungen an Aufgaben",
+      "sprints_one": "Änderung an Sprints",
+      "sprints_other": "Änderungen an Sprints",
+      "comments_one": "Kommentar",
+      "comments_other": "Kommentare",
+      "boards_one": "Änderung an Bereichen",
+      "boards_other": "Änderungen an Bereichen",
+      "items_one": "Änderung auf Boards",
+      "items_other": "Änderungen auf Boards",
+      "members_one": "Änderung im Team",
+      "members_other": "Änderungen im Team"
+    },
+    "commits_one": "Commit im Code",
+    "commits_other": "Commits im Code",
+    "inBoards": "In <boards/>.",
+    "byPeople": "Von {{people}}.",
+    "codeChanged": "Im Code geändert:",
+    "seeAll": "Alles in der Aktivität ansehen"
+  },
+  "general": {
+    "intro": "Wie das Team heißt und aussieht, worum es geht – und was nur Besitzer und Admins ändern.",
+    "look": {
+      "title": "Name und Aussehen",
+      "readOnly": "Besitzer und Admins können Namen und Aussehen des Teams ändern.",
+      "imageHint": "Das Bild steht in der Seitenleiste und in der Team-Auswahl.",
+      "noImageHint": "Ohne Bild zeigt das Team das Icon unten – oder seine Anfangsbuchstaben.",
+      "name": "Name des Teams",
+      "icon": "Icon",
+      "iconWithImage": "Icon (gilt, wenn kein Bild gesetzt ist)",
+      "initials": "Anfangsbuchstaben",
+      "defaultColor": "Standard"
+    },
+    "project": {
+      "title": "Worum es geht",
+      "hint": "Ein paar Sätze zum Projekt: was ihr baut, für wen, womit. Das steht ganz oben im Briefing, das jede verbundene KI als Erstes liest.",
+      "placeholder": "z. B. Ein 2D-Plattformer für Handys. Server in Node, Client in Godot. Ziel: erstes spielbares Level bis März.",
+      "label": "Projektbeschreibung",
+      "save": "Beschreibung speichern",
+      "saved": "Projektbeschreibung gespeichert",
+      "empty": "Noch keine Beschreibung. Besitzer und Admins können sie hier eintragen."
+    },
+    "stats": {
+      "title": "Statistik",
+      "turnedOn": "Statistik pro Person ist eingeschaltet",
+      "turnedOff": "Statistik pro Person ist ausgeschaltet",
+      "label": "Statistik pro Person zeigen",
+      "hint": "Wer hat wie viel erledigt, mit welchem Aufwand. Ausgeschaltet sehen alle nur Team-Zahlen – auch verbundene KIs. Zuständige an den Aufgaben bleiben sichtbar."
+    },
+    "danger": {
+      "title": "Gefahrenbereich",
+      "intro": "Das Team mit allen Bereichen, Aufgaben und Dateien löschen – für alle, endgültig.",
+      "deleteTitle": "Team „{{name}}“ endgültig löschen?",
+      "deleteText": "Alle Bereiche, Aufgaben, Sprints und hochgeladenen Dateien werden für alle Mitglieder gelöscht. Das lässt sich nicht rückgängig machen.",
+      "deleteConfirm": "Team löschen",
+      "deleted": "Team gelöscht"
+    }
+  },
+  "leave": {
+    "title": "Team „{{name}}“ verlassen?",
+    "text": "Du verlierst den Zugriff auf alle Bereiche und Aufgaben. Zurück kommst du nur mit einem neuen Einladungslink.",
+    "confirm": "Team verlassen",
+    "intro": "Du verlierst den Zugriff auf alle Bereiche und Aufgaben. Deine Aufgaben bleiben erhalten, sind danach aber niemandem zugewiesen."
+  },
+  "members": {
+    "intro": "Wer ist dabei, wer macht was – und wer darf was verwalten.",
+    "explain": "Besitzer und Admins verwalten Mitglieder und Einstellungen. Alle im Team können Bereiche und Aufgaben bearbeiten. Name und Bild ändert jede Person selbst – unten links über „Profil bearbeiten“.",
+    "you": "Du",
+    "openTasks_zero": "keine offenen Aufgaben",
+    "openTasks_one": "{{count}} offene Aufgabe",
+    "openTasks_other": "{{count}} offene Aufgaben",
+    "permissionsOf": "Rechte von {{name}}",
+    "optionsFor": "Optionen für {{name}}",
+    "removeFromTeam": "Aus dem Team entfernen",
+    "roleChanged": "{{name}} ist jetzt {{role}}",
+    "roleChangeFailed": "Rechte konnten nicht geändert werden",
+    "removeTitle": "{{name}} aus dem Team entfernen?",
+    "removeText": "Die Person verliert sofort den Zugriff auf alle Bereiche. Ihre Aufgaben bleiben erhalten, sind danach aber niemandem zugewiesen.",
+    "removed": "{{name}} wurde entfernt"
+  },
+  "roles": {
+    "removeRole": "Rolle {{role}} entfernen",
+    "none": "Keine Rolle",
+    "add": "Rolle",
+    "popup": "Rollen für {{name}}",
+    "customPlaceholder": "Eigene Rolle …",
+    "customLabel": "Eigene Rolle",
+    "saveFailed": "Rollen konnten nicht gespeichert werden",
+    "tooMany": "Mehr als {{max}} Rollen pro Person gehen nicht."
+  },
+  "invite": {
+    "title": "Leute einladen",
+    "intro": "Wer diesen Link öffnet, kann dem Team beitreten.",
+    "linkLabel": "Einladungslink",
+    "copied": "Einladungslink kopiert",
+    "copyFailed": "Kopieren hat nicht geklappt – markiere den Link von Hand.",
+    "regenerateTitle": "Neuen Einladungslink erzeugen?",
+    "regenerateText": "Der bisherige Link funktioniert danach nicht mehr. Wer schon im Team ist, bleibt drin.",
+    "regenerate": "Neuen Link erzeugen",
+    "regenerated": "Neuer Einladungslink ist aktiv",
+    "leakHint": "Link in falsche Hände geraten? Ein neuer Link macht den alten ungültig."
+  }
+}

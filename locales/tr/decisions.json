@@ -1,0 +1,36 @@
+{
+  "title": "Kararlar",
+  "intro": "Neye karar verildi ve neden – yoksa ilk kaybolan şey “neden” olur. Burada tüm panolardaki bütün kararlar, neyi etkiledikleriyle birlikte duruyor.",
+  "loadFailed": "Kararlar yüklenemedi.",
+  "emptyTitle": "Henüz kaydedilmiş karar yok",
+  "emptyHasKind": "Bir panoda bir öğe oluştur ve ona “Karar” öğe türünü ver – durumu (açık, karar verildi, reddedildi) ve gerekçesiyle birlikte. Etkilediği yapı taşına bir ok çiz. Böylece burada görünür ve yapay zekâlar onu brifingde ve etkilenen her dosyada görür.",
+  "emptyNoKind": "Bu takımın yapısında “Karar” öğe türü yok. Bir yönetici bunu “Ayarlar → Yapı” altından bir şablondan ekleyebilir.",
+  "stateAria": "Durum",
+  "filter": {
+    "all": "Tümü",
+    "open": "Açık",
+    "decided": "Karar verildi",
+    "rejected": "Reddedildi"
+  },
+  "state": {
+    "open": "açık",
+    "decided": "karar verildi",
+    "rejected": "reddedildi",
+    "none": "durum yok"
+  },
+  "searchPlaceholder": "Ara – dosyaya veya yapı taşına göre de",
+  "searchAria": "Kararlarda ara",
+  "noMatch": "Bu seçime uyan karar yok.",
+  "showOnBoard": "Panoda göster",
+  "reason": "Gerekçe:",
+  "noReason": "Henüz gerekçe girilmedi.",
+  "affects": "Etkilediği:",
+  "relatedTitle": "{{kind}} “{{name}}”",
+  "board": "Pano: {{name}}",
+  "check": {
+    "verified": "doğrulandı",
+    "unverifiedAi": "doğrulanmadı (yapay zekâ)",
+    "changedSinceCheck": "doğrulamadan sonra değişti",
+    "checkOutdated": "doğrulama eski"
+  }
+}

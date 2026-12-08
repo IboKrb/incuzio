@@ -1,0 +1,12 @@
+{
+  "name": "incuzio",
+  "description": "Das Incuzio-Plugin für Claude Code: Projektwissen vom Board, Code-Landkarte, Abläufe, Projektkarte und Rückmeldung.",
+  "owner": { "name": "Incuzio" },
+  "plugins": [
+    {
+      "name": "incuzio",
+      "source": "./claude-plugin/plugins/incuzio",
+      "description": "Arbeitet mit dem Incuzio-Board eures Projekts: Briefing zu Beginn, Datei → Baustein nachschlagen, Markierungen, Code-Landkarte, Abläufe zum Abspielen, Projektkarte und Rückmeldung am Ende."
+    }
+  ]
+}

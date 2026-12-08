@@ -1,0 +1,280 @@
+{
+  "type": {
+    "note": "Not",
+    "text": "Metin",
+    "image": "Görsel",
+    "video": "Video",
+    "file": "Dosya",
+    "link": "Bağlantı",
+    "embed": "Gömülü içerik",
+    "shape": "Şekil",
+    "line": "Ok / çizgi",
+    "draw": "Çizim",
+    "frame": "Çerçeve",
+    "checklist": "Kontrol listesi",
+    "entity": "Tablo"
+  },
+  "note": {
+    "placeholder": "Not…"
+  },
+  "text": {
+    "placeholder": "Metin…"
+  },
+  "image": {
+    "unavailable": "Görsel kullanılamıyor"
+  },
+  "video": {
+    "play": "Oynat"
+  },
+  "file": {
+    "fallbackName": "Dosya",
+    "fallbackExt": "DOSYA"
+  },
+  "link": {
+    "fallbackSite": "Bağlantı",
+    "openInNewTab": "Yeni sekmede aç",
+    "open": "Bağlantıyı aç"
+  },
+  "embed": {
+    "openInNewTab": "Yeni sekmede aç",
+    "hint": "Kullanmak için çift tıkla",
+    "load": "{{provider}} içeriğini yükle",
+    "loadAsk": "{{provider}} içeriğini yükle…",
+    "askTitle": "{{provider}} içeriği yüklensin mi?",
+    "consent": "Yalnızca tıklarsan yüklenir. {{provider}} bu durumda IP adresin gibi verileri alır ve çerez kaydedebilir. Veriler ABD'ye gidebilir; orada resmi makamlar verilere erişebilir ve AB'dekinden daha az hukuki korumaya sahip olursun.",
+    "privacy": "Gizlilik politikası"
+  },
+  "entity": {
+    "placeholder": "Tablo",
+    "keyHint": "Anahtar: Tıklayarak PK, FK, ikisi ve hiçbiri arasında geçiş yap",
+    "pkFk": "Birincil ve yabancı anahtar",
+    "pk": "Birincil anahtar",
+    "fk": "Yabancı anahtar",
+    "fkRef": "Yabancı anahtar → {{ref}}",
+    "fieldPlaceholder": "alan",
+    "typePlaceholder": "TÜR",
+    "removeField": "Alanı kaldır",
+    "noFields": "Henüz alan yok",
+    "addField": "Alan ekle"
+  },
+  "frame": {
+    "placeholder": "Çerçeve"
+  },
+  "checklist": {
+    "placeholder": "Kontrol listesi",
+    "entry": "Madde",
+    "entryPlaceholder": "Madde…",
+    "removeEntry": "Maddeyi kaldır",
+    "addEntry": "Madde ekle"
+  },
+  "badge": {
+    "ai": "Bir yapay zekâ yazdı veya değiştirdi – henüz doğrulanmadı (ayrıntılar: “Doğrulandı olarak işaretle”)",
+    "old_one": "Uzun süredir doğrulanmadı ({{count}} günden fazla) – hâlâ doğru mu? Ayrıntılar: “Yeniden doğrula”",
+    "old_other": "Uzun süredir doğrulanmadı ({{count}} günden fazla) – hâlâ doğru mu? Ayrıntılar: “Yeniden doğrula”",
+    "openDetails": "Ayrıntıları ve yorumları aç"
+  },
+  "origin": {
+    "createdBy": "Oluşturan: <b>{{name}}</b>",
+    "createdByWithClaude": "Oluşturan: <b>{{name}}</b>, sohbette Claude ile",
+    "createdByWithAi": "Oluşturan: <b>{{name}}</b>, kendi yapay zekâsıyla",
+    "createdByClaude": "Oluşturan: sohbette <b>Claude</b>",
+    "createdByApi": "Oluşturan: <b>API üzerinden bir yapay zekâ</b>",
+    "changedBy": "Son değiştiren: <b>{{name}}</b>, {{ago}}",
+    "verifiedBy": "<b>{{name}}</b> tarafından {{date}} tarihinde doğrulandı",
+    "changedSince": "– o zamandan beri değişti",
+    "aiUnverified": "Bir yapay zekâdan – henüz doğrulanmadı",
+    "old_one": "Uzun süredir doğrulanmadı ({{count}} günden fazla) – hâlâ doğru mu?",
+    "old_other": "Uzun süredir doğrulanmadı ({{count}} günden fazla) – hâlâ doğru mu?",
+    "verifyHint": "İçeriğin doğru olduğunu onayla – herkes ve yapay zekâlar görür",
+    "reverify": "Yeniden doğrula",
+    "markVerified": "Doğrulandı olarak işaretle",
+    "unverify": "Doğrulamayı geri al"
+  },
+  "prop": {
+    "requiredMissing": "· Zorunlu alan eksik",
+    "codePlaceholder": "ör. server/ws.ts veya src/board/store.ts:120",
+    "codePlaceholderRepos": "ör. server/ws.ts · birden fazla repoda: api:server/ws.ts"
+  },
+  "kind": {
+    "connectionType": "Bağlantı türü",
+    "none": "Yok",
+    "kindAndFields": "Tür ve alanlar",
+    "kind": "Tür",
+    "noKind": "Tür yok",
+    "status": "Durum"
+  },
+  "roleMenu": {
+    "kind": "Öğe türü",
+    "connectionType": "Bağlantı türü",
+    "currentKind": "Öğe türü: {{name}}",
+    "currentConnectionType": "Bağlantı türü: {{name}}",
+    "pickKind": "Öğe türü seç (takımın yapısı)",
+    "pickConnectionType": "Bağlantı türü seç (takımın yapısı)",
+    "noKind": "Öğe türü yok",
+    "noConnectionType": "Bağlantı türü yok"
+  },
+  "details": {
+    "aria": "Ayrıntılar",
+    "untitled": "Başlıksız",
+    "viewLarge": "Büyük görüntüle",
+    "caption": "Etiket",
+    "title": "Başlık",
+    "titlePlaceholderImage": "ör. Ana sayfa taslağı",
+    "titlePlaceholderLine": "ör. evet, hayır, HTTPS",
+    "description": "Açıklama",
+    "descriptionPlaceholder": "Bu ne hakkında? Önemli olan ne?",
+    "link": "Bağlantı",
+    "linkedTasks": "Bağlı görevler",
+    "unlinkTask": "Bağlantıyı kaldır",
+    "taskTitlePlaceholder": "Görev başlığı",
+    "linkExisting": "Mevcut bir görevi bağla",
+    "linkTaskOption": "Görev bağla…",
+    "newTask": "Yeni",
+    "thread": "Yorumlar",
+    "noComments": "Henüz yorum yok. Bu öğede senin için önemli olanı yaz.",
+    "deleteComment": "Yorumu sil",
+    "commentPlaceholder": "Yorum yaz… (Enter gönderir)",
+    "send": "Gönder",
+    "commentFailed": "Yorum gönderilemedi",
+    "deleteFailed": "Silinemedi",
+    "linkFailed": "Bağlanamadı",
+    "unlinkFailed": "Bağlantı kaldırılamadı",
+    "taskCreated": "Görev oluşturuldu ve bağlandı",
+    "taskCreateFailed": "Görev oluşturulamadı",
+    "showInGraph": "Bilgi grafiğinde göster"
+  },
+  "taskStatus": {
+    "backlog": "Backlog",
+    "todo": "Yapılacak",
+    "doing": "Devam ediyor",
+    "review": "İncelemede",
+    "done": "Bitti"
+  },
+  "outline": {
+    "title": "Katmanlar",
+    "group": "Grup",
+    "rowHint": "Tıkla: oraya git",
+    "rowHintGroup": "Tıkla: oraya git · Çift tıkla: yeniden adlandır",
+    "collapse": "Daralt",
+    "expand": "Genişlet",
+    "collapseAll": "Tümünü daralt",
+    "expandAll": "Tümünü genişlet",
+    "searchPlaceholder": "Ara…",
+    "searchAria": "Öğelerde ara",
+    "legendAria": "Bu panodaki öğe türleri",
+    "noResults": "Hiçbir şey bulunamadı.",
+    "empty": "Bu panoda henüz öğe yok."
+  },
+  "marks": {
+    "minutes_one": "{{count}} dakika",
+    "minutes_other": "{{count}} dakika",
+    "hours_one": "{{count}} saat",
+    "hours_other": "{{count}} saat",
+    "tip": "{{actor}} burada çalışıyor: {{note}} ({{time}} saatine kadar)",
+    "item": "Öğe",
+    "failed": "İşlem başarısız oldu",
+    "quoted": "“{{name}}”",
+    "wholeBoard": "tüm pano",
+    "until": "{{time}} saatine kadar",
+    "endAria": "İşareti kaldır",
+    "end": "Bitir",
+    "removeAsAdmin": "Kaldır (yönetici olarak)",
+    "marked": "İşaretlendi – artık herkes burada çalıştığını görüyor",
+    "markFailed": "İşaretlenemedi",
+    "notePlaceholder": "Ne üzerinde çalışıyorsun? ör. Giriş akışını yeniden düzenle",
+    "noteAria": "Üzerinde çalıştığın şey",
+    "durationAria": "Ne kadar süre",
+    "mark": "İşaretle",
+    "workHereHint": "Herkese – yapay zekâlara da – şu an burada çalıştığını gösterir. Kendiliğinden sona erer.",
+    "workHere": "Şu an burada çalışıyorum",
+    "whoAria": "Şu an burada kim çalışıyor?",
+    "activeTip": "Şu an burada çalışılıyor ({{n}})",
+    "markTip": "Şu an burada çalışıyorum – işaretle",
+    "modalTitle": "Şu an burada çalışılıyor",
+    "intro": "İşaretler herkese – insanlara ve yapay zekâlara – kimin şu an ne üzerinde çalıştığını gösterir. Hiçbir şeyi kilitlemez ve kendiliğinden sona erer. Tek bir çerçeveyi kendi ayrıntılar panelinden işaretlersin.",
+    "none": "Şu an burada kimse bir şey işaretlemedi.",
+    "markBoard": "Tüm panoyu işaretle"
+  },
+  "code": {
+    "head": "Kod",
+    "changed_one": "Kod, doğrulamadan bu yana değişti: {{count}} commit ({{files}}). Açıklama hâlâ doğru mu?",
+    "changed_other": "Kod, doğrulamadan bu yana değişti: {{count}} commit ({{files}}). Açıklama hâlâ doğru mu?",
+    "openOnGithub": "GitHub'da aç",
+    "missingHint": "Bu yol, reponun ana branch'inde (artık) yok.",
+    "outdated": "güncel değil",
+    "explainHint": "Claude kodu okur ve açıklama için bir taslak yazar. Soruyu kendin gönderir, sonucu kendin kontrol edersin.",
+    "explain": "Açıklama taslağı iste",
+    "cardFolder": "Klasör",
+    "cardLines": "Satır {{range}}",
+    "cardAdded": "“{{name}}” kod kartı olarak panoya eklendi",
+    "repoTip": "Repo {{repo}}",
+    "missingHintRepo": "Bu yol {{repo}} reposunun ana branch'inde (artık) yok.",
+    "ambiguous": "belirsiz",
+    "ambiguousHint": "Bu yol {{repos}} içinde var. Şu an {{repo}} kastediliyor.",
+    "pinTo": "{{alias}} olarak belirle",
+    "pinned": "Başvuru artık {{alias}} reposunu gösteriyor.",
+    "pinFailed": "Başvuru değiştirilemedi.",
+    "unknownRepo": "“{{repo}}” reposu bağlı değil – tüm repolarda aranıyor.",
+    "ambiguousRepo": "“{{repo}}” birden fazla repoya uyuyor – bunun yerine kısa adı kullan, ör. {{example}}"
+  },
+  "repo": {
+    "title": "Kod",
+    "treeFailed": "Dosya listesi yüklenemedi.",
+    "fileFailed": "Dosya yüklenemedi",
+    "noRepo": "GitHub App'e henüz hiçbir repo için erişim verilmedi.",
+    "repoAria": "Repo",
+    "branchAria": "Branch",
+    "defaultBranch": "{{name}} (ana branch)",
+    "searchPlaceholder": "Dosya ara…",
+    "searchAria": "Dosya ara",
+    "searchAll": "tüm repolarda",
+    "addFolderHint": "Bu klasörü kart olarak panoya ekle",
+    "card": "Kart",
+    "noMatch": "Bu adda dosya yok.",
+    "emptyDir": "Boş.",
+    "truncated": "Çok büyük repo: GitHub tüm dosyaları göndermiyor.",
+    "secretsHidden": "<code>.env</code>, anahtarlar ve erişim bilgileri asla gösterilmez.",
+    "hint": "Soldan bir dosya seç. “Kart olarak panoya ekle” ile dosya kaybolduğunda bunu fark eden bir bağlantı oluşur. Bir bölüm için: Satır numarasına tıkla, son satıra Shift ile tıkla.",
+    "addAsCard": "Kart olarak panoya ekle",
+    "linesAsCard": "Satır {{range}} kart olarak",
+    "binary": "İkili dosya ({{size}}) – gösterilmiyor.",
+    "lineHint": "Tıkla: satırı seç. Shift ile tıkla: buraya kadar seç.",
+    "fileTruncated": "Dosya çok büyük, yalnızca başı gösteriliyor.",
+    "buttonAria": "Kodu görüntüle",
+    "buttonTip": "Bağlı repodaki kod"
+  },
+  "er": {
+    "defaultTable": "tablo",
+    "defaultField": "alan",
+    "newFieldName": "alan_{{n}}",
+    "nmNoForeignKey": "n:m ilişkide tek bir yabancı anahtar olmaz – bir ara tablo oluştur.",
+    "foreignKeyAdded": "Yabancı anahtar {{field}} → {{ref}} oluşturuldu.",
+    "junctionAdded": "“{{name}}” ara tablosu oluşturuldu – n:m artık iki tane 1:n.",
+    "noTables": "Burada tablo yok.",
+    "sqlCopied_one": "Tablonun SQL'i kopyalandı.",
+    "sqlCopied_other": "{{count}} tablonun SQL'i kopyalandı.",
+    "copyFailed": "Kopyalanamadı – tarayıcı kopyalamayı engelledi.",
+    "noSql": "SQL algılanamadı.",
+    "tableCount_one": "{{count}} tablo",
+    "tableCount_other": "{{count}} tablo",
+    "relationCount_one": "{{count}} ilişki",
+    "relationCount_other": "{{count}} ilişki",
+    "imported": "SQL'den {{tables}} ve {{relations}} oluşturuldu.",
+    "importedWithHint": "SQL'den {{tables}} ve {{relations}} oluşturuldu – not: {{hint}}."
+  },
+  "card": {
+    "one": "tam 1",
+    "zeroOne": "0 veya 1",
+    "oneMany": "1 veya daha fazla",
+    "zeroMany": "0 veya daha fazla",
+    "many": "çok sayıda"
+  },
+  "sqlIssue": {
+    "duplicateTable": "“{{table}}” tablosu iki kez geçiyor – ikincisi atlandı.",
+    "unknownRef": "{{column}}, SQL'de bulunmayan “{{target}}” tablosuna başvuruyor.",
+    "noCreateTable": "“CREATE TABLE …” ifadesi bulunamadı."
+  },
+  "sql": {
+    "manyToManyNote": "{{a}} ile {{b}} arasında n:m: bir ara tablo gerekiyor"
+  }
+}

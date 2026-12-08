@@ -1,0 +1,32 @@
+{
+  "category": {
+    "tasks": "Görevler",
+    "sprints": "Sprintler",
+    "comments": "Yorumlar",
+    "boards": "Panolar",
+    "items": "Pano değişiklikleri",
+    "members": "Takım"
+  },
+  "day": {
+    "today": "Bugün",
+    "yesterday": "Dün"
+  },
+  "viaApi": "API üzerinden",
+  "loadFailed": "Eski kayıtlar yüklenemedi",
+  "filter": {
+    "label": "Türe göre filtrele",
+    "all": "Tümü"
+  },
+  "empty": {
+    "title": "Henüz bir şey olmadı",
+    "text": "Takımdan biri bir görev oluşturduğunda, panoya bir şey koyduğunda ya da yorum yaptığında burada görünür."
+  },
+  "emptyFiltered": {
+    "title": "“{{category}}” içinde kayıt yok",
+    "textMore": "Yüklenen kayıtlarda bir şey yok – daha eskileri yükle ya da başka bir filtre seç.",
+    "text": "Başka bir filtre seç.",
+    "showAll": "Tümünü göster"
+  },
+  "loadOlder": "Eski kayıtları yükle",
+  "loadOlderShort": "Eskileri yükle"
+}

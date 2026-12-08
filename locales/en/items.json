@@ -1,0 +1,280 @@
+{
+  "type": {
+    "note": "Note",
+    "text": "Text",
+    "image": "Image",
+    "video": "Video",
+    "file": "File",
+    "link": "Link",
+    "embed": "Embed",
+    "shape": "Shape",
+    "line": "Arrow / line",
+    "draw": "Drawing",
+    "frame": "Frame",
+    "checklist": "Checklist",
+    "entity": "Table"
+  },
+  "note": {
+    "placeholder": "Note…"
+  },
+  "text": {
+    "placeholder": "Text…"
+  },
+  "image": {
+    "unavailable": "Image not available"
+  },
+  "video": {
+    "play": "Play"
+  },
+  "file": {
+    "fallbackName": "File",
+    "fallbackExt": "FILE"
+  },
+  "link": {
+    "fallbackSite": "Link",
+    "openInNewTab": "Open in new tab",
+    "open": "Open link"
+  },
+  "embed": {
+    "openInNewTab": "Open in new tab",
+    "hint": "Double-click to interact",
+    "load": "Load {{provider}}",
+    "loadAsk": "Load {{provider}}…",
+    "askTitle": "Load {{provider}}?",
+    "consent": "Loads only when you click. {{provider}} then receives data such as your IP address and may set cookies. The data may go to the USA, where authorities may access it and you have fewer legal remedies than in the EU.",
+    "privacy": "Privacy policy"
+  },
+  "entity": {
+    "placeholder": "Table",
+    "keyHint": "Key: click to switch between PK, FK, both and none",
+    "pkFk": "Primary and foreign key",
+    "pk": "Primary key",
+    "fk": "Foreign key",
+    "fkRef": "Foreign key → {{ref}}",
+    "fieldPlaceholder": "field",
+    "typePlaceholder": "TYPE",
+    "removeField": "Remove field",
+    "noFields": "No fields yet",
+    "addField": "Add field"
+  },
+  "frame": {
+    "placeholder": "Frame"
+  },
+  "checklist": {
+    "placeholder": "Checklist",
+    "entry": "Entry",
+    "entryPlaceholder": "Entry…",
+    "removeEntry": "Remove entry",
+    "addEntry": "Add entry"
+  },
+  "badge": {
+    "ai": "Written or changed by an AI – not verified yet (details: “Mark as verified”)",
+    "old_one": "Not verified for a long time (over {{count}} day) – is this still right? Details: “Verify again”",
+    "old_other": "Not verified for a long time (over {{count}} days) – is this still right? Details: “Verify again”",
+    "openDetails": "Open details and thread"
+  },
+  "origin": {
+    "createdBy": "Created by <b>{{name}}</b>",
+    "createdByWithClaude": "Created by <b>{{name}}</b> with Claude in the chat",
+    "createdByWithAi": "Created by <b>{{name}}</b> with their own AI",
+    "createdByClaude": "Created by <b>Claude</b> in the chat",
+    "createdByApi": "Created by an <b>AI via the API</b>",
+    "changedBy": "Last changed by <b>{{name}}</b>, {{ago}}",
+    "verifiedBy": "Verified by <b>{{name}}</b> on {{date}}",
+    "changedSince": "– changed since",
+    "aiUnverified": "By an AI – not verified yet",
+    "old_one": "Not verified for a long time (over {{count}} day) – is this still right?",
+    "old_other": "Not verified for a long time (over {{count}} days) – is this still right?",
+    "verifyHint": "Confirm that the content is right – visible to everyone, including AIs",
+    "reverify": "Verify again",
+    "markVerified": "Mark as verified",
+    "unverify": "Undo verification"
+  },
+  "prop": {
+    "requiredMissing": "· Required field missing",
+    "codePlaceholder": "e.g. server/ws.ts or src/board/store.ts:120",
+    "codePlaceholderRepos": "e.g. server/ws.ts · with several repos: api:server/ws.ts"
+  },
+  "kind": {
+    "connectionType": "Connection type",
+    "none": "None",
+    "kindAndFields": "Type and fields",
+    "kind": "Type",
+    "noKind": "No type",
+    "status": "Status"
+  },
+  "roleMenu": {
+    "kind": "Item type",
+    "connectionType": "Connection type",
+    "currentKind": "Item type: {{name}}",
+    "currentConnectionType": "Connection type: {{name}}",
+    "pickKind": "Choose item type (team structure)",
+    "pickConnectionType": "Choose connection type (team structure)",
+    "noKind": "No item type",
+    "noConnectionType": "No connection type"
+  },
+  "details": {
+    "aria": "Details",
+    "untitled": "Untitled",
+    "viewLarge": "View large",
+    "caption": "Label",
+    "title": "Title",
+    "titlePlaceholderImage": "e.g. Home page draft",
+    "titlePlaceholderLine": "e.g. yes, no, HTTPS",
+    "description": "Description",
+    "descriptionPlaceholder": "What is this about? What matters about it?",
+    "link": "Link",
+    "linkedTasks": "Linked tasks",
+    "unlinkTask": "Unlink",
+    "taskTitlePlaceholder": "Task title",
+    "linkExisting": "Link an existing task",
+    "linkTaskOption": "Link a task…",
+    "newTask": "New",
+    "thread": "Thread",
+    "noComments": "No comments yet. Write what matters to you about this item.",
+    "deleteComment": "Delete comment",
+    "commentPlaceholder": "Write a comment… (Enter sends)",
+    "send": "Send",
+    "commentFailed": "Couldn't send the comment",
+    "deleteFailed": "Couldn't delete",
+    "linkFailed": "Couldn't link",
+    "unlinkFailed": "Couldn't unlink",
+    "taskCreated": "Task created and linked",
+    "taskCreateFailed": "Couldn't create the task",
+    "showInGraph": "Show in knowledge graph"
+  },
+  "taskStatus": {
+    "backlog": "Backlog",
+    "todo": "To do",
+    "doing": "In progress",
+    "review": "Review",
+    "done": "Done"
+  },
+  "outline": {
+    "title": "Layers",
+    "group": "Group",
+    "rowHint": "Click: go there",
+    "rowHintGroup": "Click: go there · Double-click: rename",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "collapseAll": "Collapse all",
+    "expandAll": "Expand all",
+    "searchPlaceholder": "Search…",
+    "searchAria": "Search items",
+    "legendAria": "Item types on this board",
+    "noResults": "Nothing found.",
+    "empty": "No items on this board yet."
+  },
+  "marks": {
+    "minutes_one": "{{count}} minute",
+    "minutes_other": "{{count}} minutes",
+    "hours_one": "{{count}} hour",
+    "hours_other": "{{count}} hours",
+    "tip": "{{actor}} is working here: {{note}} (until {{time}})",
+    "item": "Item",
+    "failed": "That didn't work",
+    "quoted": "“{{name}}”",
+    "wholeBoard": "whole board",
+    "until": "until {{time}}",
+    "endAria": "End mark",
+    "end": "End",
+    "removeAsAdmin": "Remove (as admin)",
+    "marked": "Marked – everyone can now see you're working here",
+    "markFailed": "Couldn't set the mark",
+    "notePlaceholder": "What are you working on? e.g. rework the login flow",
+    "noteAria": "What you're working on",
+    "durationAria": "How long",
+    "mark": "Mark",
+    "workHereHint": "Shows everyone – AIs too – that you're working here right now. Expires on its own.",
+    "workHere": "I'm working here",
+    "whoAria": "Who's working here right now?",
+    "activeTip": "Work in progress here ({{n}})",
+    "markTip": "I'm working here – mark it",
+    "modalTitle": "Work in progress here",
+    "intro": "Marks show everyone – people and AIs – who is working on what right now. They don't lock anything and expire on their own. To mark a single frame, use its details panel.",
+    "none": "Nobody has marked anything here right now.",
+    "markBoard": "Mark the whole board"
+  },
+  "code": {
+    "head": "Code",
+    "changed_one": "Code changed since verification: {{count}} commit ({{files}}). Is the description still right?",
+    "changed_other": "Code changed since verification: {{count}} commits ({{files}}). Is the description still right?",
+    "openOnGithub": "Open on GitHub",
+    "missingHint": "This path doesn't exist (anymore) on the repo's default branch.",
+    "outdated": "outdated",
+    "explainHint": "Claude reads the code and drafts an explanation for the description. You send the question yourself and check the result.",
+    "explain": "Draft an explanation",
+    "cardFolder": "Folder",
+    "cardLines": "Lines {{range}}",
+    "cardAdded": "“{{name}}” is now on the board as a code card",
+    "repoTip": "Repo {{repo}}",
+    "missingHintRepo": "This path doesn't exist (anymore) on the default branch of {{repo}}.",
+    "ambiguous": "ambiguous",
+    "ambiguousHint": "This path exists in {{repos}}. Right now it means {{repo}}.",
+    "pinTo": "Use {{alias}}",
+    "pinned": "The reference now points to {{alias}}.",
+    "pinFailed": "Couldn't change the reference.",
+    "unknownRepo": "Repo “{{repo}}” isn't connected – looking in all repos.",
+    "ambiguousRepo": "“{{repo}}” matches several repos – write the short name instead, e.g. {{example}}"
+  },
+  "repo": {
+    "title": "Code",
+    "treeFailed": "Couldn't load the file list.",
+    "fileFailed": "Couldn't load the file",
+    "noRepo": "The GitHub App hasn't been given access to a repo yet.",
+    "repoAria": "Repository",
+    "branchAria": "Branch",
+    "defaultBranch": "{{name}} (default branch)",
+    "searchPlaceholder": "Search files…",
+    "searchAria": "Search files",
+    "searchAll": "in all repos",
+    "addFolderHint": "Put this folder on the board as a card",
+    "card": "Card",
+    "noMatch": "No file with this name.",
+    "emptyDir": "Empty.",
+    "truncated": "Very large repo: GitHub doesn't return all files.",
+    "secretsHidden": "<code>.env</code>, keys and credentials are never shown.",
+    "hint": "Pick a file on the left. “Add to board as card” creates a reference that notices when the file disappears. For an excerpt: click a line number, then Shift-click the last line.",
+    "addAsCard": "Add to board as card",
+    "linesAsCard": "Lines {{range}} as card",
+    "binary": "Binary file ({{size}}) – not shown.",
+    "lineHint": "Click: select line. Shift-click: select up to here.",
+    "fileTruncated": "The file is very large; only the beginning is shown.",
+    "buttonAria": "View code",
+    "buttonTip": "Code from the connected repo"
+  },
+  "er": {
+    "defaultTable": "table",
+    "defaultField": "field",
+    "newFieldName": "field_{{n}}",
+    "nmNoForeignKey": "An n:m relationship has no single foreign key – create a junction table.",
+    "foreignKeyAdded": "Foreign key {{field}} → {{ref}} created.",
+    "junctionAdded": "Junction table “{{name}}” created – n:m is now two 1:n relationships.",
+    "noTables": "There are no tables here.",
+    "sqlCopied_one": "SQL for the table copied.",
+    "sqlCopied_other": "SQL for {{count}} tables copied.",
+    "copyFailed": "Couldn't copy – the browser blocked the clipboard.",
+    "noSql": "No SQL recognized.",
+    "tableCount_one": "{{count}} table",
+    "tableCount_other": "{{count}} tables",
+    "relationCount_one": "{{count}} relationship",
+    "relationCount_other": "{{count}} relationships",
+    "imported": "Created {{tables}} and {{relations}} from SQL.",
+    "importedWithHint": "Created {{tables}} and {{relations}} from SQL – note: {{hint}}."
+  },
+  "card": {
+    "one": "exactly 1",
+    "zeroOne": "0 or 1",
+    "oneMany": "1 or more",
+    "zeroMany": "0 or more",
+    "many": "many"
+  },
+  "sqlIssue": {
+    "duplicateTable": "Table “{{table}}” appears twice – the second one was skipped.",
+    "unknownRef": "{{column}} references “{{target}}”, which isn't in the SQL.",
+    "noCreateTable": "No “CREATE TABLE …” statement found."
+  },
+  "sql": {
+    "manyToManyNote": "n:m between {{a}} and {{b}}: needs a junction table"
+  }
+}

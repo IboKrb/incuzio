@@ -1,0 +1,375 @@
+{
+  "page": {
+    "title": "Structure",
+    "intro": "The shared vocabulary for your team and your AIs: which kinds of items there are (e.g. module, interface, decision), which fields they have, what connections are called and which statuses exist. AIs stick to it – so your project map stays consistent.",
+    "readOnly": "Only owners and admins can change the structure.",
+    "loadFailed": "That didn't work",
+    "unsaved": "You have unsaved changes to the structure.",
+    "discard": "Discard",
+    "saving": "Saving…",
+    "saved": "Structure saved",
+    "savedChanged_one": "Structure saved – one item reassigned",
+    "savedChanged_other": "Structure saved – {{count}} items reassigned",
+    "saveFailed": "Saving didn't work"
+  },
+  "usePreset": {
+    "title": "Use the template “{{name}}”?",
+    "text": "Item types, connection types and statuses are replaced by the template. When you save, Incuzio asks what should happen to items whose types were removed – nothing gets deleted."
+  },
+  "kindList": {
+    "title": "Item types",
+    "add": "Add item type",
+    "newName": "New item type"
+  },
+  "kindCard": {
+    "nameAria": "Name of the item type",
+    "noFields": "no fields",
+    "used": "used {{n}}×",
+    "unused": "not used",
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "description": "Description – what this item type is for (AIs read it too)",
+    "icon": "Icon",
+    "shape": "Shape in diagrams",
+    "color": "Color",
+    "fields": "Fields",
+    "fieldsHint": "appear in the details panel of every item of this type",
+    "fieldName": "Field name",
+    "fieldType": "Field type",
+    "options": "Options",
+    "optionsPlaceholder": "Options, separated by commas",
+    "requiredTitle": "Required field: items of this type need a value – AIs are held to it",
+    "required": "Required",
+    "removeField": "Remove field",
+    "newField": "New field",
+    "addField": "Add field",
+    "remove": "Remove item type",
+    "defaultYes": "yes",
+    "defaultNo": "no",
+    "optionsShown": "Shown as: {{list}}"
+  },
+  "shapes": {
+    "rect": "Rectangle",
+    "ellipse": "Ellipse",
+    "diamond": "Diamond",
+    "note": "Sticky note"
+  },
+  "relationList": {
+    "title": "Connection types",
+    "intro": "What arrows between items are called. The name is shown on the arrow.",
+    "name": "Name",
+    "meaning": "Meaning",
+    "dashed": "dashed",
+    "add": "Add connection type",
+    "newName": "New connection"
+  },
+  "statusList": {
+    "title": "Statuses",
+    "intro": "How far along an item is – e.g. planned, in progress, done, outdated.",
+    "name": "Name",
+    "color": "Color",
+    "add": "Add status",
+    "newName": "New status"
+  },
+  "review": {
+    "title": "Verification",
+    "intro": "Whoever marks an item as verified says: “This is correct.” After a while it may be outdated. When should verified items get the note “not verified for a long time”? Everyone sees it on the board, and AIs learn about it too.",
+    "aria": "Verification deadline",
+    "never": "Never",
+    "year": "After one year",
+    "days": "After {{days}} days",
+    "withDefault": "{{label}} (default)"
+  },
+  "mapping": {
+    "title": "What happens to these items?",
+    "confirm": "Reassign and save",
+    "intro": "You are removing types that still appear on boards. The items stay – they get another type or none. Fields with the same name are carried over.",
+    "row": "<b>{{label}}</b> <muted>({{n}}×)</muted> becomes",
+    "relation": "Connection “{{name}}”",
+    "status": "Status “{{name}}”",
+    "noKind": "No item type",
+    "noRelation": "No connection type",
+    "noStatus": "No status"
+  },
+  "fieldTypes": {
+    "text": "Text (short)",
+    "longtext": "Text (long)",
+    "select": "Choice",
+    "person": "Person",
+    "date": "Date",
+    "link": "Link",
+    "code": "Code reference"
+  },
+  "presets": {
+    "software": {
+      "label": "Software project",
+      "hint": "App, module, interface, data store, flow, decision, goal/feature, term, hint"
+    },
+    "game": {
+      "label": "Game dev",
+      "hint": "Mechanic, level, character, asset, quest, decision, feature, term, hint"
+    },
+    "project": {
+      "label": "General project",
+      "hint": "Goal, work package, risk, decision, stakeholders, term, hint"
+    },
+    "custom": {
+      "label": "Custom structure"
+    }
+  },
+  "kinds": {
+    "app": {
+      "name": "App",
+      "description": "The big picture: an app, a server, a game client.",
+      "fields": {
+        "purpose": "Purpose",
+        "tech": "Tech",
+        "repo": "Repo"
+      }
+    },
+    "module": {
+      "name": "Module",
+      "description": "A building block inside an app.",
+      "fields": {
+        "purpose": "Purpose",
+        "code": "Code path",
+        "owner": "Owner"
+      }
+    },
+    "api": {
+      "name": "Interface",
+      "description": "How parts talk to each other: endpoint, event, function.",
+      "fields": {
+        "kind": "Type",
+        "path": "Path / name",
+        "code": "Code reference"
+      }
+    },
+    "store": {
+      "name": "Data store",
+      "description": "Database, table, file storage, cache.",
+      "fields": {
+        "kind": "Type",
+        "where": "Location"
+      }
+    },
+    "flow": {
+      "name": "Flow",
+      "description": "A process or user flow.",
+      "fields": {
+        "trigger": "Trigger",
+        "steps": "Steps"
+      }
+    },
+    "decision": {
+      "name": "Decision",
+      "description": "What was decided and why – otherwise the “why” is the first thing to get lost.",
+      "fields": {
+        "state": "State",
+        "reason": "Reason",
+        "date": "Date"
+      }
+    },
+    "goal": {
+      "name": "Goal / feature",
+      "nameGame": "Feature",
+      "nameProject": "Goal",
+      "description": "A requirement, a feature or a goal – linked tasks show the progress.",
+      "fields": {
+        "priority": "Priority",
+        "milestone": "Milestone"
+      }
+    },
+    "term": {
+      "name": "Term",
+      "description": "A technical term from the project (glossary).",
+      "fields": {
+        "meaning": "Meaning"
+      }
+    },
+    "hint": {
+      "name": "Hint",
+      "description": "Pitfalls, rules and lessons learned – also the memory for AIs.",
+      "fields": {
+        "weight": "Importance"
+      }
+    },
+    "mechanic": {
+      "name": "Mechanic",
+      "description": "A game mechanic: jumping, combat, crafting…",
+      "fields": {
+        "rules": "Rules",
+        "code": "Code reference",
+        "owner": "Owner"
+      }
+    },
+    "level": {
+      "name": "Level",
+      "description": "A level, a world or an area in the game.",
+      "fields": {
+        "mood": "Mood",
+        "goal": "Goal in the level"
+      }
+    },
+    "character": {
+      "name": "Character",
+      "description": "Player character, enemy, NPC.",
+      "fields": {
+        "role": "Role",
+        "traits": "Traits"
+      }
+    },
+    "asset": {
+      "name": "Asset",
+      "description": "Graphics, model, sound, music.",
+      "fields": {
+        "kind": "Type",
+        "file": "File / location",
+        "owner": "Owner"
+      }
+    },
+    "quest": {
+      "name": "Quest",
+      "description": "A task or story for the players.",
+      "fields": {
+        "story": "Story",
+        "reward": "Reward"
+      }
+    },
+    "package": {
+      "name": "Work package",
+      "description": "A clearly defined part of the work.",
+      "fields": {
+        "result": "Result",
+        "owner": "Owner",
+        "due": "Due by"
+      }
+    },
+    "risk": {
+      "name": "Risk",
+      "description": "What can go wrong – and what we do about it.",
+      "fields": {
+        "chance": "Likelihood",
+        "impact": "Impact",
+        "measure": "Countermeasure"
+      }
+    },
+    "people": {
+      "name": "Stakeholders",
+      "description": "People, groups or companies who are affected or have a say.",
+      "fields": {
+        "interest": "Interest",
+        "contact": "Contact person"
+      }
+    }
+  },
+  "relations": {
+    "calls": {
+      "name": "calls",
+      "description": "A uses B, e.g. through an interface"
+    },
+    "reads": {
+      "name": "reads / writes",
+      "description": "A reads or writes data in B"
+    },
+    "depends": {
+      "name": "depends on",
+      "description": "A doesn't work without B",
+      "descriptionProject": "A can only start once B is done"
+    },
+    "part": {
+      "name": "part of",
+      "description": "A is a part of B"
+    },
+    "triggers": {
+      "name": "triggers",
+      "description": "A sets off B (event, next step)",
+      "descriptionGame": "A sets off B"
+    },
+    "replaces": {
+      "name": "replaces",
+      "description": "A supersedes B"
+    },
+    "uses": {
+      "name": "uses",
+      "description": "A needs B (asset, mechanic)"
+    },
+    "leads": {
+      "name": "leads to",
+      "description": "A leads into B (level, quest)"
+    },
+    "threatens": {
+      "name": "threatens",
+      "description": "A risk threatens A"
+    },
+    "owns": {
+      "name": "is responsible for",
+      "description": "Stakeholders are responsible for A"
+    }
+  },
+  "statuses": {
+    "planned": "planned",
+    "wip": "in progress",
+    "done": "done",
+    "stale": "outdated",
+    "idea": "Idea",
+    "proto": "Prototype",
+    "cut": "cut"
+  },
+  "options": {
+    "open": "open",
+    "decided": "decided",
+    "rejected": "rejected",
+    "high": "high",
+    "medium": "medium",
+    "low": "low",
+    "slight": "low",
+    "info": "Info",
+    "important": "Important",
+    "critical": "Critical",
+    "rest": "REST",
+    "event": "Event",
+    "function": "Function",
+    "file": "File",
+    "other": "Other",
+    "database": "Database",
+    "table": "Table",
+    "fileStorage": "File storage",
+    "cache": "Cache",
+    "playerCharacter": "Player character",
+    "enemy": "Enemy",
+    "npc": "NPC",
+    "boss": "Boss",
+    "graphics": "Graphics",
+    "model3d": "3D model",
+    "animation": "Animation",
+    "sound": "Sound",
+    "music": "Music"
+  },
+  "errors": {
+    "noStructure": "No structure given.",
+    "tooManyKinds": "At most {{max}} item types.",
+    "kindNeedsName": "Item type {{n}} needs a name.",
+    "kindTwice": "The item type “{{name}}” exists twice ({{id}}).",
+    "tooManyFields": "“{{kind}}”: at most {{max}} fields.",
+    "fieldNeedsName": "“{{kind}}”: field {{n}} needs a name.",
+    "fieldTwice": "“{{kind}}”: the field “{{field}}” exists twice.",
+    "selectNeedsOption": "“{{kind}}” → “{{field}}”: a choice needs at least one option.",
+    "tooManyRelations": "At most {{max}} connection types.",
+    "relationNeedsName": "Connection type {{n}} needs a name.",
+    "relationTwice": "The connection type “{{name}}” exists twice.",
+    "tooManyStatuses": "At most {{max}} statuses.",
+    "statusNeedsName": "Status {{n}} needs a name.",
+    "statusTwice": "The status “{{name}}” exists twice.",
+    "reviewDays": "The verification deadline must be between 0 (never) and 3650 days.",
+    "propsNotObject": "`props` must be an object: { \"Field name\": \"Value\" }.",
+    "noSuchField": "“{{kind}}” has no field “{{field}}”. Fields: {{fields}}.",
+    "none": "none",
+    "noSuchOption": "“{{kind}}” → “{{field}}”: “{{value}}” doesn't exist. Possible: {{options}}.",
+    "dateFormat": "“{{kind}}” → “{{field}}”: date as YYYY-MM-DD.",
+    "linkFormat": "“{{kind}}” → “{{field}}”: link with http:// or https://.",
+    "requiredMissing_one": "“{{kind}}” needs the required field {{fields}}.",
+    "requiredMissing_other": "“{{kind}}” needs the required fields {{fields}}.",
+    "quoted": "“{{text}}”"
+  }
+}

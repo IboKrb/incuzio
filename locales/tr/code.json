@@ -1,0 +1,321 @@
+{
+  "root": "(kök)",
+  "inside": "İçinde: {{list}}",
+  "units": {
+    "files_one": "{{num}} dosya",
+    "files_other": "{{num}} dosya",
+    "lines_one": "{{num}} satır",
+    "lines_other": "{{num}} satır",
+    "modules_one": "{{num}} yapı taşı",
+    "modules_other": "{{num}} yapı taşı",
+    "packages_one": "{{num}} paket",
+    "packages_other": "{{num}} paket",
+    "folders_one": "{{num}} klasör",
+    "folders_other": "{{num}} klasör",
+    "symbols_one": "{{num}} fonksiyon/tip",
+    "symbols_other": "{{num}} fonksiyon/tip",
+    "routes_one": "{{num}} uç nokta",
+    "routes_other": "{{num}} uç nokta",
+    "connections_one": "{{num}} bağlantı",
+    "connections_other": "{{num}} bağlantı"
+  },
+  "layers": {
+    "api": {
+      "label": "Uç noktalar",
+      "hint": "Dışarıdan gelen istekleri alır ve iletir."
+    },
+    "logic": {
+      "label": "Mantık",
+      "hint": "Kontrol, hesaplama ve karar burada yapılır."
+    },
+    "data": {
+      "label": "Veri",
+      "hint": "Verinin neye benzediğini ve nasıl saklandığını tanımlar."
+    },
+    "ui": {
+      "label": "Kullanıcı arayüzü",
+      "hint": "Ekranda görülen her şey."
+    },
+    "setup": {
+      "label": "Kurulum",
+      "hint": "Parçaları birbirine bağlar ve ayarları içerir."
+    },
+    "other": {
+      "label": "Diğer",
+      "hint": "Yardımcı fonksiyonlar ve başka hiçbir gruba uymayan her şey."
+    },
+    "test": {
+      "label": "Testler",
+      "hint": "Kodun yapması gerekeni yapıp yapmadığını otomatik olarak kontrol eder."
+    }
+  },
+  "descFrom": {
+    "package": "paket açıklamasından",
+    "readme": "README'den",
+    "list": "üstteki README'den",
+    "file": "kod yorumundan",
+    "fallback": "koddan"
+  },
+  "chips": {
+    "none": "hiçbir panoda yok",
+    "noneTitle": "Buraya işaret eden bir pano öğesi yok.",
+    "verified": "{{board}} panosunda {{kind}} “{{name}}” – doğrulandı",
+    "unverified": "{{board}} panosunda {{kind}} “{{name}}” – henüz doğrulanmadı"
+  },
+  "card": {
+    "autoTitle": "Kodda bunun için bir açıklama yok. Bu sayılarak bulundu: içinde hangi tür dosyalar var.",
+    "usesTitle": "Bu düzeydeki kaç başka kartı kullandığı",
+    "uses": "{{n}} kart kullanıyor",
+    "usedByTitle": "Bu düzeydeki kaç başka kartın onu kullandığı",
+    "usedBy": "{{n}} kart tarafından kullanılıyor",
+    "heatTitle": "Son 30 gündeki commit'ler",
+    "touched_one": "branch'te {{num}} dosya",
+    "touched_other": "branch'te {{num}} dosya"
+  },
+  "symbolKind": {
+    "function": "Fonksiyon",
+    "class": "Sınıf",
+    "component": "Bileşen",
+    "type": "Tip",
+    "const": "Değer",
+    "method": "Metot"
+  },
+  "file": {
+    "aria": "Dosya {{path}}",
+    "internal": "dahili",
+    "line": "satır {{line}}",
+    "inModule": "Yapı taşı <mono>{{name}}</mono>",
+    "heat_one": "30 günde {{num}} commit",
+    "heat_other": "30 günde {{num}} commit",
+    "said": "Dosyanın kendisi hakkında söyledikleri",
+    "belongs": "Bu neye ait?",
+    "noElements": "Bu dosyayı anlatan bir pano öğesi yok.",
+    "decisions": "İlgili kararlar",
+    "symbols": "Fonksiyonlar ve tipler ({{n}})",
+    "routes": "Uç noktalar ({{n}})",
+    "servedBy": "<mono>{{name}}</mono> tarafından karşılanır",
+    "tables": "Tablolar",
+    "imports": "Kullandıkları ({{n}})",
+    "noImports": "Repodan başka dosya yok.",
+    "packages": "Dış paketler: {{list}}",
+    "importedBy": "Onu kullananlar ({{n}})",
+    "noImportedBy": "Başka hiçbir dosya kullanmıyor (giriş noktası, test ya da betik).",
+    "openLabel": "Fonksiyonları göster"
+  },
+  "search": {
+    "placeholder": "Dosya ya da fonksiyon ara – neye ait?",
+    "aria": "Dosya ya da fonksiyon ara",
+    "hits": "Sonuçlar",
+    "table": "Tablo",
+    "empty": "Hiçbir şey bulunamadı. Dosya adlarında, fonksiyonlarda, uç noktalarda ve tablolarda aranır."
+  },
+  "pr": {
+    "open": "PR #{{n}} açık",
+    "merged": "PR #{{n}} birleştirildi",
+    "closed": "PR #{{n}} kapatıldı"
+  },
+  "checks": {
+    "success": "Testler geçti",
+    "failure": "Testler başarısız",
+    "pending": "Testler çalışıyor"
+  },
+  "branches": {
+    "emptyTitle": "Henüz branch yok",
+    "emptyText": "Repoda ana branch dışında branch yok. Biri branch açtığında ya da push ettiğinde burada görünür – görev, pull request ve test sonucuyla – ve içine bakabilirsin. <code>qb-12-…</code> adlı bir branch otomatik olarak #12 numaralı göreve aittir.",
+    "toTasks": "Görevler sayfasına git",
+    "task": "#{{num}} numaralı görev “{{title}}”",
+    "taskNoNum": "Görev “{{title}}”",
+    "noTask": "Bağlı görev yok (branch adında <code>qb-numara</code> yok)",
+    "aheadBehind": "ana branch'e göre {{ahead}} ileride · {{behind}} geride",
+    "viewTitle": "Haritayı bu branch'in durumuyla göster",
+    "viewing": "Gösteriliyor",
+    "view": "İçine bak",
+    "marked": "Haritada işaretlendi",
+    "touch": "Bu branch neye dokunuyor?",
+    "noChanges": "Ana branch'e göre değişen dosya yok.",
+    "otherRepo": "{{repo}} reposundan – “İçine bak” repoyu değiştirir"
+  },
+  "toast": {
+    "branchGone": "Bu branch artık yok",
+    "mapFailed": "Harita yüklenemedi.",
+    "fileFailed": "Dosya yüklenemedi",
+    "areaGone": "“{{name}}” alanı haritada (artık) yok.",
+    "moduleGone": "“{{name}}” yapı taşı haritada (artık) yok.",
+    "scanFailed": "Tarama başarısız oldu",
+    "branchRescanned": "“{{name}}” branch'i yeniden tarandı",
+    "mapRescanned": "Harita yeniden tarandı",
+    "branchFilesFailed": "Branch'in dosyaları yüklenemedi",
+    "repoGone": "Bu repo (artık) projeye dahil değil."
+  },
+  "head": {
+    "title": "Kod",
+    "intro": "Harita doğrudan koddan oluşur ve her push'ta güncel kalır. Yukarıdan aşağıya: sistem, yapı taşları, dosyalar, fonksiyonlar – README dosyalarının ve koddaki yorumların bunlar hakkında söyledikleriyle.",
+    "pickTitle": "Harita hangi durumu gösteriyor? Ana branch'i – ya da bir branch'in içine bak.",
+    "pickAria": "Haritanın gösterdiği branch",
+    "mainOption": "{{name}} (ana branch)",
+    "building": "taranıyor…",
+    "failedAt": "Tarama {{when}} başarısız oldu",
+    "failed": "Tarama başarısız oldu",
+    "stand": "Son durum: {{when}}",
+    "stale": "yeni kod, güncelleniyor",
+    "rescan": "Yeniden tara",
+    "repoAria": "Bu sayfada gösterilen repo",
+    "repoOption": "{{alias}} – {{name}}",
+    "queued": "boş yer bekleniyor…"
+  },
+  "noRepo": {
+    "title": "Henüz bağlı repo yok",
+    "text": "Takımın GitHub reposunu bağla – Incuzio yalnızca okur. Sonra haritayı kendisi çizer: hangi dosya hangisini kullanıyor, hangi fonksiyonlar, tablolar ve uç noktalar var.",
+    "link": "Entegrasyonlara git"
+  },
+  "empty": {
+    "branchTitle": "“{{name}}” branch'inde kod yok",
+    "mainTitle": "“{{name}}” ana branch'inde kod yok",
+    "read": "Incuzio, {{repo}} reposunun “{{ref}}” durumunu okudu.",
+    "readFiles_one": "Incuzio, {{repo}} reposunun “{{ref}}” durumunu okudu: {{num}} dosya, ama hiçbiri incelediği türden kod değil.",
+    "readFiles_other": "Incuzio, {{repo}} reposunun “{{ref}}” durumunu okudu: {{num}} dosya, ama hiçbiri incelediği türden kod değil.",
+    "skipped_one": "{{num}} dosya okunmadı (çok büyük, yolu çok uzun ya da okunabilir metin değil).",
+    "skipped_other": "{{num}} dosya okunmadı (çok büyük, yolu çok uzun ya da okunabilir metin değil).",
+    "languages": "İncelenen diller: TypeScript, JavaScript, Python, C#, Go, Rust, Lua, GDScript ve SQL.",
+    "inBranch": "<b>Kodun bir branch'te mi?</b> İçine bak – harita o zaman onun durumunu gösterir:",
+    "noOthers": "Bu repoda başka branch yok. Ana branch'te kod olduğu anda harita görünür.",
+    "noOthersAdmin": "Bu repoda başka branch yok. Ana branch'te kod olduğu anda harita görünür – ya da hemen “Yeniden tara” ile.",
+    "defaultBranch": "Haritanın varsayılan olarak başka bir durumu göstermesini istiyorsan, onu GitHub'da varsayılan branch yap (Settings → General → Default branch)."
+  },
+  "toMain": "“{{name}}” ana branch'ine dön",
+  "toMainShort": "Ana branch'e dön",
+  "building": {
+    "failed": "Harita oluşturulamadı",
+    "branch": "“{{name}}” branch'i taranıyor…",
+    "map": "Harita oluşturuluyor…",
+    "text": "Incuzio kodu bir kez GitHub'dan alır ve inceler. Bu genellikle bir dakikadan kısa sürer; sayfa kendiliğinden güncellenir."
+  },
+  "branchNote": "<b>{{branch}}</b> branch'ine bakıyorsun – “{{main}}” ana branch'ine değil. Harita, arama, karşılaştırma ve veriler onun durumunu gösterir.",
+  "failedNote": "Tarama başarısız olduğu için hâlâ eski haritayı görüyorsun.",
+  "tabs": {
+    "aria": "Görünüm",
+    "map": "Harita",
+    "check": "Karşılaştırma",
+    "branches": "Branch'ler",
+    "data": "Veriler ve uç noktalar"
+  },
+  "totals": {
+    "skipped": "{{num}} atlandı"
+  },
+  "badge": {
+    "tests": "Testler"
+  },
+  "module": {
+    "direct": "doğrudan klasörde",
+    "openDirect": "Doğrudan {{name}} içindeki dosyaları göster (alt klasördekileri değil)",
+    "open": "{{name}} içindeki dosyaları göster",
+    "noDesc": "Kodda bu yapı taşı için bir açıklama yok.",
+    "uses": "Kullandıkları:",
+    "usedBy": "Onu kullananlar:"
+  },
+  "steps": {
+    "system": "Sistem",
+    "modules": "Yapı taşları",
+    "files": "Dosyalar",
+    "symbols": "Fonksiyonlar"
+  },
+  "zoom": {
+    "backTop": "En üsttesin, sistem düzeyinde",
+    "backStep": "Bir adım geri (tarayıcıdaki “Geri” gibi)",
+    "up": "Bir düzey yukarı",
+    "aria": "Yakınlaştırma düzeyi",
+    "stepTitle": "“{{name}}” düzeyine dön"
+  },
+  "crumbs": {
+    "repo": "Repo",
+    "aria": "Neredeyim?",
+    "here": "Buraya dön",
+    "all": "Tüm repolar"
+  },
+  "tools": {
+    "untouch": "İşareti kaldır",
+    "heatTitle": "Son {{days}} günde en çok nerede değişiklik yapıldı?",
+    "heat": "Isı haritası"
+  },
+  "about": {
+    "title": "Ne hakkında",
+    "from": "{{from}} – reponun kök dizininde"
+  },
+  "groups": {
+    "otherFolders": "Diğer klasörler",
+    "top": "En üst düzey"
+  },
+  "area": {
+    "open": "{{name}} içine yakınlaştır",
+    "pkgTitle": "Bu paketin kendi paket dosyasındaki adı",
+    "pkg": "Paket {{name}}",
+    "noDesc": "Kodda bu alan için bir açıklama yok (README yok, paket açıklaması yok)."
+  },
+  "legend": {
+    "hover": "Bir kartın üzerine gel:",
+    "out": "bunlara bağlı",
+    "in": "bunlar ona bağlı",
+    "heat": "renk ne kadar koyuysa {{days}} günde o kadar çok commit"
+  },
+  "check": {
+    "unmappedTitle": "Panoda öğesi olmayan yapı taşları",
+    "unmappedText": "Bu klasörler kodda var ama hiçbir pano öğesi onlara işaret etmiyor. Tek tıkla onları kod yolu olan bir öğe olarak bir panoya koy – orada onlara ad, açıklama ve bağlantılar verirsin. Ya da Claude Code'a <code>/incuzio:landkarte</code> ile konulara göre gruplanmış bir harita çizdir.",
+    "board": "Pano",
+    "boardAria": "Yapı taşlarının konulacağı pano",
+    "placeAll": "{{n}} modülün hepsini panoya koy",
+    "noBoards": "Önce bir pano oluştur, sonra yapı taşlarını oraya koyabilirsin.",
+    "placeTitle": "Kod yolu olan bir öğe olarak seçili panoya koy",
+    "place": "Panoya koy",
+    "allMapped": "Her yapı taşı bir panoda.",
+    "deadTitle": "Kırık referanslar",
+    "deadBranch": "Bu öğeler “{{branch}}” branch'inde olmayan yollara işaret ediyor. Panodaki “güncel değil” etiketi yine ana branch'e göre belirlenir.",
+    "deadMain": "Bu öğeler ana branch'te (artık) olmayan yollara işaret ediyor – yeniden adlandırılmış ya da silinmiş. Panoda “güncel değil” etiketi taşırlar.",
+    "deadMainRepo": "Bu öğeler {{repo}} reposunun ana branch'inde (artık) olmayan yollara işaret ediyor – yeniden adlandırılmış ya da silinmiş. Panoda “güncel değil” etiketi taşırlar.",
+    "ambiguousTitle": "Birden fazla repoya uyan başvurular",
+    "ambiguousText": "Bu öğeler, birden fazla repoda bulunan bir yolu repo belirtmeden gösteriyor. Biri karar verene kadar ana repo (ya da yolu içeren ilk repo) geçerli.",
+    "deadItem": "{{kind}} “{{name}}”",
+    "deadWhere": "{{board}} içinde → <mono>{{path}}</mono>",
+    "allAlive": "Tüm kod referansları var olan bir şeye işaret ediyor."
+  },
+  "data": {
+    "model": "Veri modeli",
+    "showFile": "Dosyayı göster",
+    "refs": "referans verdikleri:",
+    "noTables": "Kodda tablo bulunamadı (<code>CREATE TABLE</code> ve Prisma modelleri aranır).",
+    "routes": "Uç noktalar",
+    "servedBy": "{{name}} tarafından karşılanır",
+    "noRoutes": "Uç nokta bulunamadı.",
+    "routesNote": "Koddan algılandı (Express, Fastify, Hono, NestJS, Flask, FastAPI). Alışılmadık şekilde yazılmış uç noktalar eksik olabilir. Bir satırın üzerine gelince onu hangi fonksiyonun karşıladığını görürsün.",
+    "packages": "Dış paketler",
+    "packageUsed_one": "{{num}} dosyada kullanılıyor",
+    "packageUsed_other": "{{num}} dosyada kullanılıyor"
+  },
+  "overview": {
+    "option": "Tüm repolar",
+    "intro": "Bu projeye {{n}} repo ait. Her kart reponun içinde ne olduğunu gösterir; altında repoların birbirine nasıl bağlandığını görürsün.",
+    "primary": "Ana repo",
+    "open": "Kod haritasını aç",
+    "elements_one": "Panoda {{count}} öğe",
+    "elements_other": "Panoda {{count}} öğe",
+    "openPrs_one": "{{count}} açık pull request",
+    "openPrs_other": "{{count}} açık pull request",
+    "state": {
+      "ready": "Harita hazır",
+      "building": "Okunuyor…",
+      "queued": "Boş yer bekleniyor…",
+      "error": "Okuma başarısız",
+      "none": "Henüz okunmadı"
+    },
+    "linksTitle": "Repolar nasıl bağlantılı",
+    "linksHint": "Kodda bulundu: ortak paketler, aynı tablolar ve aynı adresler (genelde bir repo diğerini çağırır).",
+    "link": {
+      "package": "{{names}} paketini kullanır",
+      "table": "aynı tablolar: {{names}}",
+      "address_one": "aynı adres: {{names}}",
+      "address_other": "aynı adresler: {{count}}, ör. {{names}}"
+    },
+    "linksNone": "Repolar arasında bağlantı bulunamadı.",
+    "samples": "Örnekler",
+    "searchPlaceholder": "Tüm repolarda ara…"
+  }
+}

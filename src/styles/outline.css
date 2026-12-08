@@ -1,0 +1,45 @@
+/* ───────── Ebenen-Leiste ───────── */
+.outline {
+  position: absolute; z-index: 22; top: 64px; right: 12px; bottom: 64px; width: 312px; max-width: calc(100vw - 24px);
+  display: flex; flex-direction: column; overflow: hidden; animation: pop 0.14s ease-out;
+}
+.ol-head { flex: none; display: flex; align-items: center; gap: 7px; padding: 8px 8px 8px 12px; border-bottom: 1px solid var(--line); color: var(--text-2); }
+.ol-head b { font-family: var(--font-display); font-size: 15px; color: var(--text); }
+.ol-total { flex: 1; font-size: 12px; font-variant-numeric: tabular-nums; }
+.ol-search { flex: none; display: flex; align-items: center; gap: 7px; margin: 8px 8px 4px; padding: 0 10px; height: 34px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--line); color: var(--text-3); }
+.ol-search:focus-within { border-color: var(--accent-line); }
+.ol-search input { flex: 1; min-width: 0; border: 0; outline: 0; background: none; color: var(--text); font: inherit; font-size: 13.5px; }
+.ol-list { flex: 1; min-height: 0; overflow-y: auto; padding: 4px 6px 10px; overscroll-behavior: contain; }
+.ol-row {
+  display: flex; align-items: center; gap: 4px; height: 30px; padding-right: 8px; border-radius: 6px;
+  font-size: 13px; color: var(--text-2); cursor: pointer; user-select: none;
+}
+.ol-row:hover { background: var(--surface-2); color: var(--text); }
+.ol-row.sel { background: var(--accent-soft); color: var(--text); }
+.ol-row.group { color: var(--text); font-weight: 600; }
+.ol-caret { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 4px; color: var(--text-3); }
+button.ol-caret:hover { background: var(--surface-3); color: var(--text); }
+.ol-caret svg { transition: transform 0.12s; }
+.ol-caret.open svg { transform: rotate(90deg); }
+.ol-icon { flex: none; display: grid; place-items: center; width: 20px; color: var(--text-3); }
+.ol-icon.t-frame { color: var(--accent); }
+.ol-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-label.faint { color: var(--text-3); font-weight: 500; }
+.ol-count { flex: none; font-size: 11.5px; font-weight: 500; color: var(--text-3); font-variant-numeric: tabular-nums; }
+.ol-rename { flex: 1; min-width: 0; height: 24px; padding: 0 6px; border-radius: 5px; border: 1px solid var(--accent-line); background: var(--bg); color: var(--text); font: inherit; font-size: 13px; }
+.ol-hit { display: flex; flex-direction: column; }
+.ol-path { margin: -4px 0 4px 50px; font-size: 11.5px; color: var(--text-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ol-empty { margin: 18px 10px; font-size: 13px; color: var(--text-3); text-align: center; }
+@media (prefers-reduced-motion: reduce) { .ol-caret svg { transition: none; } }
+@media (max-width: 700px) {
+  .outline { top: auto; left: 8px; right: 8px; bottom: 8px; width: auto; height: min(70vh, 560px); z-index: 30; }
+}
+
+/* Legende und Filter nach Art (Team-Struktur) */
+.ol-legend { display: flex; flex-wrap: wrap; gap: 5px; padding: 0 10px 8px; }
+.ol-chip { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 8px 0 3px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 11.5px; color: var(--text-2); }
+.ol-chip:hover { border-color: var(--line-strong); color: var(--text); }
+.ol-chip.on { border-color: var(--accent); color: var(--text); box-shadow: inset 0 0 0 1px var(--accent); }
+.ol-chip-icon { width: 18px; height: 18px; display: grid; place-items: center; border-radius: 9px; }
+.ol-chip-n { font-variant-numeric: tabular-nums; color: var(--text-3); }
+.ol-icon.role { border-radius: 5px; }

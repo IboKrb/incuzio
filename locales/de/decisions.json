@@ -1,0 +1,36 @@
+{
+  "title": "Entscheidungen",
+  "intro": "Was entschieden wurde und warum – das „Warum“ geht sonst als Erstes verloren. Hier stehen alle Entscheidungen aus allen Bereichen, mit dem, was sie betreffen.",
+  "loadFailed": "Die Entscheidungen konnten nicht geladen werden.",
+  "emptyTitle": "Noch keine Entscheidung festgehalten",
+  "emptyHasKind": "Leg auf einem Bereich ein Element an und gib ihm die Art „Entscheidung“ – mit Stand (offen, entschieden, verworfen) und Begründung. Zieh einen Pfeil zu dem Baustein, den sie betrifft. Dann steht sie hier, und KIs bekommen sie im Briefing und zu jeder betroffenen Datei.",
+  "emptyNoKind": "In der Struktur dieses Teams gibt es die Art „Entscheidung“ nicht. Ein Admin kann sie unter „Einstellungen → Struktur“ aus einer Vorlage übernehmen.",
+  "stateAria": "Stand",
+  "filter": {
+    "all": "Alle",
+    "open": "Offen",
+    "decided": "Entschieden",
+    "rejected": "Verworfen"
+  },
+  "state": {
+    "open": "offen",
+    "decided": "entschieden",
+    "rejected": "verworfen",
+    "none": "ohne Stand"
+  },
+  "searchPlaceholder": "Suchen – auch nach Datei oder Baustein",
+  "searchAria": "Entscheidungen durchsuchen",
+  "noMatch": "Keine Entscheidung passt zu dieser Auswahl.",
+  "showOnBoard": "Auf dem Board zeigen",
+  "reason": "Begründung:",
+  "noReason": "Noch keine Begründung eingetragen.",
+  "affects": "Betrifft:",
+  "relatedTitle": "{{kind}} „{{name}}“",
+  "board": "Bereich {{name}}",
+  "check": {
+    "verified": "geprüft",
+    "unverifiedAi": "ungeprüft (KI)",
+    "changedSinceCheck": "seit Prüfung geändert",
+    "checkOutdated": "Prüfung veraltet"
+  }
+}

@@ -1,0 +1,228 @@
+{
+  "gate": {
+    "goneTitle": "Bu takım bulunamadı",
+    "goneText": "Silinmiş olabilir ya da artık üyesi değilsin.",
+    "toTeams": "Takımlarıma git"
+  },
+  "lobby": {
+    "hello": "Merhaba {{name}}",
+    "intro": "Bir takım seç – ya da projen için yeni bir tane kur.",
+    "joinWithInvite": "Davetle katıl",
+    "loadFailed": "Takımlar yüklenemedi",
+    "reload": "Lütfen sayfayı yenile.",
+    "emptyTitle": "Henüz takım yok",
+    "emptyText": "Takım, herkesin birlikte çalıştığı ortak alan: istediğin kadar pano, bir görev panosu ve rolleriyle tüm üyeler.",
+    "firstTeam": "İlk takımını kur",
+    "boardCount_one": "{{count}} pano",
+    "boardCount_other": "{{count}} pano"
+  },
+  "newTeam": {
+    "title": "Yeni takım",
+    "name": "Takımın veya projenin adı",
+    "placeholder": "ör. Yıldız Tozu Projesi",
+    "hint": "Ardından istediğin kadar pano oluşturabilir ve insanları davet edebilirsin.",
+    "submit": "Takımı kur",
+    "failed": "Takım oluşturulamadı"
+  },
+  "joinTeam": {
+    "title": "Takıma katıl",
+    "label": "Davet bağlantısı veya kod"
+  },
+  "nav": {
+    "allTeams": "Tüm takımlar",
+    "switchTeam": "Takım değiştir",
+    "boards": "Panolar",
+    "tasks": "Görevler",
+    "myOpenTasks": "Açık görevlerin",
+    "code": "Kod",
+    "decisions": "Kararlar",
+    "settingsHint": "Ad ve görsel, üyeler, yapı, entegrasyonlar, hareketler",
+    "aiProposalsHint": "Yapay zekâlardan açık öneriler (Ayarlar → Hareketler altında)",
+    "graph": "Bilgi grafiği",
+    "reports": "Raporlar"
+  },
+  "settingsTabs": {
+    "general": "Genel",
+    "members": "Üyeler",
+    "structure": "Yapı",
+    "integrations": "Entegrasyonlar",
+    "activity": "Hareketler",
+    "activityHint": "Kayıt ve yapay zekâ değişiklikleri",
+    "aiProposals": "Yapay zekâlardan açık öneriler"
+  },
+  "activityHub": {
+    "title": "Hareketler",
+    "aiIntro": "Yapay zekâların ve botların panolarda ve görevlerde neleri değiştirdiği. Küçük şeyleri doğrudan değiştirirler, büyük yeniden yapılandırmalar öneri olarak gelir. Kabul et onu doğrulandı olarak işaretler, Geri al eski durumu geri getirir – sonradan başkasının değiştirdikleri olduğu gibi kalır.",
+    "logIntro": "Kim neyi ekledi, düzenledi, tamamladı veya sildi – en yenisi en üstte.",
+    "view": "Görünüm",
+    "log": "Kayıt",
+    "aiChanges": "Yapay zekâ değişiklikleri"
+  },
+  "boards": {
+    "title": "Panolar",
+    "intro": "Her pano sonsuz bir alan – referanslar, eskizler, notlar ve diğer her şey için.",
+    "activeSprint": "Aktif sprint",
+    "sprintDone": "{{done}}/{{total}} tamamlandı",
+    "myTasks": "Görevlerin",
+    "openCount": "{{count}} açık",
+    "andMore": "ve {{count}} tane daha",
+    "toTaskBoard": "Görev panosuna git",
+    "emptyTitle": "İlk panonu oluştur",
+    "emptyText": "Örneğin biri proje planı, biri beyin fırtınası için, bir de her konu için bir tane. İhtiyacın kadar pano oluşturabilirsin.",
+    "firstBoard": "İlk panoyu oluştur",
+    "cardMeta_one": "{{count}} öğe · {{ago}}",
+    "cardMeta_other": "{{count}} öğe · {{ago}}",
+    "options": "Seçenekler",
+    "deleteTitle": "“{{name}}” silinsin mi?",
+    "deleteText": "Pano ve üzerindeki her şey kalıcı olarak silinecek. Bu işlem geri alınamaz.",
+    "deleteConfirm": "Panoyu sil",
+    "deleted": "Pano silindi"
+  },
+  "boardModal": {
+    "editTitle": "Panoyu düzenle",
+    "newTitle": "Yeni pano",
+    "name": "Ad",
+    "namePlaceholder": "ör. Proje planı, Araştırma, Pazarlama…",
+    "description": "Kısa açıklama",
+    "icon": "Simge",
+    "template": "Şablon",
+    "create": "Pano oluştur"
+  },
+  "templates": {
+    "blank": {
+      "name": "Boş",
+      "hint": "Serbest alan"
+    },
+    "project": {
+      "name": "Proje planı",
+      "hint": "Hedef, kilometre taşları, riskler, sorular"
+    },
+    "brainstorm": {
+      "name": "Beyin fırtınası",
+      "hint": "Topla, grupla, değerlendir"
+    },
+    "sprint": {
+      "name": "Sprint planlama",
+      "hint": "Hedefler, fikirler, engeller, retro"
+    },
+    "moodboard": {
+      "name": "Moodboard",
+      "hint": "İlham, stil, taslaklar"
+    },
+    "gdd": {
+      "name": "Oyun tasarımı",
+      "hint": "Oyunlar için: vizyon, temel döngü"
+    },
+    "level": {
+      "name": "Bölüm tasarımı",
+      "hint": "Oyunlar için: yerleşimler, karşılaşmalar"
+    }
+  },
+  "news": {
+    "title": "Son ziyaretinden beri yeni",
+    "markRead": "Okundu",
+    "markReadHint": "Şu andan itibaren yeniden say",
+    "category": {
+      "tasks_one": "görev değişikliği",
+      "tasks_other": "görev değişikliği",
+      "sprints_one": "sprint değişikliği",
+      "sprints_other": "sprint değişikliği",
+      "comments_one": "yorum",
+      "comments_other": "yorum",
+      "boards_one": "pano değişikliği",
+      "boards_other": "pano değişikliği",
+      "items_one": "panolarda değişiklik",
+      "items_other": "panolarda değişiklik",
+      "members_one": "takımda değişiklik",
+      "members_other": "takımda değişiklik"
+    },
+    "commits_one": "kodda commit",
+    "commits_other": "kodda commit",
+    "inBoards": "Panolar: <boards/>.",
+    "byPeople": "Yapanlar: {{people}}.",
+    "codeChanged": "Kodda değişenler:",
+    "seeAll": "Tümünü hareketlerde gör"
+  },
+  "general": {
+    "intro": "Takımın adı ve görünümü, ne hakkında olduğu – ve yalnızca sahiplerin ve yöneticilerin değiştirebildikleri.",
+    "look": {
+      "title": "Ad ve görünüm",
+      "readOnly": "Takımın adını ve görünümünü sahipler ve yöneticiler değiştirebilir.",
+      "imageHint": "Görsel kenar çubuğunda ve takım seçiminde görünür.",
+      "noImageHint": "Görsel yoksa takım aşağıdaki simgeyi – ya da baş harflerini – gösterir.",
+      "name": "Takım adı",
+      "icon": "Simge",
+      "iconWithImage": "Simge (görsel yoksa kullanılır)",
+      "initials": "Baş harfler",
+      "defaultColor": "Varsayılan"
+    },
+    "project": {
+      "title": "Ne hakkında",
+      "hint": "Proje hakkında birkaç cümle: ne geliştiriyorsun, kimin için, neyle. Bu, bağlı her yapay zekânın ilk okuduğu brifingin en üstünde yer alır.",
+      "placeholder": "ör. Telefonlar için bir 2D platform oyunu. Sunucu Node'da, istemci Godot'ta. Hedef: Mart'a kadar ilk oynanabilir bölüm.",
+      "label": "Proje açıklaması",
+      "save": "Açıklamayı kaydet",
+      "saved": "Proje açıklaması kaydedildi",
+      "empty": "Henüz açıklama yok. Sahipler ve yöneticiler buraya ekleyebilir."
+    },
+    "stats": {
+      "title": "İstatistik",
+      "turnedOn": "Kişi başı istatistik açık",
+      "turnedOff": "Kişi başı istatistik kapalı",
+      "label": "Kişi başı istatistiği göster",
+      "hint": "Kim ne kadarını, hangi eforla tamamladı. Kapalıyken herkes – bağlı yapay zekâlar da – yalnızca takım rakamlarını görür. Görevlerdeki sorumlular görünür kalır."
+    },
+    "danger": {
+      "title": "Tehlikeli bölge",
+      "intro": "Takımı tüm panoları, görevleri ve dosyalarıyla sil – herkes için, kalıcı olarak.",
+      "deleteTitle": "“{{name}}” takımı kalıcı olarak silinsin mi?",
+      "deleteText": "Tüm panolar, görevler, sprintler ve yüklenen dosyalar tüm üyeler için silinecek. Bu işlem geri alınamaz.",
+      "deleteConfirm": "Takımı sil",
+      "deleted": "Takım silindi"
+    }
+  },
+  "leave": {
+    "title": "“{{name}}” takımından ayrılmak istiyor musun?",
+    "text": "Tüm panolara ve görevlere erişimini kaybedersin. Geri dönmek için yeni bir davet bağlantısı gerekir.",
+    "confirm": "Takımdan ayrıl",
+    "intro": "Tüm panolara ve görevlere erişimini kaybedersin. Görevlerin silinmez ama artık kimseye atanmış olmaz."
+  },
+  "members": {
+    "intro": "Kimler var, kim ne yapıyor – ve kim neyi yönetebilir.",
+    "explain": "Sahipler ve yöneticiler üyeleri ve ayarları yönetir. Takımdaki herkes panoları ve görevleri düzenleyebilir. Adını ve görselini herkes kendisi değiştirir – sol altta “Profili düzenle” üzerinden.",
+    "you": "Sen",
+    "openTasks_zero": "açık görev yok",
+    "openTasks_one": "{{count}} açık görev",
+    "openTasks_other": "{{count}} açık görev",
+    "permissionsOf": "{{name}} kişisinin yetkileri",
+    "optionsFor": "{{name}} için seçenekler",
+    "removeFromTeam": "Takımdan çıkar",
+    "roleChanged": "{{name}} artık {{role}}",
+    "roleChangeFailed": "Yetkiler değiştirilemedi",
+    "removeTitle": "{{name}} takımdan çıkarılsın mı?",
+    "removeText": "Bu kişi tüm panolara erişimini hemen kaybeder. Görevleri silinmez ama artık kimseye atanmış olmaz.",
+    "removed": "{{name}} takımdan çıkarıldı"
+  },
+  "roles": {
+    "removeRole": "{{role}} rolünü kaldır",
+    "none": "Rol yok",
+    "add": "Rol",
+    "popup": "{{name}} için roller",
+    "customPlaceholder": "Özel rol…",
+    "customLabel": "Özel rol",
+    "saveFailed": "Roller kaydedilemedi",
+    "tooMany": "Kişi başına en fazla {{max}} rol olabilir."
+  },
+  "invite": {
+    "title": "İnsanları davet et",
+    "intro": "Bu bağlantıyı açan herkes takıma katılabilir.",
+    "linkLabel": "Davet bağlantısı",
+    "copied": "Davet bağlantısı kopyalandı",
+    "copyFailed": "Kopyalanamadı – bağlantıyı elle seç.",
+    "regenerateTitle": "Yeni davet bağlantısı oluşturulsun mu?",
+    "regenerateText": "Mevcut bağlantı artık çalışmaz. Zaten takımda olanlar takımda kalır.",
+    "regenerate": "Yeni bağlantı oluştur",
+    "regenerated": "Yeni davet bağlantısı etkin",
+    "leakHint": "Bağlantı yanlış ellere mi geçti? Yeni bir bağlantı eskisini geçersiz kılar."
+  }
+}

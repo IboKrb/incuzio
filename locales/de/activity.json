@@ -1,0 +1,32 @@
+{
+  "category": {
+    "tasks": "Aufgaben",
+    "sprints": "Sprints",
+    "comments": "Kommentare",
+    "boards": "Bereiche",
+    "items": "Board-Änderungen",
+    "members": "Team"
+  },
+  "day": {
+    "today": "Heute",
+    "yesterday": "Gestern"
+  },
+  "viaApi": "Über die API",
+  "loadFailed": "Ältere Einträge konnten nicht geladen werden",
+  "filter": {
+    "label": "Nach Art filtern",
+    "all": "Alle"
+  },
+  "empty": {
+    "title": "Noch nichts passiert",
+    "text": "Sobald jemand im Team eine Aufgabe anlegt, etwas aufs Board legt oder kommentiert, erscheint es hier."
+  },
+  "emptyFiltered": {
+    "title": "Keine Einträge in „{{category}}“",
+    "textMore": "In den geladenen Einträgen ist nichts dabei – lade ältere nach oder wähle einen anderen Filter.",
+    "text": "Wähle einen anderen Filter.",
+    "showAll": "Alle anzeigen"
+  },
+  "loadOlder": "Ältere Einträge laden",
+  "loadOlderShort": "Ältere laden"
+}

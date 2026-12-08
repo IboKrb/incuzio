@@ -1,0 +1,14 @@
+node_modules
+dist
+data
+.tmp-data
+*.db
+*.db-wal
+*.db-shm
+secret.key
+.git
+.claude
+.env
+.env.*
+*.log
+README.md

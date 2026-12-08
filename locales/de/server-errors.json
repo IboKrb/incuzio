@@ -1,0 +1,311 @@
+{
+  "format": {
+    "quoted": "„{{text}}“"
+  },
+  "common": {
+    "notFound": "Nicht gefunden",
+    "notSignedIn": "Nicht angemeldet",
+    "invalidOrigin": "Ungültiger Ursprung",
+    "invalidRequest": "Ungültige Anfrage",
+    "invalidJson": "Die Anfrage ist kein gültiges JSON.",
+    "requestTooLarge": "Die Anfrage ist zu groß.",
+    "serverError": "Da ist auf dem Server etwas schiefgelaufen.",
+    "adminRequired": "Dafür brauchst du Admin-Rechte.",
+    "noPermission": "Dafür fehlen dir die Rechte.",
+    "tooManyRequests": "Zu viele Anfragen.",
+    "unknownPerson": "Unbekannt"
+  },
+  "apiIndex": {
+    "description": "Die Schnittstelle für Bots, Skripte und KI-Systeme liegt unter /api/v1 und braucht einen API-Schlüssel des Teams. Alle Endpunkte mit Beschreibung, Parametern und Beispielen liefert `endpoints` – ohne Schlüssel.",
+    "mcpAbout": "Model Context Protocol (Streamable HTTP) für KI-Agenten. Anmeldung mit dem Konto einer Person über OAuth 2.1 (siehe oauth) oder mit demselben API-Schlüssel wie bei der REST-API."
+  },
+  "auth": {
+    "tooManyAttemptsLater": "Zu viele Versuche. Bitte später noch einmal probieren.",
+    "tooManyAttemptsMinutes": "Zu viele Versuche. Bitte in ein paar Minuten noch einmal probieren.",
+    "usernameInvalid": "Nutzername: 3–24 Zeichen, erlaubt sind Buchstaben, Zahlen, Punkt, Minus und Unterstrich.",
+    "emailInvalid": "Bitte eine gültige E-Mail-Adresse eingeben.",
+    "passwordTooShort": "Das Passwort braucht mindestens 8 Zeichen.",
+    "inviteOnly": "Neue Konten gibt es hier nur über einen Einladungslink.",
+    "usernameTaken": "Dieser Nutzername ist schon vergeben.",
+    "emailTaken": "Mit dieser E-Mail gibt es schon ein Konto.",
+    "usernameOrEmailTaken": "Nutzername oder E-Mail ist schon vergeben.",
+    "wrongCredentials": "Nutzername/E-Mail oder Passwort stimmt nicht."
+  },
+  "avatar": {
+    "wrongFormat": "Bitte ein Bild als PNG, JPEG oder WebP schicken.",
+    "tooLarge": "Das Bild ist zu groß (höchstens 400 KB).",
+    "unreadable": "Das ist kein Bild, das Incuzio lesen kann.",
+    "tooMany": "Zu viele Bilder in kurzer Zeit. Versuch es gleich noch einmal.",
+    "notFound": "Bild nicht gefunden"
+  },
+  "team": {
+    "notFound": "Team nicht gefunden",
+    "nameRequired": "Gib deinem Team einen Namen.",
+    "nameEmpty": "Der Name darf nicht leer sein.",
+    "iconInvalid": "`icon` ist der Name eines Icons oder leer.",
+    "colorInvalid": "`color` ist einer von: {{colors}} – oder leer.",
+    "statsPerPersonInvalid": "`statsPerPerson` ist true oder false.",
+    "onlyOwnerDelete": "Nur die Besitzerin oder der Besitzer kann das Team löschen."
+  },
+  "invite": {
+    "invalid": "Dieser Einladungslink ist nicht (mehr) gültig."
+  },
+  "member": {
+    "notFound": "Mitglied nicht gefunden",
+    "ownRolesOnly": "Du kannst nur deine eigenen Rollen ändern.",
+    "onlyOwnerGrants": "Nur die Besitzerin oder der Besitzer vergibt Rechte.",
+    "ownerRoleFixed": "Die Besitzer-Rolle lässt sich hier nicht ändern.",
+    "ownerCantLeave": "Die Besitzerin oder der Besitzer kann das Team nicht verlassen – lösche es stattdessen."
+  },
+  "structure": {
+    "conflict": "Einige entfernte Arten werden noch benutzt. Sag, was aus diesen Elementen werden soll."
+  },
+  "board": {
+    "nameRequired": "Gib dem Bereich einen Namen.",
+    "notFound": "Bereich nicht gefunden",
+    "deleteNotAllowed": "Nur Admins oder wer den Bereich angelegt hat, kann ihn löschen."
+  },
+  "event": {
+    "notFound": "Ereignis nicht gefunden",
+    "titleRequired": "Das Ereignis braucht einen Titel.",
+    "dateInvalid": "„{{value}}“ ist kein gültiges Datum – erwartet wird JJJJ-MM-TT, z. B. 2027-03-15.",
+    "endDateInvalid": "„{{value}}“ ist kein gültiges Enddatum – erwartet wird JJJJ-MM-TT.",
+    "endBeforeStart": "Das Enddatum liegt vor dem Startdatum."
+  },
+  "task": {
+    "titleRequired": "Die Aufgabe braucht einen Titel.",
+    "effortInvalid": "Aufwand in Punkten: 1, 2, 3, 5 oder 8.",
+    "notFound": "Aufgabe nicht gefunden",
+    "doesNotExist": "Diese Aufgabe gibt es nicht."
+  },
+  "sprint": {
+    "nameRequired": "Der Sprint braucht einen Namen.",
+    "notFound": "Sprint nicht gefunden"
+  },
+  "file": {
+    "noneReceived": "Keine Datei empfangen.",
+    "notFound": "Datei nicht gefunden",
+    "tooLarge": "Die Datei ist zu groß (maximal {{mb}} MB).",
+    "defaultName": "datei"
+  },
+  "unfurl": {
+    "invalidUrl": "Ungültige Adresse"
+  },
+  "item": {
+    "gone": "Dieses Element gibt es nicht mehr."
+  },
+  "comment": {
+    "empty": "Der Kommentar ist leer.",
+    "notFound": "Kommentar nicht gefunden",
+    "ownOnly": "Du kannst nur deine eigenen Kommentare löschen."
+  },
+  "integrations": {
+    "discordInvalid": "Das ist keine gültige Discord-Webhook-Adresse (https://discord.com/api/webhooks/…).",
+    "discordMissing": "Es ist noch kein Webhook hinterlegt.",
+    "discordTestMessage": "{{name}} hat die Verbindung getestet. Ab jetzt landen hier Neuigkeiten aus dem Team.",
+    "discordRejected": "Discord hat die Nachricht nicht angenommen. Stimmt die Adresse noch?",
+    "tokenNameRequired": "Gib dem Schlüssel einen Namen, z. B. „Discord-Bot“.",
+    "tokenLimit": "Mehr als {{max}} Schlüssel pro Team sind nicht möglich.",
+    "tokenNotFound": "Schlüssel nicht gefunden"
+  },
+  "oauth": {
+    "returnsTo": {
+      "localhost": "zu diesem Gerät (localhost)",
+      "web": "zu {{host}}",
+      "app": "zur App „{{app}}“"
+    },
+    "aiLabel": "KI",
+    "defaultClientName": "KI-Client",
+    "tooManyRegistrations": "Zu viele Registrierungen – bitte später noch einmal.",
+    "redirectUrisMissing": "redirect_uris fehlt (1 bis 10 Adressen).",
+    "redirectUrisInsecure": "Rücksprung-Adressen müssen https sein, http nur für localhost.",
+    "unknownClient": "Diese KI ist bei Incuzio nicht registriert (unbekannte client_id).",
+    "redirectMismatch": "Die Rücksprung-Adresse passt nicht zu dieser KI.",
+    "responseTypeCode": "Nur response_type=code.",
+    "pkceRequired": "PKCE mit code_challenge_method=S256 ist Pflicht.",
+    "wrongResource": "Diese Anmeldung gilt nur für {{resource}}.",
+    "tooManyPending": "Gerade zu viele offene Anmeldungen – bitte gleich noch einmal.",
+    "tooManyRequests": "Zu viele Anfragen – bitte kurz warten.",
+    "invalidClient": "Unbekannte KI oder falsches Geheimnis.",
+    "codeInvalid": "Der Code ist ungültig oder abgelaufen.",
+    "codeRedirectMismatch": "redirect_uri passt nicht zum Code.",
+    "verifierMismatch": "code_verifier passt nicht (PKCE).",
+    "notMemberAnymore": "Du bist nicht mehr Mitglied dieses Teams.",
+    "refreshInvalid": "Der Erneuerungs-Schlüssel ist ungültig. Bitte neu anmelden.",
+    "expired": "Die Anmeldung ist abgelaufen. Bitte neu anmelden.",
+    "unsupportedGrant": "Unterstützt: authorization_code, refresh_token.",
+    "accessExpired": "Die Anmeldung ist abgelaufen oder wurde getrennt. Bitte neu anmelden.",
+    "accessNotMember": "Du bist nicht mehr Mitglied dieses Teams – die Verbindung wurde getrennt.",
+    "rateLimit": "Zu viele Anfragen – höchstens {{max}} pro Minute.",
+    "pendingExpired": "Diese Anmeldung ist abgelaufen. Starte sie in deiner KI neu.",
+    "denied": "Die Anmeldung wurde abgelehnt.",
+    "chooseTeam": "Wähle ein Team, in dem du Mitglied bist.",
+    "connectionNotFound": "Diese Verbindung gibt es nicht (mehr)."
+  },
+  "oauthPage": {
+    "title": "Incuzio – Anmeldung nicht möglich",
+    "heading": "Anmeldung nicht möglich",
+    "hint": "Starte die Anmeldung in deiner KI neu. Klappt es dann immer noch nicht, verbinde sie in Incuzio unter Einstellungen → Integrationen mit einem API-Schlüssel."
+  },
+  "github": {
+    "keyUnreadable": "Der private Schlüssel der GitHub App (GITHUB_APP_PRIVATE_KEY) lässt sich nicht lesen. Bitte in der Umgebung des Servers neu eintragen.",
+    "unreachable": "GitHub ist gerade nicht erreichbar ({{reason}}).",
+    "unreachableTimeout": "GitHub ist gerade nicht erreichbar (Zeitüberschreitung).",
+    "notInstalled": "Die GitHub App ist dort nicht mehr installiert. Bitte neu verbinden.",
+    "accessDenied": "GitHub hat den Zugang abgelehnt ({{status}}).",
+    "notFoundOnGithub": "Das gibt es auf GitHub nicht (mehr).",
+    "status": "GitHub antwortet mit {{status}}.",
+    "repoTooBig": "Das Repo ist zu groß für die automatische Landkarte.",
+    "noRepo": "Kein Repo verbunden.",
+    "fileHidden": "Diese Datei wird nicht angezeigt.",
+    "branchNotFound": "Diesen Branch gibt es nicht.",
+    "badSignature": "Unterschrift stimmt nicht.",
+    "invalidJson": "Kein gültiges JSON.",
+    "notConfigured": "Die GitHub-Anbindung ist auf diesem Server noch nicht eingerichtet.",
+    "notConnected": "GitHub ist nicht verbunden.",
+    "repoNotConnected": "Dieses Repo ist nicht verbunden.",
+    "aliasInvalid": "Kurzname: 2–30 Zeichen, Kleinbuchstaben, Ziffern, - und _.",
+    "aliasTaken": "„{{alias}}“ benutzt schon {{repo}}.",
+    "aliasFormer": "„{{alias}}“ war früher ein Name von {{repo}} – alte Verweise zeigen weiter dorthin.",
+    "tooManyRepos": "Höchstens {{max}} Repos können zum Projekt gehören.",
+    "badRole": "Unbekannte Rolle. Erlaubt: {{roles}}.",
+    "primaryInactive": "Haupt-Repo kann nur ein Repo sein, das zum Projekt gehört.",
+    "installationNotFound": "Dieses GitHub-Konto ist nicht mit dem Team verbunden."
+  },
+  "githubCode": {
+    "noRepo": "Dieses Team hat kein GitHub-Repo verbunden (in der App unter Einstellungen → Integrationen → GitHub).",
+    "aiOff": "Das Team hat ausgeschaltet, dass KIs den Code lesen (Einstellungen → Integrationen → GitHub).",
+    "noRepoShared": "Die GitHub App hat noch kein Repo freigegeben.",
+    "pickRepo": "Mehrere Repos sind verbunden – nenne eins mit `repo`: {{repos}}.",
+    "repoNotConnected": "Das Repo „{{name}}“ ist nicht verbunden. Verbunden: {{repos}}.",
+    "repoAmbiguous": "„{{name}}“ passt auf mehrere Repos. Nenne den Kurznamen oder owner/name: {{repos}}.",
+    "repoAiOff": "KIs dürfen das Repo {{name}} nicht lesen (Einstellungen → Integrationen → GitHub).",
+    "aiOffAllRepos": "KIs dürfen kein Repo dieses Projekts lesen (Einstellungen → Integrationen → GitHub).",
+    "branchInSeveral": "Den Branch „{{branch}}“ gibt es in {{repos}} – nenne das Repo mit `repo`.",
+    "fileCount_one": "{{count}} Datei",
+    "fileCount_other": "{{count}} Dateien",
+    "listHead": "{{repo}} ({{ref}}): {{files}}{{dir}}{{search}}{{shown}}{{truncated}}. Ausgeblendet sind .env, Schlüssel und Zugangsdaten.",
+    "listDir": " unter {{dir}}/",
+    "listSearch": " mit „{{search}}“",
+    "listShown": ", gezeigt {{shown}} – enger suchen mit dir oder search",
+    "listTruncated": " (Liste von GitHub gekürzt, sehr großes Repo)",
+    "binary": "{{path}} ist eine Binärdatei ({{size}} B) und wird nicht angezeigt. {{url}}",
+    "readHead": "{{file}} ({{ref}}), Zeilen {{from}}–{{to}} von {{total}}{{truncated}}{{more}}",
+    "readTruncated": " (Datei sehr groß, nur der Anfang geladen)",
+    "readMore": " – weiter mit from: {{next}}",
+    "alsoIn": "(gibt es auch in {{repos}} – z. B. {{example}})",
+    "hiddenForAi_one": "{{count}} weiteres Repo ist für KIs gesperrt.",
+    "hiddenForAi_other": "{{count}} weitere Repos sind für KIs gesperrt."
+  },
+  "marks": {
+    "targetMissing": "Nenne einen Bereich (board_id, wahlweise mit item_id) oder eine Aufgabe (task_id).",
+    "itemNeedsBoard": "Zu item_id gehört die board_id des Bereichs.",
+    "boardUnknown": "Den Bereich „{{id}}“ gibt es in diesem Team nicht.",
+    "itemUnknown": "Das Element „{{id}}“ gibt es in diesem Bereich nicht.",
+    "taskUnknown": "Die Aufgabe „{{id}}“ gibt es in diesem Team nicht.",
+    "noteRequired": "Sag in einem kurzen Satz, woran gearbeitet wird (note).",
+    "tooMany": "Im Team gibt es schon {{max}} Markierungen. Beende erst eine eigene.",
+    "lineBoard": "Bereich „{{name}}“",
+    "lineFrame": "Rahmen „{{name}}“ [{{id}}]",
+    "lineItem": "Element „{{name}}“ [{{id}}]",
+    "lineTask": "Aufgabe „{{title}}“ [{{id}}]",
+    "line": "{{actor}} – {{where}}: {{note}} (bis {{until}})",
+    "notice": "Hinweis: In diesem Bereich arbeitet gerade jemand anderes – {{marks}}. Stimm dich ab (Kommentar oder deinem Menschen sagen), bevor du dort Größeres umbaust oder Arbeit anderer änderst.",
+    "gone": "Diese Markierung gibt es nicht mehr.",
+    "othersOnlyAdmins": "Fremde Markierungen können nur Besitzer und Admins entfernen."
+  },
+  "taskLinks": {
+    "notLinked": "Element „{{item}}“ hing nicht an der Aufgabe.",
+    "boardUnknown": "Element „{{item}}“: Bereich „{{board}}“ gibt es im Team nicht, nicht verknüpft.",
+    "boardMissing": "Element „{{item}}“: Bereich fehlt (board_id), nicht verknüpft.",
+    "itemUnknown": "Element „{{item}}“ gibt es in diesem Bereich nicht, nicht verknüpft."
+  },
+  "stats": {
+    "formerMember": "Ehemalige",
+    "nobody": "Niemand",
+    "noLabel": "ohne Label",
+    "featureFallback": "Feature",
+    "review": {
+      "head_one": "Sprint „{{name}}“{{goal}}: {{done}} von {{count}} Aufgaben erledigt",
+      "head_other": "Sprint „{{name}}“{{goal}}: {{done}} von {{count}} Aufgaben erledigt",
+      "goal": " (Ziel: {{goal}})",
+      "reached": " – Ziel erreicht.",
+      "left": ". Liegen geblieben: {{tasks}}.",
+      "people": " Geschafft haben: {{people}}."
+    },
+    "text": {
+      "range": "{{from}} bis {{to}}",
+      "start": "Anfang",
+      "today": "heute",
+      "allTime": "gesamter Zeitraum",
+      "title": "# Statistik ({{range}})",
+      "totals": "Erledigt: {{done}} Aufgaben, Aufwand {{effort}} Punkte · angelegt: {{created}} · offen jetzt: {{open}} · überfällig: {{overdue}}",
+      "cycle": "Durchlaufzeit (angefangen → erledigt): Schnitt {{avg}} Tage, Median {{median}} Tage",
+      "perPersonOff": "Hinweis: Die Statistik pro Person ist in diesem Team ausgeschaltet – es gibt nur Team-Zahlen, keine Namen.",
+      "doneByMonth": "## Erledigt je Monat",
+      "monthLine": "- {{month}}: {{total}} (Aufwand {{effort}}){{people}}",
+      "people": "## Personen",
+      "personLine": "- {{name}}: erledigt {{done}}, Aufwand {{effort}}, offen {{open}}",
+      "humansVsAi": "## Menschen und KI",
+      "humansVsAiLine": "- Aufgaben erledigt: Menschen {{doneHuman}}, KI {{doneAi}} · angelegt: Menschen {{createdHuman}}, KI {{createdAi}} · Board-Änderungen: Menschen {{boardHuman}}, KI {{boardAi}}",
+      "sprints": "## Sprints",
+      "sprintLine": "- {{name}} ({{status}}): {{done}} von {{planned}} erledigt, Aufwand {{effortDone}}/{{effortPlanned}}",
+      "sprintReview": "## Sprint-Rückblick",
+      "features": "## Features",
+      "featureLine": "- {{name}}{{state}}: {{done}}/{{tasks}} Aufgaben, Aufwand {{effort}}{{finished}}{{code}}",
+      "featureFinished": ", fertig am {{date}}",
+      "featureFinishedAfter": ", fertig am {{date}} nach {{days}} Tagen",
+      "featureCode_one": ", {{count}} Branch, {{prs}} Pull Requests ({{merged}} gemerged)",
+      "featureCode_other": ", {{count}} Branches, {{prs}} Pull Requests ({{merged}} gemerged)",
+      "bestFeatures": "Monat mit den meisten fertigen Features: {{month}} ({{count}})",
+      "bestEffort": "Monat mit dem meisten Aufwand: {{month}} ({{effort}} Punkte)",
+      "overdue": "## Überfällig",
+      "overdueLine": "- „{{title}}“ fällig {{due}}{{assignee}}",
+      "slowest": "## Längste Durchlaufzeiten",
+      "slowLine": "- „{{title}}“: {{days}} Tage",
+      "peak": "Aktivste Zeit: {{weekday}} {{from}}–{{to}} Uhr · aktivste Bereiche: {{boards}}"
+    },
+    "filter": {
+      "perPersonOff": "Die Statistik pro Person ist in diesem Team ausgeschaltet – der Filter nach Person geht deshalb nicht.",
+      "personUnknown": "Diese Person ist nicht im Team.",
+      "sprintUnknown": "Diesen Sprint gibt es nicht.",
+      "boardUnknown": "Diesen Bereich gibt es nicht."
+    }
+  },
+  "fetch": {
+    "notPublic": "Diese Adresse ist nicht öffentlich erreichbar (lokal oder im internen Netz) – der Server ruft nur öffentliche Adressen ab.",
+    "httpOnly": "Es gehen nur Adressen, die mit http:// oder https:// beginnen.",
+    "noPort": "Adressen mit einem eigenen Port sind nicht erlaubt.",
+    "noCredentials": "Adressen mit Zugangsdaten (name:passwort@…) sind nicht erlaubt.",
+    "invalidUrl": "Das ist keine gültige Web-Adresse. Erwartet wird die vollständige Adresse einer Datei, z. B. https://beispiel.de/bild.png.",
+    "tooSlow": "Das Herunterladen hat zu lange gedauert (über {{seconds}} Sekunden).",
+    "tooBig": "Die Datei ist zu groß – über eine Web-Adresse gehen höchstens {{mb}} MB.",
+    "hostUnknown": "Den Server „{{host}}“ gibt es nicht oder er ist gerade nicht auffindbar.",
+    "unreachable": "„{{host}}“ ist nicht erreichbar{{code}}.",
+    "badRedirect": "Die Adresse leitet auf eine ungültige Adresse weiter.",
+    "status": "Die Adresse antwortet mit Status {{status}}.",
+    "statusAuth": "Die Adresse antwortet mit Status {{status}} – sie verlangt eine Anmeldung oder lässt Abrufe von Servern nicht zu. Holen lässt sich nur, was ohne Anmeldung abrufbar ist.",
+    "statusGone": "Die Adresse antwortet mit Status {{status}} – dort liegt nichts (mehr).",
+    "isWebpage": "Unter der Adresse liegt eine Webseite, keine Datei. Nimm die direkte Adresse des Bildes oder der Datei – oder lege die Seite als Link aufs Board.",
+    "interrupted": "Die Übertragung ist abgebrochen, bevor die Datei vollständig da war.",
+    "empty": "Die Adresse liefert eine leere Datei.",
+    "tooManyRedirects": "Die Adresse leitet zu oft weiter."
+  },
+  "report": {
+    "notFound": "Diesen Bericht gibt es nicht.",
+    "kind": "Wähle die Art des Berichts: {{values}}.",
+    "noSprint": "Es gibt keinen laufenden oder abgeschlossenen Sprint für einen Sprint-Bericht.",
+    "noActiveSprint": "Gerade läuft kein Sprint.",
+    "sprintUnknown": "Diesen Sprint gibt es in diesem Team nicht.",
+    "week": "Gib die Woche als current, last oder als Datum (JJJJ-MM-TT) an.",
+    "weekFuture": "Diese Woche hat noch nicht angefangen.",
+    "weekTooOld": "Wochenberichte reichen höchstens zwei Jahre zurück.",
+    "titleTooLong": "Der Titel darf höchstens {{max}} Zeichen lang sein.",
+    "noteTooLong": "Das Fazit darf höchstens {{max}} Zeichen lang sein.",
+    "nothingToChange": "Gib einen neuen Titel oder ein Fazit an.",
+    "limit": "Dieses Team hat schon {{max}} Berichte. Lösche zuerst alte.",
+    "tooBig": "Dieser Bericht wäre zu groß zum Speichern.",
+    "rateLimit": "Zu viele Berichte in kurzer Zeit – warte einen Moment.",
+    "deleteNotAllowed": "Nur wer den Bericht erstellt hat oder ein Admin kann ihn löschen."
+  }
+}

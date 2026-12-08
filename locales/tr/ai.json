@@ -1,0 +1,74 @@
+{
+  "range": {
+    "today": "Bugün",
+    "yesterday": "Dünden beri",
+    "week": "7 gün"
+  },
+  "op": {
+    "created": "oluşturuldu",
+    "changed": "değiştirildi",
+    "deleted": "silindi"
+  },
+  "status": {
+    "open": "açık",
+    "accepted": "kabul edildi",
+    "reverted": "geri alındı",
+    "mixed": "kısmen tamamlandı"
+  },
+  "failed": "İşlem başarısız oldu",
+  "loadFailed": "Genel bakış yüklenemedi",
+  "proposal": {
+    "suggests": "öneriyor",
+    "meta": "{{ago}} · Pano <board>{{name}}</board>",
+    "accepted": "kabul edildi",
+    "rejected": "reddedildi",
+    "acceptedBy": "{{name}} kabul etti",
+    "rejectedBy": "{{name}} reddetti",
+    "accept": "Kabul et",
+    "reject": "Reddet",
+    "rejectTitle": "Öneri reddedilsin mi?",
+    "rejectText": "Hiçbir şey değişmez. Yapay zekâ, önerinin reddedildiğini brifingde öğrenir.",
+    "acceptedToast_one": "Kabul edildi – {{count}} değişiklik uygulandı ve doğrulandı olarak işaretlendi. Silinenler çöp kutusunda.",
+    "acceptedToast_other": "Kabul edildi – {{count}} değişiklik uygulandı ve doğrulandı olarak işaretlendi. Silinenler çöp kutusunda.",
+    "rejectedToast": "Öneri reddedildi – hiçbir şey değişmedi"
+  },
+  "proposals": {
+    "title": "Öneriler",
+    "open": "{{n}} açık",
+    "none": "Açık öneri yok.",
+    "decided": "Karara bağlanan öneriler ({{n}})"
+  },
+  "changes": {
+    "title": "Değişiklikler",
+    "range": "Zaman aralığı",
+    "acceptAll": "Tümünü kabul et ({{n}})",
+    "revertAll": "Tümünü geri al",
+    "none": "Bu zaman aralığında hiçbir yapay zekâ bir şey değiştirmedi."
+  },
+  "batch": {
+    "board": "Pano",
+    "acceptHint": "Kabul et – doğrulandı olarak işaretler",
+    "accept": "Kabul et",
+    "revert": "Geri al",
+    "collapse": "Daralt",
+    "details": "Ayrıntılar",
+    "show": "göster",
+    "tasks": "Görevler"
+  },
+  "accepted_one": "{{count}} değişiklik kabul edildi ve doğrulandı olarak işaretlendi",
+  "accepted_other": "{{count}} değişiklik kabul edildi ve doğrulandı olarak işaretlendi",
+  "nothingOpen": "Açıkta bir şey kalmadı",
+  "revert": {
+    "titleBatch": "Bu değişiklikler geri alınsın mı?",
+    "titleAll": "Yapay zekânın tüm açık değişiklikleri geri alınsın mı?",
+    "text": "Eski hâli geri gelir, yapay zekânın yeni oluşturdukları çöp kutusuna gider. Sonrasında başka birinin değiştirdikleri olduğu gibi kalır ve sana bildirilir.",
+    "confirm": "Geri al",
+    "done": "{{reverted}} geri alındı",
+    "doneSkipped": "{{reverted}} geri alındı, {{skipped}} atlandı"
+  },
+  "skipped": {
+    "title": "Sonrasında bir şey değiştiği için geri alınmadı:",
+    "item": "“{{name}}” – {{reason}}",
+    "hide": "Gizle"
+  }
+}

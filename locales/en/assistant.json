@@ -1,0 +1,45 @@
+{
+  "ideas": {
+    "summarize": "Summarize what's on this board.",
+    "structure": "Suggest a structure for this board and set it up.",
+    "tasksFromNotes": "Turn the selected notes into tasks.",
+    "nextStep": "Which tasks are open right now, and what would be the next step?"
+  },
+  "itemsGone": "These items no longer exist.",
+  "toolRunning": "{{label}}…",
+  "showOnBoard": "Show on board",
+  "typing": "Claude is typing",
+  "deleteConfirm": {
+    "title": "Delete conversation?",
+    "text": "The history disappears for everyone on the team. Whatever Claude put on the board or created as tasks stays."
+  },
+  "panelAria": "Plan with Claude",
+  "pickChat": "Choose conversation",
+  "newChat": "New conversation",
+  "untitled": "Untitled",
+  "running": "running",
+  "deleteChat": "Delete conversation",
+  "setup": {
+    "title": "Claude isn't set up yet",
+    "canConfigure": "Add an Anthropic API key, then you can plan together with Claude right here on the board.",
+    "addKey": "Add key",
+    "askAdmin": "Someone with admin rights needs to add an Anthropic API key under “Settings → Integrations”."
+  },
+  "welcome": {
+    "title": "Plan with Claude",
+    "text": "Claude reads this board and your tasks, thinks along and creates results directly: notes, frames, arrows, checklists, tasks, sprints. Everyone on the board can follow along."
+  },
+  "selectionContext_one": "The selected item is sent along as context",
+  "selectionContext_other": "The {{count}} selected items are sent along as context",
+  "answering": "Claude is answering…",
+  "inputPlaceholder": "Ask Claude or give it a task…",
+  "stop": "Stop answer",
+  "send": "Send",
+  "finePrint": "Claude can make mistakes. Messages and the board content it reads are sent to Anthropic for processing.",
+  "loadFailed": "Couldn't load the conversation.",
+  "sendFailed": "Couldn't send the message.",
+  "deleteFailed": "Couldn't delete",
+  "prompts": {
+    "explainItem": "Explain the selected item based on its code ({{paths}}). Look at the code map first, read only the parts you need, then write a short explanation into the item's description: What does it do? Why is it built this way? Where are the pitfalls? Six sentences at most. Don't make anything up – leave out whatever you can't back up with the code."
+  }
+}

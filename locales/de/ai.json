@@ -1,0 +1,74 @@
+{
+  "range": {
+    "today": "Heute",
+    "yesterday": "Seit gestern",
+    "week": "7 Tage"
+  },
+  "op": {
+    "created": "angelegt",
+    "changed": "geändert",
+    "deleted": "gelöscht"
+  },
+  "status": {
+    "open": "offen",
+    "accepted": "übernommen",
+    "reverted": "rückgängig",
+    "mixed": "teils erledigt"
+  },
+  "failed": "Das hat nicht geklappt",
+  "loadFailed": "Die Übersicht konnte nicht geladen werden",
+  "proposal": {
+    "suggests": "schlägt vor",
+    "meta": "{{ago}} · Bereich <board>{{name}}</board>",
+    "accepted": "angenommen",
+    "rejected": "abgelehnt",
+    "acceptedBy": "angenommen von {{name}}",
+    "rejectedBy": "abgelehnt von {{name}}",
+    "accept": "Annehmen",
+    "reject": "Ablehnen",
+    "rejectTitle": "Vorschlag ablehnen?",
+    "rejectText": "Es wird nichts geändert. Die KI erfährt im Briefing, dass der Vorschlag abgelehnt wurde.",
+    "acceptedToast_one": "Angenommen – {{count}} Änderung ausgeführt und als geprüft markiert. Gelöschtes liegt im Papierkorb.",
+    "acceptedToast_other": "Angenommen – {{count}} Änderungen ausgeführt und als geprüft markiert. Gelöschtes liegt im Papierkorb.",
+    "rejectedToast": "Vorschlag abgelehnt – nichts geändert"
+  },
+  "proposals": {
+    "title": "Vorschläge",
+    "open": "{{n}} offen",
+    "none": "Keine offenen Vorschläge.",
+    "decided": "Entschiedene Vorschläge ({{n}})"
+  },
+  "changes": {
+    "title": "Änderungen",
+    "range": "Zeitraum",
+    "acceptAll": "Alles übernehmen ({{n}})",
+    "revertAll": "Alles rückgängig",
+    "none": "In diesem Zeitraum haben keine KIs etwas geändert."
+  },
+  "batch": {
+    "board": "Bereich",
+    "acceptHint": "Übernehmen – setzt den Prüfvermerk",
+    "accept": "Übernehmen",
+    "revert": "Rückgängig",
+    "collapse": "Zuklappen",
+    "details": "Einzelheiten",
+    "show": "zeigen",
+    "tasks": "Aufgaben"
+  },
+  "accepted_one": "{{count}} Änderung übernommen und als geprüft markiert",
+  "accepted_other": "{{count}} Änderungen übernommen und als geprüft markiert",
+  "nothingOpen": "Nichts Offenes mehr",
+  "revert": {
+    "titleBatch": "Diese Änderungen rückgängig machen?",
+    "titleAll": "Alle offenen KI-Änderungen rückgängig machen?",
+    "text": "Der alte Stand kommt zurück, was die KI neu angelegt hat, kommt in den Papierkorb. Was danach jemand anderes geändert hat, bleibt, wie es ist, und wird dir genannt.",
+    "confirm": "Rückgängig machen",
+    "done": "{{reverted}} rückgängig gemacht",
+    "doneSkipped": "{{reverted}} rückgängig gemacht, {{skipped}} übersprungen"
+  },
+  "skipped": {
+    "title": "Nicht zurückgenommen, weil sich danach etwas geändert hat:",
+    "item": "„{{name}}“ – {{reason}}",
+    "hide": "Ausblenden"
+  }
+}

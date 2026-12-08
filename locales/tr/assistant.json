@@ -1,0 +1,45 @@
+{
+  "ideas": {
+    "summarize": "Bu panoda neler olduğunu özetle.",
+    "structure": "Bu pano için bir yapı öner ve oluştur.",
+    "tasksFromNotes": "Seçili notlardan görevler oluştur.",
+    "nextStep": "Görevlerde şu an neler açık, sıradaki adım ne olurdu?"
+  },
+  "itemsGone": "Bu öğeler artık yok.",
+  "toolRunning": "{{label}}…",
+  "showOnBoard": "Panoda göster",
+  "typing": "Claude yazıyor",
+  "deleteConfirm": {
+    "title": "Sohbet silinsin mi?",
+    "text": "Geçmiş, takımdaki herkes için silinir. Claude'un panoya eklediği veya görev olarak oluşturduğu her şey kalır."
+  },
+  "panelAria": "Claude ile planla",
+  "pickChat": "Sohbet seç",
+  "newChat": "Yeni sohbet",
+  "untitled": "Başlıksız",
+  "running": "devam ediyor",
+  "deleteChat": "Sohbeti sil",
+  "setup": {
+    "title": "Claude henüz kurulmadı",
+    "canConfigure": "Bir Anthropic API anahtarı ekle; sonra burada, panoda Claude ile birlikte plan yapabilirsin.",
+    "addKey": "Anahtar ekle",
+    "askAdmin": "Bunun için yönetici yetkisi olan birinin “Ayarlar → Entegrasyonlar” altında bir Anthropic API anahtarı eklemesi gerekiyor."
+  },
+  "welcome": {
+    "title": "Claude ile planla",
+    "text": "Claude bu panoyu ve takımın görevlerini okur, birlikte düşünür ve sonuçları doğrudan oluşturur: notlar, çerçeveler, oklar, kontrol listeleri, görevler, sprintler. Panodaki herkes takip edebilir."
+  },
+  "selectionContext_one": "Seçili öğe bağlam olarak gönderilecek",
+  "selectionContext_other": "Seçili {{count}} öğe bağlam olarak gönderilecek",
+  "answering": "Claude yanıtlıyor…",
+  "inputPlaceholder": "Claude'a sor ya da bir iş ver…",
+  "stop": "Yanıtı durdur",
+  "send": "Gönder",
+  "finePrint": "Claude yanılabilir. Mesajlar ve okunan pano içerikleri işlenmek üzere Anthropic'e gönderilir.",
+  "loadFailed": "Sohbet yüklenemedi.",
+  "sendFailed": "Mesaj gönderilemedi.",
+  "deleteFailed": "Silinemedi",
+  "prompts": {
+    "explainItem": "Seçili öğeyi koduna dayanarak açıkla ({{paths}}). Önce kod haritasına bak, yalnızca gerekli yerleri oku, sonra öğenin açıklamasına kısa bir açıklama yaz: Ne yapıyor? Neden böyle kurulmuş? Nerelerde tuzaklar var? En fazla altı cümle. Hiçbir şey uydurma – kodda kanıtlayamadığın her şeyi dışarıda bırak."
+  }
+}

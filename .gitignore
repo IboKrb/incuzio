@@ -1,0 +1,26 @@
+node_modules/
+dist/
+data/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+
+# Lokale Daten und Schlüssel (Datenbank, Uploads, Hauptschlüssel) gehören nie ins Repo
+.tmp-data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+secret.key
+*.pem
+*.key
+uploads/
+
+# Lokale Einstellungen von Claude Code und Editoren
+.claude/
+.vscode/
+.idea/

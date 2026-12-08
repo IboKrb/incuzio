@@ -1,0 +1,321 @@
+{
+  "root": "(root)",
+  "inside": "Inside: {{list}}",
+  "units": {
+    "files_one": "{{num}} file",
+    "files_other": "{{num}} files",
+    "lines_one": "{{num}} line",
+    "lines_other": "{{num}} lines",
+    "modules_one": "{{num}} building block",
+    "modules_other": "{{num}} building blocks",
+    "packages_one": "{{num}} package",
+    "packages_other": "{{num}} packages",
+    "folders_one": "{{num}} folder",
+    "folders_other": "{{num}} folders",
+    "symbols_one": "{{num}} function/type",
+    "symbols_other": "{{num}} functions/types",
+    "routes_one": "{{num}} endpoint",
+    "routes_other": "{{num}} endpoints",
+    "connections_one": "{{num}} connection",
+    "connections_other": "{{num}} connections"
+  },
+  "layers": {
+    "api": {
+      "label": "Endpoints",
+      "hint": "Take requests from outside and pass them on."
+    },
+    "logic": {
+      "label": "Logic",
+      "hint": "Where things get checked, calculated and decided."
+    },
+    "data": {
+      "label": "Data",
+      "hint": "Describe what data looks like and how it is stored."
+    },
+    "ui": {
+      "label": "UI",
+      "hint": "What you see on the screen."
+    },
+    "setup": {
+      "label": "Setup",
+      "hint": "Wires the parts together and holds the settings."
+    },
+    "other": {
+      "label": "Other",
+      "hint": "Helpers and everything that fits no other group."
+    },
+    "test": {
+      "label": "Tests",
+      "hint": "Check automatically that the code does what it should."
+    }
+  },
+  "descFrom": {
+    "package": "from the package description",
+    "readme": "from the README",
+    "list": "from the README above",
+    "file": "from the code comment",
+    "fallback": "from the code"
+  },
+  "chips": {
+    "none": "on no board",
+    "noneTitle": "No item on any board points here.",
+    "verified": "{{kind}} “{{name}}” on the board {{board}} – verified",
+    "unverified": "{{kind}} “{{name}}” on the board {{board}} – not verified yet"
+  },
+  "card": {
+    "autoTitle": "The code has no description for this. This is counted instead: which kinds of files are inside.",
+    "usesTitle": "How many other cards on this level it uses",
+    "uses": "uses {{n}}",
+    "usedByTitle": "How many other cards on this level use it",
+    "usedBy": "used by {{n}}",
+    "heatTitle": "Commits in the last 30 days",
+    "touched_one": "{{num}} file in the branch",
+    "touched_other": "{{num}} files in the branch"
+  },
+  "symbolKind": {
+    "function": "Function",
+    "class": "Class",
+    "component": "Component",
+    "type": "Type",
+    "const": "Value",
+    "method": "Method"
+  },
+  "file": {
+    "aria": "File {{path}}",
+    "internal": "internal",
+    "line": "line {{line}}",
+    "inModule": "Building block <mono>{{name}}</mono>",
+    "heat_one": "{{num}} commit in 30 days",
+    "heat_other": "{{num}} commits in 30 days",
+    "said": "What the file says about itself",
+    "belongs": "What does it belong to?",
+    "noElements": "No item on any board describes this file.",
+    "decisions": "Related decisions",
+    "symbols": "Functions and types ({{n}})",
+    "routes": "Endpoints ({{n}})",
+    "servedBy": "handled by <mono>{{name}}</mono>",
+    "tables": "Tables",
+    "imports": "Uses ({{n}})",
+    "noImports": "No other file from the repo.",
+    "packages": "External packages: {{list}}",
+    "importedBy": "Used by ({{n}})",
+    "noImportedBy": "By no other file (entry point, test or script).",
+    "openLabel": "Show functions"
+  },
+  "search": {
+    "placeholder": "Search a file or function – what does it belong to?",
+    "aria": "Search a file or function",
+    "hits": "Results",
+    "table": "Table",
+    "empty": "Nothing found. The search covers file names, functions, endpoints and tables."
+  },
+  "pr": {
+    "open": "PR #{{n}} open",
+    "merged": "PR #{{n}} merged",
+    "closed": "PR #{{n}} closed"
+  },
+  "checks": {
+    "success": "Tests passing",
+    "failure": "Tests failing",
+    "pending": "Tests running"
+  },
+  "branches": {
+    "emptyTitle": "No branches yet",
+    "emptyText": "The repo has no branch besides the default branch. As soon as someone creates or pushes one, it shows up here – with task, pull request and test result – and you can look inside it. A branch named <code>qb-12-…</code> automatically belongs to task #12.",
+    "toTasks": "Go to the tasks page",
+    "task": "Task #{{num}} “{{title}}”",
+    "taskNoNum": "Task “{{title}}”",
+    "noTask": "No task linked (branch name without <code>qb-number</code>)",
+    "aheadBehind": "{{ahead}} ahead · {{behind}} behind the default branch",
+    "viewTitle": "Show the map at the state of this branch",
+    "viewing": "Showing",
+    "view": "Look inside",
+    "marked": "Marked on the map",
+    "touch": "What does this branch touch?",
+    "noChanges": "No changed files compared to the default branch.",
+    "otherRepo": "from {{repo}} – “Look inside” switches the repo"
+  },
+  "toast": {
+    "branchGone": "This branch no longer exists",
+    "mapFailed": "Couldn't load the map.",
+    "fileFailed": "Couldn't load the file",
+    "areaGone": "The area “{{name}}” isn't on the map (anymore).",
+    "moduleGone": "The building block “{{name}}” isn't on the map (anymore).",
+    "scanFailed": "The scan didn't work",
+    "branchRescanned": "Branch “{{name}}” rescanned",
+    "mapRescanned": "Map rescanned",
+    "branchFilesFailed": "Couldn't load the branch's files",
+    "repoGone": "This repo isn't part of the project (anymore)."
+  },
+  "head": {
+    "title": "Code",
+    "intro": "The map is built from the code itself and stays up to date with every push. From top to bottom: system, building blocks, files, functions – with what README files and comments in the code say about them.",
+    "pickTitle": "Which state does the map show? The default branch – or look inside a branch.",
+    "pickAria": "Branch shown on the map",
+    "mainOption": "{{name}} (default branch)",
+    "building": "scanning…",
+    "failedAt": "Scan failed {{when}}",
+    "failed": "Scan failed",
+    "stand": "Updated {{when}}",
+    "stale": "new code, updating",
+    "rescan": "Rescan",
+    "repoAria": "Repo shown on this page",
+    "repoOption": "{{alias}} – {{name}}",
+    "queued": "waiting for a free slot…"
+  },
+  "noRepo": {
+    "title": "No repo connected yet",
+    "text": "Connect the team's GitHub repo – Incuzio only reads. Then it draws the map by itself: which file uses which, and which functions, tables and endpoints there are.",
+    "link": "Go to integrations"
+  },
+  "empty": {
+    "branchTitle": "There's no code in the branch “{{name}}”",
+    "mainTitle": "There's no code in the default branch “{{name}}”",
+    "read": "Incuzio read “{{ref}}” of {{repo}}.",
+    "readFiles_one": "Incuzio read “{{ref}}” of {{repo}}: {{num}} file, but none of it is code that it analyzes.",
+    "readFiles_other": "Incuzio read “{{ref}}” of {{repo}}: {{num}} files, but none of them is code that it analyzes.",
+    "skipped_one": "{{num}} file wasn't read (too big, path too long or no readable text).",
+    "skipped_other": "{{num}} files weren't read (too big, path too long or no readable text).",
+    "languages": "Supported languages: TypeScript, JavaScript, Python, C#, Go, Rust, Lua, GDScript and SQL.",
+    "inBranch": "<b>Is your code in a branch?</b> Look inside – the map then shows its state:",
+    "noOthers": "There are no other branches in this repo. As soon as there's code in the default branch, the map appears.",
+    "noOthersAdmin": "There are no other branches in this repo. As soon as there's code in the default branch, the map appears – or right away with “Rescan”.",
+    "defaultBranch": "If the map should show a different state by default, make it the default branch on GitHub (Settings → General → Default branch)."
+  },
+  "toMain": "To the default branch “{{name}}”",
+  "toMainShort": "To the default branch",
+  "building": {
+    "failed": "Couldn't create the map",
+    "branch": "Scanning the branch “{{name}}”…",
+    "map": "Building the map…",
+    "text": "Incuzio fetches the code from GitHub once and analyzes it. This usually takes less than a minute; the page updates by itself."
+  },
+  "branchNote": "You're looking at the branch <b>{{branch}}</b> – not the default branch “{{main}}”. Map, search, check and data show its state.",
+  "failedNote": "You're still seeing the older map because the scan didn't work.",
+  "tabs": {
+    "aria": "View",
+    "map": "Map",
+    "check": "Check",
+    "branches": "Branches",
+    "data": "Data & endpoints"
+  },
+  "totals": {
+    "skipped": "{{num}} skipped"
+  },
+  "badge": {
+    "tests": "Tests"
+  },
+  "module": {
+    "direct": "directly in the folder",
+    "openDirect": "Show the files directly in {{name}} (not in a subfolder)",
+    "open": "Show files in {{name}}",
+    "noDesc": "The code has no description of this building block.",
+    "uses": "Uses:",
+    "usedBy": "Used by:"
+  },
+  "steps": {
+    "system": "System",
+    "modules": "Building blocks",
+    "files": "Files",
+    "symbols": "Functions"
+  },
+  "zoom": {
+    "backTop": "You're at the top, at the system",
+    "backStep": "One step back (like “Back” in the browser)",
+    "up": "One level up",
+    "aria": "Zoom level",
+    "stepTitle": "Back to the level “{{name}}”"
+  },
+  "crumbs": {
+    "repo": "Repo",
+    "aria": "Where am I?",
+    "here": "Back to here",
+    "all": "All repos"
+  },
+  "tools": {
+    "untouch": "Remove highlight",
+    "heatTitle": "Where did the most changes happen in the last {{days}} days?",
+    "heat": "Heat map"
+  },
+  "about": {
+    "title": "What it's about",
+    "from": "{{from}} at the top of the repo"
+  },
+  "groups": {
+    "otherFolders": "Other folders",
+    "top": "Top level"
+  },
+  "area": {
+    "open": "Zoom into {{name}}",
+    "pkgTitle": "The name of this package in its package file",
+    "pkg": "Package {{name}}",
+    "noDesc": "The code has no description of this area (no README, no package description)."
+  },
+  "legend": {
+    "hover": "Hover over a card:",
+    "out": "it depends on these",
+    "in": "these depend on it",
+    "heat": "the stronger, the more commits in {{days}} days"
+  },
+  "check": {
+    "unmappedTitle": "Building blocks without an item on a board",
+    "unmappedText": "These folders exist in the code, but no item on a board points to them. Put them on a board as an item with a code path in one click – there you give them a name, description and connections. Or let Claude Code draw a map grouped by topic with <code>/incuzio:landkarte</code>.",
+    "board": "Board",
+    "boardAria": "Board the building blocks are placed on",
+    "placeAll": "All {{n}} onto the board",
+    "noBoards": "Create a board first, then you can place the building blocks there.",
+    "placeTitle": "Place on the selected board as an item with a code path",
+    "place": "Onto the board",
+    "allMapped": "Every building block is on a board.",
+    "deadTitle": "Dead references",
+    "deadBranch": "These items point to paths that don't exist in the branch “{{branch}}”. The “outdated” badge on the board still follows the default branch.",
+    "deadMain": "These items point to paths that don't exist in the default branch (anymore) – renamed or deleted. On the board they carry the “outdated” badge.",
+    "deadMainRepo": "These items point to paths that don't exist in the default branch of {{repo}} (anymore) – renamed or deleted. On the board they carry the “outdated” badge.",
+    "ambiguousTitle": "References that fit several repos",
+    "ambiguousText": "These items name a path without a repo that exists in several repos. Until someone decides, the main repo counts (or the first repo that has the path).",
+    "deadItem": "{{kind}} “{{name}}”",
+    "deadWhere": "on {{board}} → <mono>{{path}}</mono>",
+    "allAlive": "All code references point to something that exists."
+  },
+  "data": {
+    "model": "Data model",
+    "showFile": "Show file",
+    "refs": "references",
+    "noTables": "No tables found in the code (the search looks for <code>CREATE TABLE</code> and Prisma models).",
+    "routes": "Endpoints",
+    "servedBy": "handled by {{name}}",
+    "noRoutes": "No endpoints found.",
+    "routesNote": "Detected from the code (Express, Fastify, Hono, NestJS, Flask, FastAPI). Unusually built endpoints may be missing. Hover over a row to see which function handles it.",
+    "packages": "External packages",
+    "packageUsed_one": "used in {{num}} file",
+    "packageUsed_other": "used in {{num}} files"
+  },
+  "overview": {
+    "option": "All repos",
+    "intro": "{{n}} repos belong to this project. Each card shows what's inside; below, how they connect.",
+    "primary": "Main repo",
+    "open": "Open the code map",
+    "elements_one": "{{count}} item on the board",
+    "elements_other": "{{count}} items on the board",
+    "openPrs_one": "{{count}} open pull request",
+    "openPrs_other": "{{count}} open pull requests",
+    "state": {
+      "ready": "Map ready",
+      "building": "Being read…",
+      "queued": "Waiting for a free slot…",
+      "error": "Reading failed",
+      "none": "Not read yet"
+    },
+    "linksTitle": "How the repos connect",
+    "linksHint": "Found in the code: shared packages, the same tables and the same addresses (usually one repo calls the other).",
+    "link": {
+      "package": "uses package {{names}}",
+      "table": "same tables: {{names}}",
+      "address_one": "same address: {{names}}",
+      "address_other": "same addresses: {{count}}, e.g. {{names}}"
+    },
+    "linksNone": "No connections found between the repos.",
+    "samples": "Examples",
+    "searchPlaceholder": "Search all repos…"
+  }
+}

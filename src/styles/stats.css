@@ -1,0 +1,106 @@
+/* ───────── Statistik: Ansicht im Aufgabenbereich ───────── */
+.sx-view { flex: 1; min-height: 0; overflow-y: auto; padding: 2px 4px 24px 2px; margin: -2px -4px 0 -2px; }
+
+/* Filter: eine Zeile über allem, was sie betreffen */
+.sx-filters { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
+.sx-filters .select.sm { width: auto; max-width: 190px; }
+.sx-filters .seg button { height: 26px; }
+.sx-date { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--text-2); }
+.sx-date .input.sm { width: 138px; }
+.sx-grow { flex: 1; }
+.sx-error { margin: 0 0 12px; color: var(--danger); font-size: 13px; }
+
+/* Beim Nachladen bleibt das Bild stehen, nur etwas blasser */
+.sx-body { transition: opacity 0.15s; }
+.sx-body.loading { opacity: 0.6; }
+
+/* Kennzahlen */
+.sx-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+.sx-tile { display: flex; flex-direction: column; gap: 2px; padding: 14px 16px; min-width: 0; }
+.sx-tile-label { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; color: var(--text-2); }
+.sx-tile-label svg { color: var(--danger); }
+.sx-tile-value { font-size: 26px; font-weight: 650; line-height: 1.2; color: var(--text); }
+.sx-tile small { font-size: 12px; color: var(--text-3); }
+
+/* Karten */
+.sx-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.sx-card { padding: 16px; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+.sx-card.wide { grid-column: 1 / -1; }
+.sx-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.sx-card-title { min-width: 0; }
+.sx-card-title h3 { font-size: 15px; font-weight: 650; margin: 0; }
+.sx-card-title p { margin: 2px 0 0; font-size: 12.5px; color: var(--text-3); }
+.sx-card-tools { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.sx-card-tools .btn.sm { height: 28px; padding: 0 8px; gap: 5px; font-size: 12.5px; }
+.sx-card-tools .btn.on { background: var(--surface-3); color: var(--text); }
+.sx-seg button { height: 24px; padding: 0 10px; font-size: 12.5px; }
+.sx-empty { margin: 0; padding: 22px 8px; text-align: center; color: var(--text-3); font-size: 13.5px; }
+
+/* Diagramm-Fläche mit Hinweis beim Überfahren */
+.sx-plot { position: relative; min-width: 0; }
+.sx-plot svg [data-hit] { cursor: default; outline: none; }
+.sx-plot svg [data-hit]:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.sx-tip {
+  position: absolute; z-index: 5; pointer-events: none; min-width: 120px; max-width: 260px; padding: 8px 10px; border-radius: var(--radius-sm);
+  background: var(--surface-3); border: 1px solid var(--line-strong); box-shadow: var(--shadow-sm); font-size: 12.5px; line-height: 1.35;
+}
+.sx-tip-title { color: var(--text-2); margin-bottom: 4px; }
+.sx-tip-row { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sx-tip-row b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
+.sx-tip-row span { color: var(--text-2); overflow: hidden; text-overflow: ellipsis; }
+.sx-tip-key { flex: none; width: 9px; height: 9px; border-radius: 2px; }
+.sx-tip-key.line { width: 12px; height: 2px; border-radius: 1px; }
+.sx-tip-foot { margin-top: 4px; padding-top: 4px; border-top: 1px solid var(--line-strong); color: var(--text-2); }
+
+/* Tabellen */
+.sx-table-wrap { overflow-x: auto; }
+.sx-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sx-table th { text-align: left; font-weight: 550; color: var(--text-2); font-size: 12px; padding: 6px 8px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; }
+.sx-table td { padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.sx-table tr:last-child td { border-bottom: 0; }
+.sx-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sx-table a { color: var(--text); text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 3px; }
+.sx-table a:hover { text-decoration-color: var(--accent); }
+.sx-swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 8px; }
+.sx-meter { display: inline-block; vertical-align: middle; width: 64px; height: 6px; margin-right: 8px; border-radius: 3px; background: var(--surface-3); overflow: hidden; }
+.sx-meter i { display: block; height: 100%; border-radius: 3px; }
+
+/* Listen und Rückblick */
+.sx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.sx-list li { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--line); font-size: 13px; }
+.sx-list li:first-child { border-top: 0; }
+.sx-list li span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-list small { flex: none; color: var(--text-3); font-size: 12px; }
+.sx-list b { flex: none; font-weight: 600; font-variant-numeric: tabular-nums; }
+.sx-overdue { border-top: 1px solid var(--line); padding-top: 4px; }
+.sx-bullets { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 3px; color: var(--text-2); }
+.sx-review { display: flex; flex-direction: column; gap: 14px; }
+.sx-review h4 { font-size: 12.5px; font-weight: 600; color: var(--text-2); margin: 0 0 4px; }
+.sx-review-lead { margin: 0; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 14px; }
+.sx-review-lead b { font-size: 18px; font-weight: 650; }
+.sx-best { margin: 0; display: flex; gap: 6px 24px; flex-wrap: wrap; font-size: 13px; color: var(--text-2); }
+.sx-best b { color: var(--text); font-weight: 600; }
+
+/* Kurzfassung in der Team-Übersicht */
+.sx-summary { display: flex; align-items: center; gap: 8px 22px; flex-wrap: wrap; padding: 10px 14px; margin-bottom: 18px; font-size: 13.5px; color: var(--text-2); }
+.sx-summary > svg { color: var(--text-3); }
+/* Die Zahl darf in jeder Sprache mitten im Satz stehen (tr: „Bu hafta <b>2</b> tamamlandı“) – deshalb kein Flex um den
+   Text, sonst verschluckt der Browser die Leerzeichen am Rand der <b>. Die Lücken kommen aus dem Text selbst. */
+.sx-summary b { color: var(--text); font-weight: 650; }
+.sx-summary span { display: inline; }
+.sx-summary .late svg { color: var(--danger); margin-right: 5px; vertical-align: -2px; }
+.sx-summary-link { margin-left: auto; display: inline-flex; align-items: center; gap: 4px; color: var(--text); font-weight: 550; }
+.sx-summary-link:hover { color: var(--accent); }
+
+@media (max-width: 1180px) {
+  .sx-grid { grid-template-columns: minmax(0, 1fr); }
+  .sx-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sx-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sx-filters .select.sm { max-width: none; flex: 1 1 140px; }
+}
+
+/* Seitenkopf der Aufgaben: mit der vierten Ansicht bricht die Knopfreihe auf schmalen Fenstern um, statt überzustehen */
+.kb-page .page-head { flex-wrap: wrap; row-gap: 10px; }
+.kb-page .page-head .row { flex-wrap: wrap; }

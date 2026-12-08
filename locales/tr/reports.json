@@ -1,0 +1,102 @@
+{
+  "title": "Raporlar",
+  "intro": "Sprintlerinizin, haftalarınızın ve projenizin anlık görüntüleri – olduğu gibi kaydedilir, paylaşmaya hazır.",
+  "new": "Yeni rapor",
+  "partFailed": "Raporlar yüklenemedi. Tekrar denemek için sayfayı yenile.",
+  "kind": {
+    "sprint": "Sprint raporu",
+    "weekly": "Haftalık durum",
+    "project": "Proje durumu"
+  },
+  "kindHint": {
+    "sprint": "Bir sprintin planı ve sonucu: neler tamamlandı, neler açık kaldı, yolda neler değişti; bir de kalan iş grafiği.",
+    "weekly": "Pazartesiden pazara bir hafta: tamamlanan, başlanan, geciken ve son tarihi yaklaşan görevler; ayrıca kararlar ve hareketler.",
+    "project": "Projenin şu anki genel durumu: sprintler, kilometre taşları, görevler, hedefler, kararlar ve yapı taşları."
+  },
+  "filter": {
+    "aria": "Tek bir türdeki raporları göster",
+    "all": "Tümü",
+    "sprint": "Sprint",
+    "weekly": "Hafta",
+    "project": "Proje"
+  },
+  "list": {
+    "by": "oluşturan: {{name}}",
+    "ai": "Yapay zekâ",
+    "aiHint": "Bir yapay zekâ ajanı oluşturdu",
+    "hasNote": "sonuç yazılmış",
+    "range": "{{from}} – {{to}}",
+    "options": "“{{title}}” için seçenekler",
+    "more": "Daha eskileri yükle",
+    "loadingMore": "Yükleniyor…",
+    "none": "Bu türde rapor yok."
+  },
+  "empty": {
+    "title": "Henüz rapor yok",
+    "text": "Bir rapor bir sprintin, bir haftanın ya da tüm projenin rakamlarını dondurur – sonradan okumak, sonucunuzu eklemek ve Markdown ya da PDF olarak paylaşmak için.",
+    "action": "İlk raporu oluştur",
+    "agents": "Yapay zekâlar raporları incuzio_create_report ile oluşturur, sonuçlarını incuzio_update_report ile ekler."
+  },
+  "create": {
+    "title": "Yeni rapor",
+    "kind": "Tür",
+    "sprint": "Sprint",
+    "sprintOption": "{{name}} ({{status}})",
+    "noSprints": "Bu takımın henüz sprinti yok. Önce görev panosunda bir sprint planla.",
+    "week": "Hafta",
+    "weekOption": {
+      "current": "Bu hafta",
+      "last": "Geçen hafta",
+      "pick": "Başka…"
+    },
+    "weekDay": "O haftanın herhangi bir günü",
+    "range": "{{from}} – {{to}}",
+    "project": "Rapor, tüm projenin şu anki durumunu kaydeder.",
+    "titleLabel": "Başlık (isteğe bağlı)",
+    "noteLabel": "Sonuç (isteğe bağlı)",
+    "notePlaceholder": "Ne iyi gitti, ne gitmedi, sırada ne var – Markdown kullanabilirsin.",
+    "submit": "Rapor oluştur",
+    "creating": "Oluşturuluyor…",
+    "saved": "Rapor kaydedildi"
+  },
+  "view": {
+    "back": "Tüm raporlar",
+    "asOf": "Durum: {{date}}",
+    "by": "oluşturan: {{name}}",
+    "markdown": "Markdown",
+    "pdf": "PDF",
+    "downloadAria": "{{format}} olarak indir",
+    "saved": "{{name}} kaydedildi",
+    "failed": "Rapor indirilemedi.",
+    "again": "Güncel rakamlarla yeniden oluştur",
+    "againHint": "Aynı ayarlarla yeni bir rapor oluşturur – bu rapor olduğu gibi kalır.",
+    "againDone": "Güncel rakamlarla yeni rapor kaydedildi",
+    "more": "Diğer işlemler",
+    "rename": "Yeniden adlandır",
+    "renameTitle": "Raporu yeniden adlandır",
+    "renameLabel": "Başlık",
+    "renameHint": "Otomatik başlık için boş bırak.",
+    "renamed": "Rapor yeniden adlandırıldı",
+    "delete": "Sil",
+    "deleteTitle": "Rapor silinsin mi?",
+    "deleteText": "“{{title}}” kalıcı olarak silinecek. İndirilmiş dosyalar etkilenmez.",
+    "deleted": "Rapor silindi",
+    "notFound": "Bu rapor yok ya da artık mevcut değil.",
+    "loadFailed": "Rapor yüklenemedi.",
+    "caveats": "Bilmekte fayda var",
+    "graphLink": "Bilgi grafiğinde göster"
+  },
+  "note": {
+    "title": "Sonuç",
+    "empty": "Henüz sonuç yok. Bir tane yaz – ya da bir yapay zekânın incuzio_update_report ile eklemesine izin ver.",
+    "write": "Sonuç yaz",
+    "edit": "Düzenle",
+    "label": "Sonuç (Markdown)",
+    "hint": "Ctrl+Enter kaydeder · Esc vazgeçer",
+    "hintMac": "⌘+Enter kaydeder · Esc vazgeçer",
+    "by": "Sonucu yazan: {{name}} · {{date}}",
+    "count": "{{n}} / {{max}}",
+    "saved": "Sonuç kaydedildi",
+    "removed": "Sonuç kaldırıldı"
+  }
+}
