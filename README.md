@@ -7,11 +7,11 @@
 
 [Website](https://incuzio.com) · [Hosted (invite only)](https://app.incuzio.com) · [Docs](docs/README.md)
 
-<!-- TODO: Bilder fehlen noch. hero.png und demo.gif in docs/media/ ablegen, dann diesen Kommentar entfernen.
-![Incuzio: boards, tasks and a code map in one place](docs/media/hero.png)
+![An AI agent maps the offline sync on the Architecture board and then tidies it up](docs/media/demo.gif)
 
-![Animated demo of Incuzio](docs/media/demo.gif)
--->
+<sub>Claude, connected through Incuzio's MCP server, puts six building blocks with arrows into an empty frame and then
+tidies them up. Everyone on the board sees it live. Scripted agent via the real MCP interface, sample team
+"Hikeloop". More pictures under <a href="#screenshots">Screenshots</a>.</sub>
 
 > The app speaks English, German and Turkish (see [Languages](#languages)). The handbook and reference docs in
 > [`docs/`](docs/README.md) are in German. This README is the English entry point. There is a short German section at
@@ -171,53 +171,62 @@ tasks stays as it was written.
 Want to add a language? All texts live in `locales/<lang>/*.json`. [docs/I18N.md](docs/I18N.md) explains the steps,
 the glossary and the check (`npm run i18n:check`).
 
-<!-- TODO: Screenshots fehlen noch. board.png, tasks.png, timeline.png, code-map.png, er-model.png, decisions.png und ai.png
-     in docs/media/ ablegen, dann diesen Kommentar entfernen.
-
 ## Screenshots
 
-### Board
+All pictures show the sample team "Hikeloop". Click a picture to see it in full size.
 
-![A board with a diagram and notes](docs/media/board.png)
-
-A board with a diagram and notes. Elements have types, details and code references.
-
-### Tasks
-
-![The task board with columns from Backlog to Done](docs/media/tasks.png)
-
-The Kanban board for tasks and sprints.
-
-### Timeline
-
-![The timeline with milestones, sprints and tasks](docs/media/timeline.png)
-
-Milestones, sprints and tasks on one timeline.
-
-### Code map
-
-![The code map of a repository with modules and dependencies](docs/media/code-map.png)
-
-The map built from the GitHub repository, from the system down to single functions.
-
-### Data model
-
-![An ER model with tables and relationships](docs/media/er-model.png)
-
-Tables, keys and relationships, also from pasted SQL.
-
-### Decisions
-
-![The decisions page with open and decided items](docs/media/decisions.png)
-
-All decisions from all boards, with rationale and the modules they affect.
-
-### AI at work
-
-![An AI agent working on a board, next to the Claude chat](docs/media/ai.png)
-
-An AI agent works on the board like a team member.
--->
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/overview.png"><img src="docs/media/overview.png" alt="The team overview with what changed since the last visit"></a><br>
+      <b>Team overview.</b> What changed since your last visit: boards, tasks, comments and commits, including the work of AI agents.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/board.png"><img src="docs/media/board.png" alt="A board with the release roadmap: goals and the building blocks they depend on"></a><br>
+      <b>Board.</b> An infinite canvas. Elements have a type, details and code references, like the goals and building blocks of this roadmap.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/tasks.png"><img src="docs/media/tasks.png" alt="The task board of a sprint with columns from Backlog to Done"></a><br>
+      <b>Tasks.</b> Sprints on a task board from Backlog to Done, with effort, priority, labels and branches.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/timeline.png"><img src="docs/media/timeline.png" alt="The timeline with milestones, sprints, features, branches and tasks"></a><br>
+      <b>Timeline.</b> Milestones, sprints, features, branches and due dates on one line.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/code-map.png"><img src="docs/media/code-map.png" alt="The code map of a repository with packages, descriptions and dependencies"></a><br>
+      <b>Code map.</b> Built from your GitHub repositories and updated on every push: system, building blocks, files and functions, described from READMEs and comments.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/er-model.png"><img src="docs/media/er-model.png" alt="An ER model with tables, keys and relationships"></a><br>
+      <b>Data model.</b> An ER model from CREATE TABLE statements, with keys and crow's-foot relationships.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/decisions.png"><img src="docs/media/decisions.png" alt="The decisions page with open and decided items"></a><br>
+      <b>Decisions.</b> All decisions from all boards, with the reason and the building blocks and files they affect.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/graph.png"><img src="docs/media/graph.png" alt="The knowledge graph of all boards"></a><br>
+      <b>Knowledge graph.</b> All building blocks from all boards and how they are connected.
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/media/report.png"><img src="docs/media/report.png" alt="A generated sprint report with numbers and a burndown chart"></a><br>
+      <b>Reports.</b> Sprint, weekly and project reports generated from the data, to share as Markdown or PDF.
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/media/ai.png"><img src="docs/media/ai.png" alt="The AI changes page with a proposal and the latest changes by AI agents"></a><br>
+      <b>AI changes.</b> Everything AI agents changed. Small things apply directly, big rebuilds wait as a proposal; Accept marks a change as verified, Revert restores the previous state.
+    </td>
+  </tr>
+</table>
 
 ## Quick start
 
