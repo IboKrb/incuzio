@@ -112,7 +112,8 @@
     "draw": "Zeichnung",
     "frame": "Rahmen",
     "checklist": "Checkliste",
-    "entity": "Tabelle"
+    "entity": "Tabelle",
+    "page": "Seite"
   },
   "modal": {
     "editTitle": "Aufgabe bearbeiten",

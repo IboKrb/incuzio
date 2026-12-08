@@ -6,7 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { nanoid } from 'nanoid';
-import { all, get, numberTask, run, UPLOAD_DIR } from './db.ts';
+import { all, get, numberTask, run, tx, UPLOAD_DIR } from './db.ts';
 import { rateLimit } from './auth.ts';
 import {
   apiError, cleanName, extFor, fail, fixEncoding, HUES, ID_RE, MAX_UPLOAD_MB, mimeFor, oneOf, optDate, originOf, refsByTask, roleIn, str,
@@ -45,10 +45,12 @@ import { getEvent, isDay, listEvents } from './events.ts';
 import type { ItemRef } from './task-links.ts';
 import { createReport, listReports, mayDeleteReport, reportOut, reportRow, updateReport } from './reports.ts';
 import type { ReportRow } from './reports.ts';
+import { conflictText, listPages, movePage, notebookCards, PageConflict, pageDoc, pageInfo, pageRow, pageTrash, pageUrl, seedNotebook, updatePage } from './pages.ts';
+import type { PageRow, PageWho } from './pages.ts';
 import { factsFor, readFacts, reportDoc } from './report-doc.ts';
 import { sendReportFile } from './report-render.ts';
 import { statsPerPerson } from './stats.ts';
-import { ITEM_TYPES, PRIORITIES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
+import { BOARD_KINDS, ITEM_TYPES, NOTEBOOK_TEMPLATES, PAGE_LIMITS, PRIORITIES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
 import type { TeamRole } from '../shared/types.ts';
 import type { AiProposal, Item, Task, TeamEvent } from '../shared/types.ts';
 
@@ -118,13 +120,17 @@ const idParam = (req: Request, name: string): string => {
 };
 
 function boardsOf(teamId: string) {
+  const cards = notebookCards(teamId);
   return all<any>(
-    `SELECT b.id, b.name, b.description, b.updated_at,
+    `SELECT b.id, b.name, b.description, b.kind, b.updated_at,
        (SELECT COUNT(*) FROM items i WHERE i.board_id = b.id) AS item_count
      FROM boards b WHERE b.team_id = ? ORDER BY b.created_at`,
     teamId,
   ).map((b) => ({
-    id: b.id, name: b.name, description: b.description, itemCount: b.item_count, updatedAt: b.updated_at,
+    id: b.id, name: b.name, description: b.description, kind: b.kind === 'notebook' ? 'notebook' : 'canvas',
+    // Notizbücher bestehen aus Seiten (GET /boards/:boardId/pages), freie Flächen aus Elementen
+    ...(b.kind === 'notebook' ? { pageCount: cards.get(b.id)?.count ?? 0 } : { itemCount: b.item_count }),
+    updatedAt: b.updated_at,
     url: appUrl(`/t/${teamId}/b/${b.id}`),
   }));
 }
@@ -198,6 +204,11 @@ const BOARD_BODY = {
   properties: { name: { type: 'string' }, description: { type: 'string' }, color: { type: 'string', enum: HUES } },
   additionalProperties: false,
 };
+/** Beim Anlegen zusätzlich: freie Fläche oder Notizbuch, und für Notizbücher die ersten Seiten */
+const BOARD_CREATE_BODY = {
+  ...BOARD_BODY,
+  properties: { ...BOARD_BODY.properties, kind: { type: 'string', enum: [...BOARD_KINDS] }, template: { type: 'string', enum: [...NOTEBOOK_TEMPLATES] } },
+};
 
 export function createBoard(t: TokenCtx, b: Record<string, any>) {
   const name = str(b.name, 60);
@@ -205,14 +216,19 @@ export function createBoard(t: TokenCtx, b: Record<string, any>) {
   if (get<{ n: number }>('SELECT COUNT(*) AS n FROM boards WHERE team_id = ?', t.teamId)!.n >= 200) fail(400, tr(t.lang, 'api:errors.tooManyBoards', { max: 200 }));
   const id = nanoid(12);
   const now = Date.now();
-  run(
-    'INSERT INTO boards (id, team_id, name, icon, color, description, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, NULL, ?, ?)',
-    id, t.teamId, name, 'map', oneOf(b.color, HUES, 'yellow'), str(b.description, 200), now, now,
-  );
+  const kind = oneOf(b.kind, BOARD_KINDS, 'canvas');
+  tx(() => {
+    run(
+      'INSERT INTO boards (id, team_id, name, icon, color, description, kind, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, NULL, ?, ?)',
+      id, t.teamId, name, kind === 'notebook' ? 'notebook' : 'map', oneOf(b.color, HUES, 'yellow'), str(b.description, 200), kind, now, now,
+    );
+    // Ein neues Notizbuch bekommt erste Seiten aus der Vorlage – in der Sprache der Anfrage
+    if (kind === 'notebook') seedNotebook({ id, team_id: t.teamId, name, kind }, oneOf(b.template, NOTEBOOK_TEMPLATES, 'blank'), { userId: t.userId ?? null, actor: actorOf(t), ai: true, lang: t.lang });
+  });
   notifyTeam(t.teamId, 'boards');
   logActivity({
     teamId: t.teamId, category: 'boards', kind: 'board.created', boardId: id, actor: actorOf(t), userId: t.userId ?? null,
-    lang: t.lang, i18n: t18('server-content:activity.boardCreated', { board: name }), path: `/t/${t.teamId}/b/${id}`, color: COLORS.info,
+    lang: t.lang, i18n: t18(kind === 'notebook' ? 'server-content:activity.notebookCreated' : 'server-content:activity.boardCreated', { board: name }), path: `/t/${t.teamId}/b/${id}`, color: COLORS.info,
   });
   return boardsOf(t.teamId).find((x) => x.id === id)!;
 }
@@ -228,7 +244,7 @@ export function updateBoard(board: any, b: Record<string, any>) {
 }
 
 v1.post('/boards', (req, res) => {
-  res.status(201).json({ board: createBoard(ctx(res), jsonBody(req, BOARD_BODY)) });
+  res.status(201).json({ board: createBoard(ctx(res), jsonBody(req, BOARD_CREATE_BODY)) });
 });
 
 v1.patch('/boards/:boardId', (req, res) => {
@@ -682,6 +698,128 @@ v1.delete('/reports/:reportId', async (req, res) => {
   res.json({ deleted: [reportOut(row, localeOf(req))] });
 });
 
+// ───────── Notizbücher: Seiten ─────────
+// Lesen und Ändern direkt über server/pages.ts (Konflikte als 409 mit dem aktuellen Stand), Anlegen, Suchen, Löschen
+// und Wiederherstellen über dieselben Werkzeuge wie MCP und Claude im Chat.
+
+const PAGE_ITEM = {
+  type: 'object',
+  properties: { title: { type: 'string' }, body: { type: 'string' }, parent: { type: 'string' }, parent_index: { type: 'integer' }, after: { type: 'string' } },
+  additionalProperties: false,
+};
+const PAGE_CREATE_BODY = {
+  type: 'object',
+  properties: { ...PAGE_ITEM.properties, pages: { type: 'array', items: PAGE_ITEM } },
+  additionalProperties: false,
+};
+const PAGE_UPDATE_BODY = {
+  type: 'object',
+  properties: {
+    title: { type: 'string' }, body: { type: 'string' }, append: { type: 'string' }, prepend: { type: 'string' },
+    ifVersion: { type: 'integer' }, parent: { type: 'string' }, after: { type: 'string' },
+  },
+  additionalProperties: false,
+};
+
+/** Ein Notizbuch des Teams – eine freie Fläche ergibt 400, ein fremder oder unbekannter Bereich 404. */
+function notebookOfTeam(req: Request, res: Response) {
+  const board = boardOfTeam(req, res);
+  if (board.kind !== 'notebook') fail(400, tr(req.lang, 'server-errors:page.notNotebook'));
+  return board;
+}
+
+/** Eine Seite dieses Notizbuchs (nicht im Papierkorb) – sonst 404. */
+function pageOfBoard(req: Request, res: Response, boardId: string): PageRow {
+  const row = pageRow(ctx(res).teamId, idParam(req, 'pageId'));
+  if (!row || row.board_id !== boardId) fail(404, tr(req.lang, 'server-errors:page.notFound'));
+  return row!;
+}
+
+const pageV1 = (r: PageRow) => ({ ...pageDoc(r), url: pageUrl(r.team_id, r.board_id, r.id) || undefined });
+
+v1.get('/boards/:boardId/pages', (req, res) => {
+  const board = notebookOfTeam(req, res);
+  const { teamId } = ctx(res);
+  res.json({
+    notebook: { id: board.id, name: board.name, url: appUrl(`/t/${teamId}/b/${board.id}`) },
+    pages: listPages(board.id).map((r) => ({ ...pageInfo(r), url: pageUrl(teamId, board.id, r.id) || undefined })),
+    trash: pageTrash(board.id),
+  });
+});
+
+v1.post('/boards/:boardId/pages', async (req, res) => {
+  const board = notebookOfTeam(req, res);
+  const { pages, ...one } = jsonBody(req, PAGE_CREATE_BODY);
+  // Eine Seite direkt im Körper oder mehrere unter `pages`
+  const list = Array.isArray(pages) ? pages : [one];
+  if (Array.isArray(pages) && Object.keys(one).length) fail(400, tr(req.lang, 'server-errors:page.pagesOrOne'));
+  const data = await callTool(res, 'create_pages', { pages: list }, board.id);
+  res.status(201).json(data);
+});
+
+v1.get('/pages/search', async (req, res) => {
+  const q = req.query;
+  const query = typeof q.q === 'string' ? q.q.trim() : '';
+  if (!query) fail(400, tr(req.lang, 'server-errors:page.queryMissing'));
+  const input: Record<string, unknown> = { query };
+  if (typeof q.boardId === 'string' && q.boardId) input.board_id = q.boardId;
+  if (q.limit !== undefined) input.limit = Math.min(100, Math.max(1, Math.floor(Number(q.limit)) || PAGE_LIMITS.searchHits));
+  res.json(await callTool(res, 'search_pages', input, ''));
+});
+
+v1.get('/boards/:boardId/pages/:pageId', (req, res) => {
+  const board = notebookOfTeam(req, res);
+  const row = pageOfBoard(req, res, board.id);
+  if (req.query.format === 'md') {
+    res.type('text/markdown; charset=utf-8').send(`# ${row.title || tr(req.lang, 'server-content:notebook.untitled')}\n\n${row.body}\n`);
+    return;
+  }
+  res.json({ page: pageV1(row) });
+});
+
+v1.patch('/boards/:boardId/pages/:pageId', (req, res) => {
+  const t = ctx(res);
+  const board = notebookOfTeam(req, res);
+  let row = pageOfBoard(req, res, board.id);
+  const b = jsonBody(req, PAGE_UPDATE_BODY);
+  const who: PageWho = { userId: t.userId ?? null, actor: actorOf(t), ai: true, lang: req.lang };
+  const edit = ['title', 'body', 'append', 'prepend'].some((k) => b[k] !== undefined);
+  const move = b.parent !== undefined || b.after !== undefined;
+  if (!edit && !move) fail(400, tr(req.lang, 'server-errors:page.nothingToChange'));
+  try {
+    if (edit) row = updatePage(row, { title: b.title, body: b.body, append: b.append, prepend: b.prepend, ifVersion: b.ifVersion }, who, v1Bad).row;
+    else if (b.ifVersion !== undefined && b.ifVersion !== row.version) throw new PageConflict(row);
+  } catch (e) {
+    if (!(e instanceof PageConflict)) throw e;
+    // Jemand war schneller: nichts gespeichert – der aktuelle Stand geht mit, damit der Aufrufer neu entscheiden kann
+    res.status(409).json({ error: conflictText(req.lang, e.page.content_actor), page: pageV1(e.page) });
+    return;
+  }
+  if (move) row = movePage(row, { parent: b.parent, after: b.after }, who, v1Bad);
+  res.json({ page: pageV1(row) });
+});
+
+v1.delete('/boards/:boardId/pages/:pageId', async (req, res) => {
+  const t = ctx(res);
+  if (!t.canDelete) fail(403, tr(req.lang, 'api:errors.noDeletePermission'));
+  const board = notebookOfTeam(req, res);
+  const row = pageOfBoard(req, res, board.id);
+  res.json(await callTool(res, 'delete_pages', { ids: [row.id] }, ''));
+});
+
+v1.post('/boards/:boardId/pages/:pageId/restore', async (req, res) => {
+  const board = notebookOfTeam(req, res);
+  const id = idParam(req, 'pageId');
+  const inTrash = get<{ board_id: string }>('SELECT board_id FROM pages WHERE id = ? AND team_id = ? AND deleted_at IS NOT NULL', id, ctx(res).teamId);
+  if (!inTrash || inTrash.board_id !== board.id) fail(404, tr(req.lang, 'server-errors:page.notInTrash'));
+  res.json(await callTool(res, 'restore_page', { id }, ''));
+});
+
+/** Elemente gibt es nur auf freien Flächen – in einem Notizbuch wären sie unsichtbar. */
+function canvasOnly(t: TokenCtx, board: { kind?: string }) {
+  if (board.kind === 'notebook') fail(400, tr(t.lang, 'server-errors:page.notCanvas'));
+}
+
 // ───────── Bilder/Screenshots in einen Bereich hochladen ─────────
 
 /** Freier Platz für das nächste per API hochgeladene Element: Reihen zu je fünf unterhalb des bisherigen Inhalts. */
@@ -789,7 +927,7 @@ async function fileOntoBoard(t: TokenCtx, board: any, f: StoredFile, input: Reco
 const uploadToBoard = [
   // multer legt die Datei im Team-Ordner ab – dafür braucht es den Team-Parameter
   (req: Request, res: Response, next: NextFunction) => {
-    boardOfTeam(req, res);
+    canvasOnly(ctx(res), boardOfTeam(req, res));
     req.params.teamId = ctx(res).teamId;
     next();
   },
@@ -826,6 +964,7 @@ export async function uploadFromUrl(t: TokenCtx, board: any, input: Record<strin
   const url = typeof input.url === 'string' ? input.url.trim() : '';
   if (!url) fail(400, tr(t.lang, 'api:errors.urlMissing'));
   if (url.length > 2000) fail(400, tr(t.lang, 'api:errors.urlTooLong', { max: 2000 }));
+  canvasOnly(t, board);
   // Erst die billigen Prüfungen, dann der Abruf
   placeFrom(board.id, input, t.lang);
   if (!rateLimit(`v1url:${t.id}`, 30, 60_000)) fail(429, tr(t.lang, 'api:errors.tooManyFetches', { max: 30 }));

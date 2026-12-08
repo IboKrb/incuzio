@@ -367,6 +367,15 @@ export function setAssistant(open: boolean) {
   useBoard.setState(open ? { assistant: true, panel: null, outline: false } : { assistant: false });
 }
 
+/** Notizbücher brauchen vom Board-Zustand nur den Claude-Chat: offen, wenn man ihn zuletzt offen hatte. */
+export function openNotebook() {
+  useBoard.setState({ assistant: assistantWanted });
+}
+
+export function closeNotebook() {
+  useBoard.setState({ assistant: false });
+}
+
 /** Öffnet oder schließt die Ebenen-Leiste (merkt sich die Wahl für alle Bereiche). */
 export function setOutline(open: boolean) {
   if (open) assistantWanted = false;

@@ -307,5 +307,30 @@
     "tooBig": "Bu rapor kaydedilemeyecek kadar büyük olurdu.",
     "rateLimit": "Kısa sürede çok fazla rapor – biraz bekle.",
     "deleteNotAllowed": "Raporu yalnızca oluşturan kişi veya bir yönetici silebilir."
+  },
+  "page": {
+    "notFound": "Bu sayfa bulunamadı.",
+    "notNotebook": "Bu pano bir not defteri değil.",
+    "notCanvas": "Bu bir not defteri – öğeleri değil, sayfaları var.",
+    "titleTooLong": "Başlık en fazla {{max}} karakter olabilir.",
+    "bodyTooLong": "Bir sayfa en fazla {{max}} karakter olabilir.",
+    "parentUnknown": "“{{id}}” sayfası bu not defterinde yok.",
+    "parentLoop": "Bir sayfa kendisinin ya da alt sayfalarından birinin altına giremez.",
+    "tooDeep": "Sayfalar en fazla {{max}} seviye iç içe olabilir.",
+    "limit": "Bir not defterinde en fazla {{max}} sayfa olabilir.",
+    "afterUnknown": "Arkasına gelmesi gereken “{{id}}” sayfası bu not defterinde yok.",
+    "afterOtherParent": "Arkasına gelmesi gereken sayfa aynı seviyede olmalı.",
+    "nothingToChange": "Değişecek bir şey yok: bir başlık, bir metin ya da sayfanın yeni yerini ver.",
+    "bodyAndAppend": "Ya metnin tamamını ya da eklenecek metni ver, ikisini birden değil.",
+    "notInTrash": "Bu sayfa çöp kutusunda değil.",
+    "versionUnknown": "Bu eski sürüm bulunamadı.",
+    "nothingToCreate": "Hiç sayfa verilmedi.",
+    "tooMany": "Tek seferde en fazla {{max}} sayfa.",
+    "parentIndex": "Sayfa {{index}}: parent_index listede daha önce gelen bir sayfayı göstermeli.",
+    "pagesOrOne": "Ya tek bir sayfa ya da “pages” altında bir liste gönder, ikisini birden değil.",
+    "queryMissing": "Ne aranmalı? q ver.",
+    "rateLimit": "Aynı anda çok fazla yeni sayfa. Biraz bekle.",
+    "conflict": "{{name}} bu sayfayı bu arada değiştirdi – hiçbir şey kaydedilmedi.",
+    "conflictAnon": "Biri bu sayfayı bu arada değiştirdi – hiçbir şey kaydedilmedi."
   }
 }

@@ -63,9 +63,23 @@ export const checkKey = (c: Check) => (c ? CHECKS[c].key : undefined);
 interface Board { id: string; name: string; description: string }
 interface Loaded { board: Board; items: Record<string, Item>; origins: Map<string, Origin> }
 
+/** Notizbücher (Bereiche aus Seiten) fürs Briefing: Zahl der Seiten und die zuletzt geänderten. */
+function notebooksOf(teamId: string, boardId?: string) {
+  return all<{ id: string; name: string; description: string }>(
+    `SELECT id, name, description FROM boards WHERE team_id = ? AND kind = 'notebook' ${boardId ? 'AND id = ?' : ''} ORDER BY created_at`,
+    ...(boardId ? [teamId, boardId] : [teamId]),
+  ).map((nb) => {
+    const pages = get<{ n: number }>('SELECT COUNT(*) AS n FROM pages WHERE board_id = ? AND deleted_at IS NULL', nb.id)!.n;
+    const recent = all<{ id: string; title: string; actor: string | null; at: number }>(
+      `SELECT id, title, content_actor AS actor, updated_at AS at FROM pages WHERE board_id = ? AND deleted_at IS NULL ORDER BY updated_at DESC LIMIT 6`, nb.id,
+    ).map((p) => ({ id: p.id, title: p.title || 'Untitled', changedBy: p.actor, changedAt: new Date(p.at).toISOString().slice(0, 10) }));
+    return { id: nb.id, name: nb.name, description: nb.description || undefined, pages, recent };
+  });
+}
+
 function load(teamId: string, boardId?: string): Loaded[] {
   const boards = all<Board>(
-    `SELECT id, name, description FROM boards WHERE team_id = ? ${boardId ? 'AND id = ?' : ''} ORDER BY created_at`,
+    `SELECT id, name, description FROM boards WHERE team_id = ? AND kind != 'notebook' ${boardId ? 'AND id = ?' : ''} ORDER BY created_at`,
     ...(boardId ? [teamId, boardId] : [teamId]),
   );
   return boards.map((board) => ({ board, items: itemsOf(board.id), origins: originsOf(board.id) }));
@@ -302,6 +316,15 @@ export function buildBriefing(teamId: string, boardId?: string): { text: string;
   }
   if (framesWithout) out.push(`${framesWithout === 1 ? '1 frame has' : `${framesWithout} frames have`} no summary. If you know the content, write it as the frame's description (update_items) – then nobody has to read the whole board.`);
 
+  const notebooks = notebooksOf(teamId, boardId);
+  if (notebooks.length) {
+    out.push('', `## Notebooks (${notebooks.length})`, 'Boards made of pages with formatted text – ideas, brainstorming, meeting notes. list_pages lists the pages, read_page reads one, search_pages searches them.');
+    for (const nb of notebooks) {
+      out.push(`- “${nb.name}” [${nb.id}] – ${plural(nb.pages, 'page', 'pages')}${nb.description ? ` – ${nb.description}` : ''}`);
+      if (nb.recent.length) out.push(`  - Recently changed: ${nb.recent.map((p) => `${p.title} [${p.id}]${p.changedBy ? ` (${p.changedBy}, ${p.changedAt})` : ''}`).join(' · ')}`);
+    }
+  }
+
   // Mehrere Repos, die KIs lesen dürfen: welche es gibt und wie man sie in Pfaden nennt (ohne GitHub oder mit einem Repo: nichts)
   const code = codeSection(teamId);
   if (code) out.push('', ...code.lines);
@@ -323,7 +346,7 @@ export function buildBriefing(teamId: string, boardId?: string): { text: string;
     build, decisions: { open: open.slice(0, 15), decided: decided.map((e) => ({ id: e.id, board: e.board, name: e.name })) },
     terms: terms.slice(0, 30), hints: hints.slice(0, 15),
     boards: areas.map((a) => ({ ...a, shownFrames: undefined, frames: a.shownFrames, frameCount: a.frames })),
-    framesWithoutSummary: framesWithout, recent,
+    framesWithoutSummary: framesWithout, recent, notebooks,
     working: marks.map((m) => ({ ...m, text: markLine(m) })),
     ...(code && { code: code.data }),
   };

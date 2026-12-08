@@ -57,7 +57,7 @@ npx mcp-remote https://incuzio.example.com/mcp --header "Authorization: Bearer q
 
 Diesen Text bekommt jeder Client beim Verbinden mitgeliefert:
 
-> Incuzio is a team's planning and reference board. A team has boards – free, infinite canvases with notes, texts, checklists, frames, shapes, arrows, images, files and links – and next to them a task board with sprints. Everything you do here is visible to the people on the board right away; the activity log lists it under the name of the API key.
+> Incuzio is a team's planning and reference board. A team has boards – free, infinite canvases with notes, texts, checklists, frames, shapes, arrows, images, files and links –, notebooks made of pages, and next to them a task board with sprints. Everything you do here is visible to the people on the board right away; the activity log lists it under the name of the API key.
 >
 > How to work:
 >
@@ -88,6 +88,8 @@ Diesen Text bekommt jeder Client beim Verbinden mitgeliefert:
 > 13. Only overwrite or move other people's work if you were asked to. Deleting only works if the key was allowed to; deleted things stay in the trash for 30 days.
 >
 > 14. Reports: incuzio_create_report saves a sprint report, a weekly status or a project status as a frozen snapshot. Read it, then write your conclusion into it with incuzio_update_report (note) – people see it right away. incuzio_list_reports and incuzio_get_report read earlier reports.
+>
+> 15. Notebooks: besides canvases a team can have notebooks (boards of kind notebook) – pages with formatted text for ideas, brainstorming and meeting notes. incuzio_list_pages lists the pages, incuzio_read_page reads one as Markdown, incuzio_search_pages searches all notebooks. incuzio_create_pages writes new pages (with subpages), incuzio_update_page changes one – append adds notes at the end without rewriting the rest; send the version you read as if_version. Earlier versions are kept for people to restore. Canvas tools (incuzio_read_board, incuzio_create_items …) don't work in a notebook.
 >
 > Code: a project can have several GitHub repos – incuzio_list_repos names them with a short name. Write paths as "alias:path" (e.g. api:server/auth.ts) in tools and in code fields on the board. Without a repo, lookups use the only repo that has the path, otherwise the main repo.
 >
@@ -138,6 +140,13 @@ Diesen Text bekommt jeder Client beim Verbinden mitgeliefert:
 | [`incuzio_create_report`](#incuzio_create_report) | Create a report | – |
 | [`incuzio_update_report`](#incuzio_update_report) | Rename a report or write its conclusion | wiederholbar |
 | [`incuzio_delete_reports`](#incuzio_delete_reports) | Delete reports | löscht, braucht Lösch-Erlaubnis |
+| [`incuzio_list_pages`](#incuzio_list_pages) | List the pages of a notebook | nur lesen |
+| [`incuzio_read_page`](#incuzio_read_page) | Read a page | nur lesen |
+| [`incuzio_search_pages`](#incuzio_search_pages) | Search the notebooks | nur lesen |
+| [`incuzio_create_pages`](#incuzio_create_pages) | Write new pages in a notebook | – |
+| [`incuzio_update_page`](#incuzio_update_page) | Change a page | – |
+| [`incuzio_delete_pages`](#incuzio_delete_pages) | Delete pages | löscht, braucht Lösch-Erlaubnis |
+| [`incuzio_restore_page`](#incuzio_restore_page) | Restore a deleted page | – |
 | [`incuzio_create_tasks`](#incuzio_create_tasks) | Create tasks | – |
 | [`incuzio_update_tasks`](#incuzio_update_tasks) | Update tasks | wiederholbar |
 | [`incuzio_save_sprint`](#incuzio_save_sprint) | Save a sprint | – |
@@ -165,7 +174,7 @@ The overview of the whole project in one call – call it first when you are new
 
 **Search all boards** · nur lesen
 
-Searches all of the team's boards: by text (in text, title, name, description, link and fields), by item type from the structure (`roles`, e.g. ["Interface"]) and by status. Per match: board, ID, type, status, frame, a text passage with the search term and the review state. Continue with incuzio_get_item (id and board_id from the match). Give at least one of text, roles or state.
+Searches all of the team's boards: by text (in text, title, name, description, link and fields), by item type from the structure (`roles`, e.g. ["Interface"]) and by status. Per match: board, ID, type, status, frame, a text passage with the search term and the review state. Continue with incuzio_get_item (id and board_id from the match). A text search also lists matching pages from notebooks (continue with incuzio_read_page). Give at least one of text, roles or state.
 
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
@@ -282,7 +291,7 @@ The project map as Markdown for the file PROJECT_MAP.md in the repo: the briefin
 
 **Team overview** · nur lesen
 
-Overview of the team: members with username and roles, all boards with ID, sprints with progress and the number of tasks per status. Call it before you assign tasks to someone, name a sprint or work on another board – that way you know the right usernames and IDs.
+Overview of the team: members with username and roles, all boards with ID (notebooks – boards made of pages – with kind “notebook”), sprints with progress and the number of tasks per status. Call it before you assign tasks to someone, name a sprint or work on another board – that way you know the right usernames and IDs.
 
 Keine Parameter.
 
@@ -676,13 +685,15 @@ Puts everything from one deletion back on the board – in the same place, with 
 
 **Create a board**
 
-Creates a new, empty board in the team – for an architecture, a user flow or a new topic, for example. It appears for everyone in the team right away. The response contains the `id` that all other tools need as `board_id`. Check with incuzio_get_overview first whether a suitable board already exists.
+Creates a new board in the team: an empty canvas – for an architecture, a user flow or a new topic, for example – or a notebook of pages (kind notebook) for ideas, brainstorming and meeting notes. It appears for everyone in the team right away. The response contains the `id` that all other tools need as `board_id`. Check with incuzio_get_overview first whether a suitable board already exists.
 
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `name` | string | ja |  | Name of the board (at most 60 characters). |
 | `description` | string |  |  | Short description (at most 200 characters). |
 | `color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` | Color of the board card (default yellow). |
+| `kind` | string |  | `canvas`, `notebook` | canvas (default): a free canvas for items. notebook: pages with formatted text – write there with incuzio_create_pages and incuzio_update_page. |
+| `template` | string |  | `blank`, `ideas`, `meetings` | Only for notebooks, the first pages: blank (one empty page, default), ideas (collect, rate, next steps), meetings (an overview with a first meeting page). |
 
 ### incuzio_update_board
 
@@ -788,6 +799,91 @@ Deletes saved reports for good (up to 20 ids). Downloaded files are not affected
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `ids` | Liste von string | ja |  | IDs of the reports (from incuzio_list_reports). |
+
+### incuzio_list_pages
+
+**List the pages of a notebook** · nur lesen
+
+Lists the pages of a notebook. A notebook is a board of kind notebook: instead of a canvas it consists of pages with formatted text – ideas, brainstorming, meeting notes. One line per page with ID, title, version and who changed it last; subpages are indented below their page. Without `board_id` (outside a notebook): all notebooks of the team with their pages. Read a page with incuzio_read_page, find text with incuzio_search_pages.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `board_id` | string |  |  | ID of the notebook. Without it: the open notebook in the chat, otherwise all notebooks. |
+
+### incuzio_read_page
+
+**Read a page** · nur lesen
+
+Reads a page of a notebook: title, the text as Markdown, version, who changed it last (and whether that was an AI), its place in the notebook, subpages, linked tasks and what links to it. Always read a page before you change it, and send the version you read as if_version to incuzio_update_page.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `id` | string | ja |  | ID of the page (from incuzio_list_pages or incuzio_search_pages). |
+
+### incuzio_search_pages
+
+**Search the notebooks** · nur lesen
+
+Searches the titles and texts of all pages in the team's notebooks (or one notebook with board_id). Every word must appear; title matches come first. Per match: page ID, title, notebook, where it sits and a text passage. Continue with incuzio_read_page. incuzio_search_items searches the items on canvas boards.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `query` | string | ja |  | Search words (case-insensitive). |
+| `board_id` | string |  |  | Only search this notebook. |
+| `limit` | integer |  |  | At most this many matches (default 30, maximum 100). |
+
+### incuzio_create_pages
+
+**Write new pages in a notebook**
+
+Creates pages in a notebook (at most 20 per call, all or nothing) – for ideas, brainstorming, meeting notes, summaries. Each page has a title and a text as Markdown. New pages go to the end; `after` places one after a sibling, `parent` or `parent_index` makes it a subpage (at most 3 levels). Everyone who has the notebook open sees the pages right away.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `board_id` | string | ja |  | ID of the board (from incuzio_get_overview). |
+| `pages` | Liste von Objekten | ja |  | The pages in order (1 to 20). |
+| `pages[].title` | string |  |  | Title (at most 200 characters). |
+| `pages[].body` | string |  |  | The text. Markdown: # ## ### headings, **bold**, *italic*, ~~strike~~, `code`, - lists, 1. numbered lists, - [ ] and - [x] checklists, > quotes, ``` code blocks, --- lines, tables (a header row, a separator row like \| --- \| :---: \| ---: \|, then one line per row: \| a \| b \| c \|; write \\| for a \| inside a cell; no line breaks in cells), [text](https://…) links, [[Page title]] links to a page of the same notebook. Link a board item or another page with its app link (/t/<team>/b/<board>?item=<id> or ?page=<id>). |
+| `pages[].parent` | string |  |  | ID of an existing page – the new page becomes its subpage. |
+| `pages[].parent_index` | integer |  |  | Instead of parent: position (from 0) of a page earlier in this list – for a page with subpages in one call. |
+| `pages[].after` | string |  |  | ID of a sibling page to place this one right after. Without it: at the end. |
+
+### incuzio_update_page
+
+**Change a page**
+
+Changes a page: `title`, the whole text (`body`) or adds to it (`append` at the end, `prepend` at the top – e.g. new notes without rewriting the rest). `parent` and `after` move it (with its subpages). Send the version from incuzio_read_page as `if_version`: if someone changed the page in the meantime, nothing is saved and you get the current version. Earlier versions are kept – people can restore them in the app.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `id` | string | ja |  | ID of the page (from incuzio_list_pages or incuzio_search_pages). |
+| `title` | string |  |  | New title (at most 200 characters). |
+| `body` | string |  |  | The whole new text – replaces the old one. Markdown: # ## ### headings, **bold**, *italic*, ~~strike~~, `code`, - lists, 1. numbered lists, - [ ] and - [x] checklists, > quotes, ``` code blocks, --- lines, tables (a header row, a separator row like \| --- \| :---: \| ---: \|, then one line per row: \| a \| b \| c \|; write \\| for a \| inside a cell; no line breaks in cells), [text](https://…) links, [[Page title]] links to a page of the same notebook. Link a board item or another page with its app link (/t/<team>/b/<board>?item=<id> or ?page=<id>). |
+| `append` | string |  |  | Markdown added at the end (not together with body). Table rows (\| a \| b \|) right after a table at the end of the page become new rows of that table. |
+| `prepend` | string |  |  | Markdown added at the top (not together with body). |
+| `if_version` | integer |  |  | The version you read (incuzio_read_page). If the page has a newer one, nothing is saved. |
+| `parent` | string |  |  | Move it under this page (ID); an empty text moves it to the top level. |
+| `after` | string |  |  | Move it right after this sibling page (ID); “first” puts it first. |
+
+### incuzio_delete_pages
+
+**Delete pages** · braucht Lösch-Erlaubnis
+
+Moves pages with their subpages to the trash of their notebook (up to 50 ids). They can be restored for 30 days (incuzio_restore_page).
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `ids` | Liste von string | ja |  | IDs of the pages. |
+
+### incuzio_restore_page
+
+**Restore a deleted page**
+
+Brings a deleted page back from the trash, with the subpages deleted together with it. If its parent page is gone, it comes back at the top level.
+
+| Parameter | Typ | Pflicht | Werte | Beschreibung |
+|---|---|---|---|---|
+| `id` | string | ja |  | ID of the deleted page. |
 
 ### incuzio_create_tasks
 

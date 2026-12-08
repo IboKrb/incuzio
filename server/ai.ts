@@ -17,6 +17,7 @@ import { integrationsOf } from './extra.ts';
 import { broadcastBoard } from './ws.ts';
 import { addUsage, isModel, setTeamKey, setTeamModel, teamAi } from './ai-config.ts';
 import { runTool, TOOL_DEFS, toolLabel } from './ai-tools.ts';
+import { pageRow } from './pages.ts';
 import type { ToolCtx, ToolOut } from './ai-tools.ts';
 import { fmtDate, tr } from './i18n.ts';
 import type { AiChat, AiChatInfo, AiModel, AiStatus, AiToolCall, AiTurn } from '../shared/types.ts';
@@ -41,6 +42,7 @@ const SYSTEM_PROMPT = `You are Claude, working inside Incuzio, a team's planning
 - Next to them is the team's task board (backlog, todo, doing, review, done) with sprints, assignees, priority, label and due date.
 - Besides the board, the task area has a calendar and a timeline: tasks with a due date, sprints and events (milestones like "game release", appointments with a time span). list_timeline reads them, save_events adds events.
 - For database designs there are tables (ER model) with columns, primary and foreign keys; create_er_model draws a whole model, also from CREATE TABLE SQL.
+- Besides canvases there are notebooks: boards made of pages with formatted text instead of items – for ideas, brainstorming and meeting notes. When the chat sits next to a notebook, the <context> block says so and names the open page ("this page" means it). list_pages, read_page and search_pages read pages; create_pages and update_page write them in Markdown (append adds to the end without rewriting the rest; tables are Markdown tables – appended rows extend a table at the end of the page). Canvas tools don't work in a notebook.
 - The team has a structure – a fixed vocabulary of item kinds (e.g. module, interface, decision) with fields, connection kinds (e.g. "calls") and states. get_structure shows it. Use it to classify project knowledge (role, props, state when creating and changing; relation for connections); loose notes without a kind are still allowed.
 - Items say who changed them last and whether a human has verified them (verified; verification_outdated means the check was long ago). What you write counts as unverified until a human checks it. When you change other people's content, send the version you read as if_version.
 - With your tools you read and edit both. Everything you create or change is visible to everyone right away; the activity log lists it under your name and the name of the person you did it for.
@@ -547,6 +549,13 @@ function localTime(tz: unknown, lang?: string | null): string {
   }
 }
 
+/** Die Seite, die die Person im Notizbuch gerade offen hat – für den <context>-Block. */
+function describePage(board: { id: string; team_id: string }, pageId: unknown): string {
+  const page = pageRow(board.team_id, pageId);
+  if (!page || page.board_id !== board.id) return 'none';
+  return `“${page.title || 'Untitled'}” (id ${page.id}, version ${page.version})`;
+}
+
 /** Name der Sprache für Claude: „German (de)“ */
 function languageName(lang: string): string {
   try {
@@ -595,8 +604,9 @@ api.post('/boards/:boardId/ai/messages', auth, (req, res) => {
     `Language: ${languageName(req.lang)}`,
     `Time: ${localTime(req.body?.tz, req.lang)}`,
     `Team: “${team.name}”`,
-    `Board: “${board.name}” (id ${board.id})`,
-    `Selected: ${describeSelection(board.id, req.body?.selection)}`,
+    ...(board.kind === 'notebook'
+      ? [`Notebook: “${board.name}” (id ${board.id})`, `Open page: ${describePage(board, req.body?.page)}`]
+      : [`Board: “${board.name}” (id ${board.id})`, `Selected: ${describeSelection(board.id, req.body?.selection)}`]),
     '</context>',
   ].join('\n');
   const runId = nanoid(10);

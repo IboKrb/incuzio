@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { DragEvent, FormEvent, ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { CalendarDays, ChartColumn, ChartGantt, Check, Copy, Diamond, Download, Ellipsis, ExternalLink, FileText, Film, Flag, Frame, Gauge, GitBranch, Globe, Image as ImageIcon, Link2, ListChecks, MoveUpRight, Paperclip, Pencil, Play, Plus, RefreshCw, Rocket, Shapes, SquareKanban, StickyNote, Table2, Target, Trash2, Type, Unlink } from 'lucide-react';
+import { CalendarDays, ChartColumn, ChartGantt, Check, Copy, Diamond, Download, Ellipsis, ExternalLink, FileText, Film, Flag, Frame, Gauge, GitBranch, Globe, Image as ImageIcon, Link2, ListChecks, MoveUpRight, NotebookText, Paperclip, Pencil, Play, Plus, RefreshCw, Rocket, Shapes, SquareKanban, StickyNote, Table2, Target, Trash2, Type, Unlink } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import type { Board, GithubBranch, GithubStatus, ItemType, Member, Priority, Sprint, Task, TaskRef, TaskStatus, TeamEvent } from '../../shared/types.ts';
 import { branchStateParts, CalendarView, EventModal, TimelineView } from './TaskViews.tsx';
@@ -88,8 +88,9 @@ function dropIndex(list: HTMLElement, clientY: number, dragId: string | null): n
 }
 
 // ───────── Referenzen vom Board ─────────
-/** Symbol je Element-Art; die Beschriftung steht unter tasks:refType.<art> */
-const REF_ICON: Record<ItemType, LucideIcon> = {
+/** Symbol je Element-Art (und Seite eines Notizbuchs); die Beschriftung steht unter tasks:refType.<art> */
+type RefType = ItemType | 'page';
+const REF_ICON: Record<RefType, LucideIcon> = {
   note: StickyNote,
   text: Type,
   image: ImageIcon,
@@ -103,12 +104,13 @@ const REF_ICON: Record<ItemType, LucideIcon> = {
   frame: Frame,
   checklist: ListChecks,
   entity: Table2,
+  page: NotebookText,
 };
 /** Unbekannte Arten (neuere Server) wie eine Notiz behandeln */
-const refTypeOf = (type: ItemType): ItemType => (REF_ICON[type] ? type : 'note');
+const refTypeOf = (type: RefType): RefType => (REF_ICON[type] ? type : 'note');
 /** Adresse des Vorschaubilds einer Referenz – oder null, wenn es kein Bild ist. */
 const refImage = (ref: TaskRef): string | null => (ref.fileId ? fileUrl(ref.fileId) : safeUrl(ref.src));
-const refPath = (teamId: string, ref: TaskRef) => `/t/${teamId}/b/${ref.boardId}?item=${ref.itemId}`;
+const refPath = (teamId: string, ref: TaskRef) => `/t/${teamId}/b/${ref.boardId}?${ref.type === 'page' ? 'page' : 'item'}=${ref.itemId}`;
 
 function RefThumb({ taskRef }: { taskRef: TaskRef }) {
   const [broken, setBroken] = useState(false);

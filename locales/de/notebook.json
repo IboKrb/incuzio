@@ -1,0 +1,137 @@
+{
+  "kind": "Notizbuch",
+  "untitled": "Ohne Titel",
+  "someone": "jemand",
+  "ai": "KI",
+  "askClaude": "Mit Claude schreiben",
+  "loadFailed": "Das Notizbuch konnte nicht geladen werden.",
+  "saveFailed": "Die Seite konnte nicht gespeichert werden.",
+  "tooLong": "Die Seite ist zu lang (höchstens {{max}} Zeichen). Teil sie auf mehrere Seiten auf.",
+  "titlePlaceholder": "Seitentitel",
+  "editorLabel": "Text der Seite",
+  "editorPlaceholder": "Einfach losschreiben – oder # für eine Überschrift, - für eine Liste, [] für eine Checkliste …",
+  "linkHint": "[[Seitentitel]] verlinkt eine andere Seite. Strg/⌘ + Klick öffnet einen Link.",
+  "save": {
+    "saving": "Speichert …",
+    "dirty": "Noch nicht gespeichert",
+    "saved": "Gespeichert",
+    "error": "Nicht gespeichert"
+  },
+  "meta": {
+    "changed": "Geändert von {{name}} {{ago}}",
+    "created": "Angelegt {{ago}}"
+  },
+  "conflict": {
+    "text": "{{name}} hat diese Seite geändert, während du geschrieben hast. Behältst du deine Fassung, bleibt die andere unter „Frühere Fassungen“ erhalten.",
+    "textAnon": "Jemand hat diese Seite geändert, während du geschrieben hast. Behältst du deine Fassung, bleibt die andere unter „Frühere Fassungen“ erhalten.",
+    "theirs": "Meine verwerfen",
+    "mine": "Meine behalten"
+  },
+  "tree": {
+    "label": "Seiten",
+    "empty": "Noch keine Seiten.",
+    "newPage": "Neue Seite",
+    "moreNew": "Weitere Seitenarten",
+    "blank": "Leere Seite",
+    "meeting": "Besprechungsnotiz",
+    "table": "Tabelle",
+    "options": "Optionen der Seite",
+    "toggle": "Unterseiten zeigen oder verbergen",
+    "addSub": "Unterseite anlegen",
+    "up": "Nach oben",
+    "down": "Nach unten",
+    "indent": "Zur Unterseite machen",
+    "outdent": "Eine Ebene höher",
+    "aiChanged": "Zuletzt geändert von {{name}} (KI)"
+  },
+  "search": {
+    "placeholder": "Seiten durchsuchen",
+    "none": "Keine Seite gefunden."
+  },
+  "toolbar": {
+    "label": "Formatierung",
+    "h1": "Überschrift 1",
+    "h2": "Überschrift 2",
+    "h3": "Überschrift 3",
+    "paragraph": "Normaler Text",
+    "bold": "Fett",
+    "italic": "Kursiv",
+    "strike": "Durchgestrichen",
+    "code": "Code",
+    "bullets": "Aufzählung",
+    "numbers": "Nummerierte Liste",
+    "checklist": "Checkliste",
+    "quote": "Zitat",
+    "codeBlock": "Codeblock",
+    "line": "Trennlinie",
+    "table": "Tabelle einfügen",
+    "link": "Link",
+    "unlink": "Link entfernen",
+    "task": "Aufgabe aus der Markierung"
+  },
+  "table": {
+    "label": "Tabelle",
+    "column": "Spalte {{n}}",
+    "rowAbove": "Zeile darüber einfügen",
+    "rowBelow": "Zeile darunter einfügen",
+    "colLeft": "Spalte links einfügen",
+    "colRight": "Spalte rechts einfügen",
+    "deleteRow": "Zeile löschen",
+    "deleteCol": "Spalte löschen",
+    "deleteTable": "Tabelle löschen",
+    "hint": "Tab springt zur nächsten Zelle, Enter in die Zeile darunter – am Ende entsteht eine neue Zeile."
+  },
+  "link": {
+    "title": "Link einfügen",
+    "url": "Webadresse",
+    "insert": "Einfügen",
+    "page": "Oder eine Seite dieses Notizbuchs verlinken",
+    "pageSearch": "Seiten suchen"
+  },
+  "tasks": {
+    "title": "Aufgaben",
+    "empty": "Keine verknüpften Aufgaben.",
+    "link": "Aufgabe verknüpfen",
+    "linked": "Aufgabe verknüpft",
+    "unlink": "Verknüpfung lösen",
+    "modalTitle": "Aufgabe verknüpfen",
+    "newTask": "Neue Aufgabe",
+    "newPlaceholder": "Was ist zu tun?",
+    "create": "Anlegen",
+    "existing": "Oder eine bestehende Aufgabe verknüpfen",
+    "search": "Aufgaben suchen",
+    "none": "Keine passende Aufgabe."
+  },
+  "backlinks": {
+    "title": "Verlinkt von",
+    "empty": "Hierher verlinkt noch keine Seite und kein Element."
+  },
+  "versions": {
+    "title": "Frühere Fassungen",
+    "intro": "Bevor jemand anderes die Seite ändert, bleibt der alte Stand hier erhalten – beim eigenen Schreiben höchstens alle 15 Minuten. Wähl eine Fassung, um sie anzusehen, und hol sie bei Bedarf zurück.",
+    "empty": "Noch keine früheren Fassungen.",
+    "restore": "Diese Fassung wiederherstellen",
+    "restored": "Fassung wiederhergestellt"
+  },
+  "trash": {
+    "title": "Papierkorb",
+    "intro": "Gelöschte Seiten bleiben {{days}} Tage hier und lassen sich zurückholen.",
+    "empty": "Der Papierkorb ist leer.",
+    "restore": "Zurückholen",
+    "restored": "Seite zurückgeholt",
+    "by": "Gelöscht von {{name}} {{ago}}",
+    "children_one": "mit {{count}} Unterseite",
+    "children_other": "mit {{count}} Unterseiten"
+  },
+  "delete": {
+    "title": "„{{name}}“ löschen?",
+    "text": "Die Seite kommt in den Papierkorb und lässt sich dort {{days}} Tage lang zurückholen.",
+    "textKids": "Die Seite und ihre Unterseiten kommen in den Papierkorb und lassen sich dort {{days}} Tage lang zurückholen.",
+    "confirm": "Seite löschen",
+    "done": "Seite liegt im Papierkorb"
+  },
+  "start": {
+    "title": "Dieses Notizbuch ist noch leer",
+    "text": "Fang mit einer leeren Seite oder einer Besprechungsnotiz an – Claude kann hier auch schreiben."
+  }
+}

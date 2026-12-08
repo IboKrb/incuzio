@@ -307,5 +307,30 @@
     "tooBig": "Dieser Bericht wäre zu groß zum Speichern.",
     "rateLimit": "Zu viele Berichte in kurzer Zeit – warte einen Moment.",
     "deleteNotAllowed": "Nur wer den Bericht erstellt hat oder ein Admin kann ihn löschen."
+  },
+  "page": {
+    "notFound": "Diese Seite gibt es nicht.",
+    "notNotebook": "Dieser Bereich ist kein Notizbuch.",
+    "notCanvas": "Das ist ein Notizbuch – es hat Seiten, keine Elemente.",
+    "titleTooLong": "Der Titel darf höchstens {{max}} Zeichen lang sein.",
+    "bodyTooLong": "Eine Seite darf höchstens {{max}} Zeichen lang sein.",
+    "parentUnknown": "Die Seite „{{id}}“ gibt es in diesem Notizbuch nicht.",
+    "parentLoop": "Eine Seite kann nicht unter sich selbst oder eine ihrer Unterseiten wandern.",
+    "tooDeep": "Seiten lassen sich höchstens {{max}} Ebenen tief schachteln.",
+    "limit": "Ein Notizbuch kann höchstens {{max}} Seiten haben.",
+    "afterUnknown": "Die Seite „{{id}}“, hinter die sie soll, gibt es in diesem Notizbuch nicht.",
+    "afterOtherParent": "Die Seite, hinter die sie soll, muss auf derselben Ebene liegen.",
+    "nothingToChange": "Nichts zu ändern: Gib einen Titel, einen Text oder den neuen Platz der Seite an.",
+    "bodyAndAppend": "Gib entweder den ganzen Text oder Text zum Anhängen an, nicht beides.",
+    "notInTrash": "Diese Seite liegt nicht im Papierkorb.",
+    "versionUnknown": "Diese frühere Fassung gibt es nicht.",
+    "nothingToCreate": "Keine Seiten angegeben.",
+    "tooMany": "Höchstens {{max}} Seiten auf einmal.",
+    "parentIndex": "Seite {{index}}: parent_index muss auf eine Seite weiter vorn in der Liste zeigen.",
+    "pagesOrOne": "Schick entweder eine Seite oder eine Liste unter „pages“, nicht beides.",
+    "queryMissing": "Wonach soll gesucht werden? Gib q an.",
+    "rateLimit": "Zu viele neue Seiten auf einmal. Warte einen Moment.",
+    "conflict": "{{name}} hat diese Seite inzwischen geändert – nichts wurde gespeichert.",
+    "conflictAnon": "Jemand hat diese Seite inzwischen geändert – nichts wurde gespeichert."
   }
 }

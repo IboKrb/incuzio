@@ -17,7 +17,8 @@ import { checkEvent, getEvent, insertEvent, listEvents, removeEvent, saveEvent }
 import { unfurl } from './unfurl.ts';
 import { legalLinks } from './legal.ts';
 import { INTERNAL } from './api-catalog.ts';
-import { BOARD_TEMPLATES, PRIORITIES, PROJECT_DESCRIPTION_MAX, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
+import { BOARD_KINDS, BOARD_TEMPLATES, NOTEBOOK_TEMPLATES, PRIORITIES, PROJECT_DESCRIPTION_MAX, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
+import { notebookCards, seedNotebook } from './pages.ts';
 import { effortOf, trackStatus, validEffort } from './task-history.ts';
 import { onSprintStatus } from './sprint-snapshots.ts';
 import { getStructure, saveStructure, StructureConflict, structureUsage } from './structure.ts';
@@ -371,10 +372,13 @@ function boardsOf(teamId: string): Board[] {
      FROM boards b WHERE b.team_id = ? ORDER BY b.created_at`,
     teamId,
   );
+  const cards = notebookCards(teamId);
   return rows.map((r) => ({
     id: r.id, teamId: r.team_id, name: r.name, icon: r.icon, color: r.color, description: r.description,
     createdBy: r.created_by, createdAt: r.created_at, updatedAt: r.updated_at, itemCount: r.item_count,
-    preview: all<any>(
+    kind: r.kind === 'notebook' ? 'notebook' as const : 'canvas' as const,
+    ...(r.kind === 'notebook' ? { pageCount: cards.get(r.id)?.count ?? 0, pageTitles: cards.get(r.id)?.titles ?? [] } : {}),
+    preview: r.kind === 'notebook' ? [] : all<any>(
       `SELECT type, x, y, w, h, json_extract(data, '$.color') AS color
        FROM items WHERE board_id = ? ORDER BY (type = 'frame') DESC, z LIMIT 160`,
       r.id,
@@ -566,15 +570,22 @@ api.post('/teams/:teamId/boards', auth, (req, res) => {
   requireMember(teamId, res);
   const name = str(req.body?.name, 60);
   if (!name) fail(400, 'server-errors:board.nameRequired');
+  // Freie Fläche (wie bisher) oder Notizbuch mit Seiten – beide haben eigene Vorlagen
+  const kind = oneOf(req.body?.kind, BOARD_KINDS, 'canvas');
   const template: BoardTemplate = oneOf(req.body?.template, BOARD_TEMPLATES, 'blank');
+  const notebookTemplate = oneOf(req.body?.template, NOTEBOOK_TEMPLATES, 'blank');
   const id = nanoid(12);
   const now = Date.now();
   tx(() => {
     run(
-      'INSERT INTO boards (id, team_id, name, icon, color, description, created_by, created_at, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
-      id, teamId, name, str(req.body?.icon, 24, 'map') || 'map', oneOf(req.body?.color, HUES, 'yellow'),
-      str(req.body?.description, 200), me(res).id, now, now,
+      'INSERT INTO boards (id, team_id, name, icon, color, description, created_by, created_at, updated_at, kind) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+      id, teamId, name, str(req.body?.icon, 24, kind === 'notebook' ? 'notebook' : 'map') || 'map', oneOf(req.body?.color, HUES, 'yellow'),
+      str(req.body?.description, 200), me(res).id, now, now, kind,
     );
+    if (kind === 'notebook') {
+      seedNotebook({ id, team_id: teamId, name, kind }, notebookTemplate, { userId: me(res).id, actor: me(res).display_name, ai: false, lang: req.lang });
+      return;
+    }
     for (const it of templateItems(template, req.lang)) {
       run(
         'INSERT INTO items (board_id, id, type, x, y, w, h, z, data, created_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
@@ -583,7 +594,7 @@ api.post('/teams/:teamId/boards', auth, (req, res) => {
     }
   });
   notifyTeam(teamId, 'boards');
-  act(res, teamId, 'boards', 'board.created', t18('server-content:activity.boardCreated', { board: name }), { boardId: id, path: '/t/' + teamId + '/b/' + id, color: COLORS.info });
+  act(res, teamId, 'boards', 'board.created', t18(kind === 'notebook' ? 'server-content:activity.notebookCreated' : 'server-content:activity.boardCreated', { board: name }), { boardId: id, path: '/t/' + teamId + '/b/' + id, color: COLORS.info });
   res.json({ id });
 });
 
@@ -631,17 +642,23 @@ export const toTask = (r: any, refs: TaskRef[] = []): Task => ({
 /** Wer gerade in der App etwas tut – für den Aufgaben-Verlauf. */
 const whoIs = (res: Response) => ({ userId: me(res).id, actor: me(res).display_name || me(res).username });
 
-/** Board-Elemente, die als Referenz an Aufgaben hängen – gruppiert nach Aufgabe. */
+/** Board-Elemente und Notizbuch-Seiten, die als Referenz an Aufgaben hängen – gruppiert nach Aufgabe. */
 export function refsByTask(teamId: string, taskId?: string): Map<string, TaskRef[]> {
+  const where = 'WHERE t.team_id = ? ' + (taskId ? 'AND r.task_id = ? ' : '');
   const rows = all<any>(
-    "SELECT r.task_id, r.board_id, r.item_id, b.name AS board_name, i.type, " +
+    "SELECT r.task_id, r.board_id, r.item_id, r.created_at AS created_at, b.name AS board_name, i.type, " +
     "json_extract(i.data, '$.title') AS title, json_extract(i.data, '$.name') AS name, " +
     "json_extract(i.data, '$.text') AS text, json_extract(i.data, '$.fileId') AS file_id, " +
     "json_extract(i.data, '$.src') AS src " +
     'FROM task_refs r JOIN tasks t ON t.id = r.task_id JOIN boards b ON b.id = r.board_id ' +
-    'JOIN items i ON i.board_id = r.board_id AND i.id = r.item_id ' +
-    'WHERE t.team_id = ? ' + (taskId ? 'AND r.task_id = ? ' : '') + 'ORDER BY r.created_at',
-    ...(taskId ? [teamId, taskId] : [teamId]),
+    'JOIN items i ON i.board_id = r.board_id AND i.id = r.item_id ' + where +
+    // Seiten in Notizbüchern hängen genauso an Aufgaben (item_id = ID der Seite); Seiten im Papierkorb zählen nicht
+    "UNION ALL SELECT r.task_id, r.board_id, r.item_id, r.created_at AS created_at, b.name AS board_name, 'page' AS type, " +
+    "p.title AS title, NULL AS name, NULL AS text, NULL AS file_id, NULL AS src " +
+    'FROM task_refs r JOIN tasks t ON t.id = r.task_id JOIN boards b ON b.id = r.board_id ' +
+    'JOIN pages p ON p.board_id = r.board_id AND p.id = r.item_id AND p.deleted_at IS NULL ' + where +
+    'ORDER BY created_at',
+    ...(taskId ? [teamId, taskId, teamId, taskId] : [teamId, teamId]),
   );
   const map = new Map<string, TaskRef[]>();
   for (const r of rows) {

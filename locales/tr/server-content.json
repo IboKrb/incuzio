@@ -157,7 +157,18 @@
       "sprint": "Sprint raporu: {{name}}",
       "weekly": "Haftalık durum {{range}}",
       "project": "Proje durumu {{date}}"
-    }
+    },
+    "notebookCreated": "“{{board}}” not defterini oluşturdu",
+    "pageCreated": "“{{board}}” içinde “{{page}}” sayfasını oluşturdu",
+    "pagesCreated_one": "“{{board}}” içinde {{count}} sayfa oluşturdu",
+    "pagesCreated_other": "“{{board}}” içinde {{count}} sayfa oluşturdu",
+    "pageUpdated": "“{{board}}” içinde “{{page}}” sayfasını düzenledi",
+    "pageDeleted": "“{{board}}” içinde “{{page}}” sayfasını sildi",
+    "pageDeletedWith_one": "“{{board}}” içinde “{{page}}” sayfasını ve {{count}} alt sayfasını sildi",
+    "pageDeletedWith_other": "“{{board}}” içinde “{{page}}” sayfasını ve {{count}} alt sayfasını sildi",
+    "pageRestored": "“{{board}}” içinde “{{page}}” sayfasını geri yükledi",
+    "pageVersionRestored": "“{{board}}” içinde “{{page}}” sayfasının eski bir sürümünü geri getirdi",
+    "pageTaskLinked": "“{{task}}” görevini “{{page}}” sayfasına bağladı"
   },
   "review": {
     "noKind": "yok",
@@ -478,6 +489,23 @@
       "setGoal": "Sprint hedefini belirle",
       "assignTasks": "Görevleri dağıt",
       "checkResult": "Sonucu kontrol et"
+    },
+    "notebook": {
+      "blank": {
+        "first": "İlk sayfa"
+      },
+      "ideas": {
+        "collect": "Fikir topla",
+        "collectBody": "Önce topla, sonra sırala – her satıra bir fikir, hiçbir şey çok küçük değil.\n\n- \n- \n- ",
+        "rate": "Değerlendir",
+        "rateBody": "Hangi fikirler değer? Favorileri **kalın** yap ve nedenini not et.\n\n## İlk 3\n\n1. \n2. \n3. \n\n## Sonra\n\n- ",
+        "next": "Sonraki adımlar",
+        "nextBody": "Şimdi ne olacak, kim yapacak? Her adımı bir göreve dönüştür.\n\n- [ ] \n- [ ] "
+      },
+      "meetings": {
+        "overview": "Toplantılar",
+        "overviewBody": "Her toplantı için bir alt sayfa. Yeni toplantı sayfaları konular, kararlar ve görevler için hazır bir düzenle gelir.\n\n## Yaklaşanlar\n\n- "
+      }
     }
   },
   "reports": {
@@ -675,6 +703,24 @@
     },
     "file": {
       "ascii": "rapor"
+    }
+  },
+  "notebook": {
+    "untitled": "Başlıksız",
+    "meeting": {
+      "title": "Toplantı {{date}}",
+      "date": "Tarih",
+      "people": "Katılımcılar",
+      "topics": "Konular",
+      "decisions": "Kararlar",
+      "tasks": "Görevler"
+    },
+    "table": {
+      "title": "Tablo",
+      "item": "Kayıt",
+      "who": "Kim",
+      "due": "Ne zamana kadar",
+      "note": "Not"
     }
   }
 }

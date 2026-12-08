@@ -167,7 +167,17 @@
     "reportCreated": "“{{title}}” raporu oluşturuldu",
     "reportUpdated": "“{{title}}” raporu güncellendi",
     "reportsDeleted_one": "{{count}} rapor silindi",
-    "reportsDeleted_other": "{{count}} rapor silindi"
+    "reportsDeleted_other": "{{count}} rapor silindi",
+    "pagesListed_one": "{{count}} sayfa listelendi",
+    "pagesListed_other": "{{count}} sayfa listelendi",
+    "pageRead": "“{{title}}” sayfası okundu",
+    "pageCreated": "“{{title}}” sayfası oluşturuldu",
+    "pagesCreated_one": "{{count}} sayfa oluşturuldu",
+    "pagesCreated_other": "{{count}} sayfa oluşturuldu",
+    "pageUpdated": "“{{title}}” sayfası güncellendi",
+    "pagesDeleted_one": "{{count}} sayfa çöp kutusuna taşındı",
+    "pagesDeleted_other": "{{count}} sayfa çöp kutusuna taşındı",
+    "pageRestored": "“{{title}}” sayfası geri yüklendi"
   },
   "tools": {
     "getOverview": "Genel bakış alıyor",
@@ -211,7 +221,14 @@
     "getReport": "Bir raporu okuyor",
     "createReport": "Bir rapor oluşturuyor",
     "updateReport": "Bir raporu güncelliyor",
-    "deleteReports": "Raporları siliyor"
+    "deleteReports": "Raporları siliyor",
+    "listPages": "Bir not defterinin sayfalarını okuyor",
+    "readPage": "Bir sayfayı okuyor",
+    "createPages": "Sayfa yazıyor",
+    "updatePage": "Bir sayfayı değiştiriyor",
+    "searchPages": "Not defterlerinde arıyor",
+    "deletePages": "Sayfaları siliyor",
+    "restorePage": "Bir sayfayı geri yüklüyor"
   },
   "codeRefKind": {
     "codeCard": "Kod kartı",

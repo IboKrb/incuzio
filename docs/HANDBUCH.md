@@ -41,6 +41,7 @@ mit Parametern). Dieses Handbuch erklärt das Ganze; für einzelne Parameter dor
 29. [Wissensgraph](#29-wissensgraph)
 30. [Berichte](#30-berichte)
 31. [Mehrere Repos](#31-mehrere-repos)
+32. [Notizbücher](#32-notizbücher)
 
 Kurz gesucht: [Bewegung reduzieren](#bewegung-reduzieren) (Abschnitt 2) · [Repos auswählen](#repos-auswählen) ·
 [Kurzname und `api:pfad`](#kurzname-und-die-schreibweise-apipfad) · [Alle Repos auf einen Blick](#alle-repos-auf-einen-blick)
@@ -158,8 +159,10 @@ mehr als die Person selbst. Claude im Board-Chat kann keine Berichte löschen (A
 ## 3. Bereiche (Boards) und Vorlagen
 
 Unter **Bereiche** liegen die Boards des Teams als Karten mit Vorschau; darüber stehen der laufende Sprint und die
-eigenen offenen Aufgaben. *Neuer Bereich*: Name (bis 60 Zeichen), Kurzbeschreibung (bis 200), eine von 9 Farben, eines
-von 37 Symbolen und eine **Vorlage**:
+eigenen offenen Aufgaben. *Neuer Bereich*: zuerst die **Art** – **Freie Fläche** (die unendliche Fläche, um die es in
+den Abschnitten 4 bis 10 geht) oder **Notizbuch** (Seiten mit formatiertem Text, Abschnitt 32) –, dann Name (bis
+60 Zeichen), Kurzbeschreibung (bis 200), eine von 9 Farben, eines von 37 Symbolen und eine **Vorlage**. Die Art lässt
+sich später nicht mehr ändern. Vorlagen für freie Flächen:
 
 | Vorlage | Inhalt |
 |---|---|
@@ -170,6 +173,9 @@ von 37 Symbolen und eine **Vorlage**:
 | Moodboard | *Inspiration*, *Farben & Stil*, *Beispiele & Vorbilder*, *Eigene Entwürfe* |
 | Game Design (für Spiele) | *Vision & Pitch*, *Core Loop*, *Mechaniken*, *Story & Welt*, *Charaktere*, *Offene Fragen* |
 | Level Design (für Spiele) | *Level-Übersicht*, *Layout-Skizzen*, *Gegner & Encounter*, *Referenzen* |
+
+Notizbücher haben eigene Vorlagen (*Leer*, *Ideen*, *Besprechungen*, Abschnitt 32). Ihre Karte zeigt statt einer
+Vorschau die Zahl der Seiten und die ersten Titel.
 
 Über das Menü einer Bereichskarte: bearbeiten (Name, Beschreibung, Farbe, Symbol) und löschen – **endgültig**, samt
 allem Inhalt. Im Board benennt ein Klick auf den Namen oben links den Bereich um. Ein Link mit `?item=<Element-ID>`
@@ -601,14 +607,18 @@ erscheint live.
   Diagramme und ER-Modelle zeichnen, aufräumen (auch mit Farben), Gruppen bilden, Aufgaben anlegen/ändern und mit
   Elementen verknüpfen, Sprints anlegen, die Aktivität auswerten, Berichte erstellen und lesen und ein Fazit
   hineinschreiben („Erstelle den Sprint-Bericht und schreib ein Fazit“).
+- **Im Notizbuch** sitzt der Chat neben der Seite. Claude weiß, welche Seite offen ist („fass diese Seite zusammen“),
+  liest, durchsucht und schreibt Seiten (neue Seiten, Text anhängen oder ersetzen) und verknüpft Aufgaben mit Seiten
+  (Abschnitt 32).
 - **Claude kann nicht:** löschen (ein Missverständnis im Chat soll keine Arbeit vernichten – auch keine Berichte),
   kommentieren, Bereiche anlegen, Dateien hochladen oder von Web-Adressen holen, Videos und andere Dateien öffnen.
-- Werkzeuge im Chat (36): `get_briefing`, `search_items`, `get_overview`, `read_board`, `get_item`,
+- Werkzeuge im Chat (41): `get_briefing`, `search_items`, `get_overview`, `read_board`, `get_item`,
   `get_knowledge_graph`, `get_structure`, `view_image`, `create_items`, `update_items`, `move_items`,
   `arrange_items`, `create_diagram`, `tidy_board`, `group_items`, `create_er_model`, `list_tasks`, `create_tasks`,
   `update_tasks`, `save_sprint`, `list_timeline`, `save_events`, `get_activity`, `get_stats`, `mark_working`,
   `end_working`, `lookup_file`, `get_code_map`, `list_code`, `read_code`, `list_repos`, `update_repo`,
-  `list_reports`, `get_report`, `create_report`, `update_report`.
+  `list_reports`, `get_report`, `create_report`, `update_report`, `list_pages`, `read_page`, `search_pages`,
+  `create_pages`, `update_page`.
 - Grenzen: Nachrichten bis 8 000 Zeichen, 40 Nachrichten pro Person in 10 Minuten, höchstens 3 Antworten gleichzeitig
   pro Team, bis zu 24 Werkzeug-Schritte pro Antwort.
 - **Datenschutz:** Chat-Nachrichten und die Board-Inhalte, die Claude dafür liest, gehen an Anthropic.
@@ -734,6 +744,7 @@ ganze Projekt, kompakt genug, dass keine KI große Bereiche ganz lesen muss.
 | Kommentare | Elemente kommentieren |
 | Aufgaben | lesen (mit verknüpften Elementen), anlegen (mit Elementen verknüpft), ändern, **Elemente nachträglich verknüpfen/lösen** |
 | Sprints | anlegen, ändern, starten, abschließen |
+| Notizbücher | Notizbuch anlegen (`kind: notebook`), Seiten auflisten, lesen (auch als Markdown), durchsuchen, anlegen (mit Unterseiten in einem Zug), ändern oder ergänzen (`append`, `prepend`) mit Schutz vor dem Überschreiben fremder Änderungen (`if_version`), verschieben, löschen (nur mit Erlaubnis), zurückholen |
 | Berichte | Sprint-Bericht, Wochenstatus und Projektstand erstellen, frühere auflisten und lesen (Markdown oder Rohdaten als JSON, über REST auch als PDF), umbenennen, **Fazit schreiben**, löschen (nur mit Erlaubnis) |
 | Bereiche | anlegen, umbenennen |
 | Export | Bereich oder Auswahl als PNG, PDF, SVG, JSON |
@@ -782,6 +793,11 @@ an) und Board-Änderungen (von Haus aus aus). Gemeldet wird, was auch in der Akt
 | Wissensgraph: Esc | erst den Weg schließen, dann die Auswahl aufheben |
 | Neuer Bericht: Enter (im Titel oder in der Sprint-Auswahl) · Strg + Enter (im Fazit) | Bericht erstellen |
 | Bericht, Fazit bearbeiten: Strg + Enter · Esc | Fazit speichern · Bearbeiten abbrechen (die Änderung wird verworfen) |
+| Notizbuch: Strg + S · Strg + K | sofort speichern · Link einfügen |
+| Notizbuch: `#` `##` `###` · `-` `*` · `1.` · `[]` · `>` · ```` ``` ```` + Leertaste am Zeilenanfang | Überschrift 1–3 · Aufzählung · nummerierte Liste · Checkliste · Zitat · Codeblock |
+| Notizbuch: Tab · Umschalt + Tab (in einer Liste) | Punkt einrücken · ausrücken |
+| Notizbuch: Tab · Umschalt + Tab · Enter (in einer Tabelle) | nächste Zelle · vorige Zelle · Zelle darunter (in der letzten Zeile jeweils mit neuer Zeile) |
+| Notizbuch: Strg + Klick auf einen Link | Link öffnen (`[[Titel]]` einer fehlenden Seite legt sie an) |
 
 (Auf dem Mac jeweils Cmd statt Strg.)
 
@@ -813,6 +829,7 @@ an) und Board-Änderungen (von Haus aus aus). Gemeldet wird, was auch in der Akt
 | Repos im Projekt (GitHub) | `GITHUB_MAX_REPOS`, Standard 12; Kurzname 2–30 Zeichen (Kleinbuchstaben, Ziffern, `-`, `_`), Beschreibung 200 Zeichen; je Repo bis zu 8 frühere Namen gemerkt |
 | Code-Landkarten | gleichzeitig eingelesen werden `CODEMAP_BUILD_SLOTS` Karten (Standard 2), weitere warten; nach einem Push neu eingelesen nur, wenn jemand sie in den letzten 14 Tagen angesehen hat; Branch-Karten: 6 je Repo, 12 je Team |
 | Mehrere Repos | Suche „in allen Repos“: höchstens 8 Repos, je Art 12 Treffer pro Repo; Branch-Abgleich mit GitHub höchstens 4 Repos auf einmal, je Repo höchstens einmal pro Minute |
+| Notizbücher | 1 000 Seiten je Notizbuch, drei Ebenen; Titel 200 Zeichen, Text 100 000 Zeichen; 60 neue Seiten pro Minute und Person bzw. Schlüssel; über API/MCP höchstens 20 Seiten auf einmal anlegen und 50 löschen; Suche Standard 30, höchstens 100 Treffer; 50 frühere Fassungen je Seite; Papierkorb 30 Tage; KI-Werkzeuge geben höchstens 40 000 Zeichen auf einmal zurück |
 | Berichte | 500 pro Team; Titel 120 Zeichen, Fazit 4 000 Zeichen; 20 neue pro Minute und Person bzw. Schlüssel; Wochenstatus höchstens zwei Jahre zurück; im Bericht je Liste höchstens 300 Aufgaben, 100 Änderungen im Sprint, 12 Protokolleinträge, 30 Entscheidungen der Woche bzw. 15 offene, 5 Termine, 10 Ziele/Features; über die API höchstens 20 auf einmal löschen, Listen 1–100 Berichte je Abruf (Standard 30) |
 
 ---
@@ -921,6 +938,21 @@ Der **Wissensgraph** speichert nichts; er wird bei jedem Abruf aus Elementen und
 - REST: `GET/POST /api/v1/reports`, `GET/PATCH/DELETE /api/v1/reports/:id` (`?format=json|md|pdf` beim Lesen;
   Löschen nur mit Lösch-Erlaubnis). MCP: `incuzio_list_reports`, `incuzio_get_report`, `incuzio_create_report`,
   `incuzio_update_report`, `incuzio_delete_reports` (nur mit Lösch-Erlaubnis).
+
+### Notizbücher
+
+- **Art des Bereichs:** Spalte `kind` in `boards` – `canvas` (Standard, auch für alle älteren Bereiche) oder `notebook`.
+- **Seite:** Tabelle `pages` – `title`, `body` (der Text als Markdown), `parent_id` (übergeordnete Seite, leer = oberste
+  Ebene), `position` (Reihenfolge unter Geschwistern), `version` (wächst mit jeder Änderung von Titel oder Text; Grundlage
+  für `if_version`), `created_by`, `content_by`/`content_actor`/`content_ai` (wer zuletzt geschrieben hat und ob das eine
+  KI war). Gelöschte Seiten tragen `deleted_at`, `deleted_by` und `deleted_batch` (was in einem Zug gelöscht wurde,
+  kommt zusammen zurück) und verschwinden nach 30 Tagen endgültig.
+- **Frühere Fassungen:** Tabelle `page_versions` – Titel, Text, wer und wann; die letzten 50 je Seite.
+- **Aufgaben an Seiten** stehen in derselben Tabelle `task_refs` wie Aufgaben an Elementen (`item_id` = ID der Seite).
+- REST: `GET/POST /api/v1/boards/:boardId/pages`, `GET/PATCH/DELETE /api/v1/boards/:boardId/pages/:pageId`,
+  `POST /api/v1/boards/:boardId/pages/:pageId/restore`, `GET /api/v1/pages/search`. MCP: `incuzio_list_pages`,
+  `incuzio_read_page`, `incuzio_search_pages`, `incuzio_create_pages`, `incuzio_update_page`, `incuzio_delete_pages`
+  (nur mit Lösch-Erlaubnis), `incuzio_restore_page`.
 
 ---
 
@@ -2148,3 +2180,125 @@ Voraussetzung: Die GitHub App muss sich in anderen Konten installieren lassen (*
   anderen Repo aufruft, erkennt Incuzio nicht.
 - **Pushes vor dem Verbinden** oder aus der Zeit, in der ein Repo nicht zum Projekt gehörte, kennt Incuzio nicht
   (Wärmebild, „Code seit Prüfung geändert“).
+
+
+---
+
+## 32. Notizbücher
+
+Ein Notizbuch ist ein Bereich aus **Seiten** statt einer Fläche – ähnlich wie in OneNote: links die Liste der Seiten,
+rechts die offene Seite mit formatiertem Text. Gedacht für Ideen, Brainstorming, Besprechungsnotizen und alles, was
+man eher schreibt als zeichnet. Freie Flächen und Notizbücher stehen nebeneinander unter *Bereiche*.
+
+### Anlegen
+
+*Bereiche → Neuer Bereich*, Art **Notizbuch**, dann eine Vorlage:
+
+| Vorlage | Erste Seiten |
+|---|---|
+| Leer | eine leere *Erste Seite* |
+| Ideen | *Ideen sammeln*, *Bewerten* (mit Top 3 und *Später*), *Nächste Schritte* (mit Checkliste) |
+| Besprechungen | *Besprechungen* (Übersicht) mit einer Unterseite für die Besprechung von heute |
+
+Die ersten Seiten entstehen in der Sprache der Person, die das Notizbuch anlegt. Name, Farbe und Symbol funktionieren
+wie bei jedem Bereich; ein Klick auf den Namen oben links benennt das Notizbuch um. Die Art lässt sich später nicht
+ändern.
+
+### Die Seitenliste
+
+- **Neue Seite** (unten links) legt eine leere Seite an. Der Pfeil daneben bietet die **Besprechungsnotiz**: Titel mit
+  Datum, darunter *Datum*, *Teilnehmende* und die Abschnitte *Themen*, *Entscheidungen* und *Aufgaben* (als Checkliste).
+  Außerdem die **Tabelle**: eine Seite, die nur aus einer Liste als Tabelle besteht – Spalten *Eintrag*, *Wer*,
+  *Bis wann* und *Notiz*, drei leere Zeilen, der Titel *Tabelle* ist zum Überschreiben markiert.
+- Seiten lassen sich bis zu **drei Ebenen** tief schachteln (Seite, Unterseite, Unter-Unterseite). Das Menü einer Seite
+  (⋯) bietet *Unterseite anlegen*, *Nach oben*, *Nach unten*, *Zur Unterseite machen*, *Eine Ebene höher* und *Löschen*.
+  Der kleine Pfeil vor einer Seite klappt ihre Unterseiten ein und aus; der Browser merkt sich das.
+- Hat zuletzt eine KI eine Seite geändert, steht ein kleiner Funke neben ihrem Titel.
+- **Suchen:** Das Feld über der Liste durchsucht Titel und Text aller Seiten des Notizbuchs. Jedes Wort muss vorkommen,
+  Treffer im Titel stehen vorn, darunter ein Ausschnitt aus dem Text.
+- **Papierkorb** (unten links, mit Zahl): Gelöschte Seiten bleiben samt ihrer Unterseiten 30 Tage dort und lassen sich
+  zurückholen. Gibt es die übergeordnete Seite nicht mehr, kommt die Seite auf die oberste Ebene.
+- Der Link zu einer Seite ist die Adresse des Notizbuchs mit `?page=<Seiten-ID>`. So verlinken Aufgaben, die Aktivität
+  und andere Seiten. Ohne Angabe öffnet das Notizbuch die zuletzt offene Seite.
+
+### Schreiben
+
+- Oben steht der Titel, darunter der Text. Gespeichert wird von selbst knapp eine Sekunde nach dem Tippen (oben rechts:
+  *Speichert …*, *Gespeichert*). `Strg + S` speichert sofort, beim Wechseln der Seite und beim Schließen wird ebenfalls
+  gespeichert. Unter dem Titel steht, wer die Seite zuletzt geändert hat und wann.
+- **Werkzeugleiste:** Überschrift 1–3, normaler Text, fett, kursiv, durchgestrichen, Code, Aufzählung, nummerierte
+  Liste, Checkliste, Zitat, Codeblock, Trennlinie, Tabelle, Link, *Aufgabe aus der Markierung* und *Frühere Fassungen*.
+  Sie bleibt beim Scrollen oben stehen.
+- **Tabellen:** Der Knopf *Tabelle einfügen* setzt unter die Zeile mit dem Cursor eine Tabelle mit drei Spalten, einer
+  Kopfzeile (*Spalte 1* bis *Spalte 3*, schon markiert – einfach den Namen tippen) und zwei leeren Zeilen. In die
+  Zellen schreibt man direkt. `Tab` springt zur nächsten Zelle, `Umschalt + Tab` zurück, `Enter` in die Zelle darunter;
+  in der letzten Zeile entsteht dabei eine neue. Steht der Cursor in einer Tabelle, erscheint unter der Werkzeugleiste
+  die **Tabellenleiste**: Zeile darüber oder darunter einfügen, Spalte links oder rechts einfügen, *Zeile löschen*,
+  *Spalte löschen* und *Tabelle löschen*. Die Kopfzeile bleibt immer oben; wer die letzte Spalte löscht, löscht die
+  Tabelle. Eine Zelle hält eine Zeile Text mit Fett, Kursiv, Code und Links; breite Tabellen lassen sich waagerecht
+  scrollen. Die Suche findet auch, was in Zellen steht.
+- **Schreiben wie in Markdown:** Am Anfang einer Zeile werden `#`, `##`, `###` und eine Leertaste zur Überschrift,
+  `-` oder `*` zur Aufzählung, `1.` zur nummerierten Liste, `[]` zur Checkliste, `>` zum Zitat und ```` ``` ```` zum
+  Codeblock. `Tab` und `Umschalt + Tab` rücken Listenpunkte ein und aus. Ein Klick auf das Kästchen hakt einen Punkt
+  ab; ein neuer Punkt nach Enter ist nie schon abgehakt.
+- **Links:** `Strg + K` öffnet den Dialog für eine Webadresse oder eine Seite dieses Notizbuchs. `[[Seitentitel]]`
+  verlinkt eine Seite über ihren Titel; gibt es sie noch nicht, ist der Link gestrichelt. Links öffnen mit
+  `Strg + Klick` (Mac: `Cmd + Klick`); bei einer fehlenden Seite legt das die Seite an.
+- **Einfügen:** Text aus anderen Programmen behält Überschriften, Listen, Tabellen (etwa aus Excel oder von
+  Webseiten), Fett, Kursiv, Code und Links; alles andere wird schlichter Text. In eine Zelle kommt nur Text, in einer
+  Zeile.
+- Gespeichert wird der Text als **Markdown**, Tabellen als Markdown-Tabellen (`| Was | Wer |`). Genau so lesen und
+  schreiben ihn auch KIs; Bilder gibt es in Seiten bisher nicht.
+
+### Unter der Seite: Aufgaben und Verweise
+
+- **Aufgaben:** *Aufgabe verknüpfen* legt eine neue Aufgabe an oder verknüpft eine bestehende. Ist Text markiert, macht
+  *Aufgabe aus der Markierung* (Werkzeugleiste) daraus direkt eine Aufgabe. Im Aufgaben-Board steht die Seite dann als
+  Verweis an der Aufgabe; ein Klick öffnet sie.
+- **Verlinkt von:** Seiten (per Link oder `[[Titel]]`) und Board-Elemente (Link in ihren Details), die auf diese Seite
+  zeigen.
+
+### Gemeinsam schreiben
+
+- Wer das Notizbuch offen hat, sieht oben die anderen. Neue, umbenannte und verschobene Seiten erscheinen bei allen
+  sofort; ändert jemand die Seite, die du gerade offen hast, aber nicht bearbeitest, lädt sie sich neu.
+- **Zwei schreiben gleichzeitig an derselben Seite:** Hat jemand die Seite gespeichert, während du geschrieben hast,
+  wird nichts überschrieben. Oben erscheint ein Hinweis mit zwei Knöpfen: *Meine verwerfen* übernimmt die andere
+  Fassung, *Meine behalten* speichert deine – die andere bleibt dann unter *Frühere Fassungen* erhalten.
+- **Frühere Fassungen:** Bevor jemand anderes eine Seite ändert, hält Incuzio den alten Stand fest; beim eigenen
+  Schreiben höchstens alle 15 Minuten. Die letzten 50 Fassungen je Seite bleiben. Jede lässt sich ansehen und
+  wiederherstellen; der Stand davor wird dabei selbst zur Fassung. So lässt sich auch eine Seite zurückholen, die eine
+  KI überschrieben hat.
+- Ohne Verbindung zum Server zeigt die Leiste oben *Offline*.
+- **Aktivität:** Anlegen, Löschen, Zurückholen und das Wiederherstellen einer Fassung stehen im Protokoll. Bearbeiten
+  steht dort höchstens einmal je 10 Minuten und Person, damit nicht jedes Speichern beim Tippen einen Eintrag ergibt.
+
+### Claude im Notizbuch
+
+- Der Knopf **Claude** oben rechts öffnet den Chat neben der Seite. Claude weiß, welche Seite offen ist („fass diese
+  Seite zusammen“), und schlägt zum Einstieg vor: zusammenfassen, Ideen ergänzen, offene Punkte zu Aufgaben machen,
+  die Seite aufräumen.
+- Claude schreibt direkt in die Seiten – neue Seiten, Text anhängen oder ersetzen – und alle sehen es sofort. Die Seite
+  zeigt dann „Geändert von Claude (Anna)“ mit dem Zeichen *KI*. Löschen kann Claude im Chat nicht; was er überschrieben
+  hat, holen *Frühere Fassungen* zurück.
+
+### Für KIs (MCP und REST)
+
+- **MCP:** `incuzio_list_pages` (Notizbücher mit ihrem Seitenbaum), `incuzio_read_page` (Text als Markdown mit Version,
+  Unterseiten, Aufgaben und Verweisen), `incuzio_search_pages`, `incuzio_create_pages` (bis 20 Seiten auf einmal;
+  Unterseiten im selben Aufruf mit `parent_index`), `incuzio_update_page` (`body` ersetzt den Text, `append` und
+  `prepend` ergänzen ihn; `parent` und `after` verschieben die Seite), `incuzio_delete_pages` (nur mit Lösch-Erlaubnis)
+  und `incuzio_restore_page`. Ein neues Notizbuch legt `incuzio_create_board` mit `kind: "notebook"` an.
+- **Tabellen** schreibt eine KI als Markdown-Tabelle in den Text. Steht eine Tabelle am Ende der Seite, hängt `append`
+  mit Tabellenzeilen (`| Saft | Jonas | 3 € |`) neue Zeilen an genau diese Tabelle; sonst schreibt die KI die Seite mit
+  `body` neu.
+- **Schutz beim Schreiben:** Die KI schickt die gelesene Version als `if_version` mit. Hat sich die Seite inzwischen
+  geändert, wird nichts gespeichert, und die Antwort nennt den aktuellen Stand.
+- **Aufgaben** verknüpft eine KI mit Seiten wie mit Elementen: die Seiten-ID in `item_ids` (`incuzio_create_tasks`)
+  oder `link_items` (`incuzio_update_tasks`).
+- **REST:** `GET/POST /api/v1/boards/:boardId/pages`, `GET/PATCH/DELETE /api/v1/boards/:boardId/pages/:pageId`
+  (`?format=md` liefert die Seite als Markdown; `ifVersion` beim Ändern, bei einem Konflikt antwortet der Server mit 409
+  und dem aktuellen Stand), `POST /api/v1/boards/:boardId/pages/:pageId/restore` und `GET /api/v1/pages/search?q=…`.
+- Werkzeuge für Elemente (`read_board`, `create_items` …) lehnen ein Notizbuch ab und verweisen auf die Seiten-Werkzeuge;
+  die Seiten-Werkzeuge lehnen eine freie Fläche ab.
+- Die Grenzen stehen in Abschnitt 16.

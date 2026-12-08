@@ -7,6 +7,7 @@ import './extra.ts';
 import './export/http.ts';
 import './task-export.ts';
 import './reports.ts';
+import './notebooks.ts';
 import './ai.ts';
 import { v1 } from './v1.ts';
 import { mcp } from './mcp.ts';

@@ -41,5 +41,16 @@
   "deleteFailed": "Silinemedi",
   "prompts": {
     "explainItem": "Seçili öğeyi koduna dayanarak açıkla ({{paths}}). Önce kod haritasına bak, yalnızca gerekli yerleri oku, sonra öğenin açıklamasına kısa bir açıklama yaz: Ne yapıyor? Neden böyle kurulmuş? Nerelerde tuzaklar var? En fazla altı cümle. Hiçbir şey uydurma – kodda kanıtlayamadığın her şeyi dışarıda bırak."
-  }
+  },
+  "notebookIdeas": {
+    "summarize": "Bu sayfayı birkaç cümleyle özetle.",
+    "brainstorm": "Bu konuda on fikir daha bul ve sayfaya ekle.",
+    "tasks": "Bu sayfadaki açık noktalardan görevler oluştur ve onları sayfaya bağla.",
+    "tidy": "Bu sayfayı düzenle: başlıklar, listeler, net cümleler – hiçbir şey kaybetmeden."
+  },
+  "notebookWelcome": {
+    "title": "Claude ile yaz",
+    "text": "Claude bu not defterini ve görevlerinizi okur, birlikte düşünür ve doğrudan sayfalara yazar: özetler, fikirler, toplantı notları, yeni sayfalar. Not defterindeki herkes bunu hemen görür."
+  },
+  "pageContext": "Claude açık sayfayı görüyor: “{{title}}”"
 }

@@ -60,7 +60,7 @@
   },
   "boards": {
     "title": "Panolar",
-    "intro": "Her pano sonsuz bir alan – referanslar, eskizler, notlar ve diğer her şey için.",
+    "intro": "Her pano referanslar, eskizler ve notlar için sonsuz bir alan – ya da biçimlendirilmiş metin sayfalarından oluşan bir not defteri.",
     "activeSprint": "Aktif sprint",
     "sprintDone": "{{done}}/{{total}} tamamlandı",
     "myTasks": "Görevlerin",
@@ -76,7 +76,9 @@
     "deleteTitle": "“{{name}}” silinsin mi?",
     "deleteText": "Pano ve üzerindeki her şey kalıcı olarak silinecek. Bu işlem geri alınamaz.",
     "deleteConfirm": "Panoyu sil",
-    "deleted": "Pano silindi"
+    "deleted": "Pano silindi",
+    "cardMetaNotebook_one": "{{count}} sayfa · {{ago}}",
+    "cardMetaNotebook_other": "{{count}} sayfa · {{ago}}"
   },
   "boardModal": {
     "editTitle": "Panoyu düzenle",
@@ -86,7 +88,12 @@
     "description": "Kısa açıklama",
     "icon": "Simge",
     "template": "Şablon",
-    "create": "Pano oluştur"
+    "create": "Pano oluştur",
+    "kind": "Tür",
+    "kindCanvas": "Serbest alan",
+    "kindCanvasHint": "Notları, diyagramları, görselleri ve dosyaları serbestçe yerleştir",
+    "kindNotebook": "Not defteri",
+    "kindNotebookHint": "Biçimlendirilmiş metin sayfaları – fikirler, beyin fırtınası ve toplantı notları için"
   },
   "templates": {
     "blank": {
@@ -224,5 +231,19 @@
     "regenerate": "Yeni bağlantı oluştur",
     "regenerated": "Yeni davet bağlantısı etkin",
     "leakHint": "Bağlantı yanlış ellere mi geçti? Yeni bir bağlantı eskisini geçersiz kılar."
+  },
+  "notebookTemplates": {
+    "blank": {
+      "name": "Boş",
+      "hint": "Tek boş sayfa"
+    },
+    "ideas": {
+      "name": "Fikirler",
+      "hint": "Topla, değerlendir, sonraki adımlar"
+    },
+    "meetings": {
+      "name": "Toplantılar",
+      "hint": "Genel bakış ve her toplantı için bir sayfa"
+    }
   }
 }

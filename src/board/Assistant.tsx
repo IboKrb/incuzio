@@ -2,7 +2,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUp, Check, KeyRound, LocateFixed, Plus, Sparkles, Square, Trash2, TriangleAlert, X } from 'lucide-react';
+import { ArrowUp, Check, FileText, KeyRound, LocateFixed, Plus, Sparkles, Square, Trash2, TriangleAlert, X } from 'lucide-react';
 import type { AiToolCall, AiTurn } from '../../shared/types.ts';
 import { Markdown } from '../lib/markdown.tsx';
 import { cx } from '../lib/util.ts';
@@ -17,6 +17,8 @@ import { usePresence } from '../lib/presence.ts';
 
 /** Vorschläge für die erste Frage – Schlüssel unter assistant:ideas.* */
 const IDEAS = ['summarize', 'structure', 'tasksFromNotes', 'nextStep'] as const;
+/** Im Notizbuch – Schlüssel unter assistant:notebookIdeas.* */
+const NOTEBOOK_IDEAS = ['summarize', 'brainstorm', 'tasks', 'tidy'] as const;
 
 function showItems(ids: string[]) {
   const st = useBoard.getState();
@@ -29,9 +31,10 @@ function showItems(ids: string[]) {
   fitView(alive);
 }
 
-function ToolRow({ tool, boardId }: { tool: AiToolCall; boardId: string }) {
+function ToolRow({ tool, boardId, notebook }: { tool: AiToolCall; boardId: string; notebook?: boolean }) {
   const { t } = useTranslation('assistant');
-  const here = tool.boardId === boardId && tool.items.length > 0;
+  // Im Notizbuch gibt es keine Elemente zum Hinspringen – geänderte Seiten erscheinen von selbst
+  const here = !notebook && tool.boardId === boardId && tool.items.length > 0;
   const text = tool.state === 'running' ? t('toolRunning', { label: tool.label }) : tool.summary || tool.label;
   const icon = tool.state === 'running' ? <span className="spinner" aria-hidden />
     : tool.state === 'ok' ? <Check size={13} strokeWidth={2.6} /> : <TriangleAlert size={13} />;
@@ -43,7 +46,7 @@ function ToolRow({ tool, boardId }: { tool: AiToolCall; boardId: string }) {
   );
 }
 
-function Turn({ turn, boardId, pending }: { turn: AiTurn; boardId: string; pending?: boolean }) {
+function Turn({ turn, boardId, pending, notebook }: { turn: AiTurn; boardId: string; pending?: boolean; notebook?: boolean }) {
   const { t } = useTranslation('assistant');
   const mine = turn.role === 'user';
   return (
@@ -56,7 +59,7 @@ function Turn({ turn, boardId, pending }: { turn: AiTurn; boardId: string; pendi
           {!pending && <span className="faint">{fmtAgo(turn.createdAt)}</span>}
         </div>
         {turn.parts.map((p, i) =>
-          p.type === 'tool' ? <ToolRow key={p.tool.id} tool={p.tool} boardId={boardId} />
+          p.type === 'tool' ? <ToolRow key={p.tool.id} tool={p.tool} boardId={boardId} notebook={notebook} />
             : mine ? <p key={i} className="ai-user-text">{p.text}</p> : <Markdown key={i} text={p.text} />,
         )}
         {pending && !turn.parts.some((p) => p.type === 'tool' && p.tool.state === 'running') && (
@@ -68,7 +71,8 @@ function Turn({ turn, boardId, pending }: { turn: AiTurn; boardId: string; pendi
   );
 }
 
-export function AssistantPanel({ teamId, boardId }: { teamId: string; boardId: string }) {
+/** notebook: Chat neben einem Notizbuch (andere Vorschläge, statt der Auswahl zählt die offene Seite – pageTitle). */
+export function AssistantPanel({ teamId, boardId, notebook, pageTitle }: { teamId: string; boardId: string; notebook?: boolean; pageTitle?: string | null }) {
   const open = useBoard((s) => s.assistant);
   useEffect(() => {
     if (open) void openAssistant(boardId);
@@ -76,10 +80,12 @@ export function AssistantPanel({ teamId, boardId }: { teamId: string; boardId: s
   // Beim Schließen kurz hinausgleiten (motion.css .leaving), dann aushängen
   const { mounted, leaving } = usePresence(open, 160);
   if (!mounted) return null;
-  return <Panel teamId={teamId} boardId={boardId} leaving={leaving} />;
+  return <Panel teamId={teamId} boardId={boardId} leaving={leaving} notebook={notebook} pageTitle={pageTitle} />;
 }
 
-function Panel({ teamId, boardId, leaving = false }: { teamId: string; boardId: string; leaving?: boolean }) {
+function Panel({ teamId, boardId, leaving = false, notebook = false, pageTitle = null }: {
+  teamId: string; boardId: string; leaving?: boolean; notebook?: boolean; pageTitle?: string | null;
+}) {
   const { t } = useTranslation(['assistant', 'common']);
   const me = useAuth((s) => s.me)!;
   const myRole = useTeam((s) => s.team?.myRole ?? 'member');
@@ -89,7 +95,7 @@ function Panel({ teamId, boardId, leaving = false }: { teamId: string; boardId: 
   const live = useAssistant((s) => s.live);
   const loading = useAssistant((s) => s.loading);
   const sending = useAssistant((s) => s.sending);
-  const selected = useBoard((s) => s.selection.length);
+  const selected = useBoard((s) => (notebook ? 0 : s.selection.length));
   const [text, setText] = useState('');
   const listRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -197,20 +203,25 @@ function Panel({ teamId, boardId, leaving = false }: { teamId: string; boardId: 
           </div>
         ) : turns.length === 0 && !live ? (
           <div className="ai-welcome">
-            <h3>{t('welcome.title')}</h3>
-            <p>{t('welcome.text')}</p>
+            <h3>{t(notebook ? 'notebookWelcome.title' : 'welcome.title')}</h3>
+            <p>{t(notebook ? 'notebookWelcome.text' : 'welcome.text')}</p>
             <div className="ai-ideas">
-              {IDEAS.map((id) => {
-                const idea = t(`ideas.${id}`);
-                return <button key={id} onClick={() => void submit(idea)} disabled={busy}>{idea}</button>;
-              })}
+              {notebook
+                ? NOTEBOOK_IDEAS.map((id) => {
+                  const idea = t(`notebookIdeas.${id}`);
+                  return <button key={id} onClick={() => void submit(idea)} disabled={busy}>{idea}</button>;
+                })
+                : IDEAS.map((id) => {
+                  const idea = t(`ideas.${id}`);
+                  return <button key={id} onClick={() => void submit(idea)} disabled={busy}>{idea}</button>;
+                })}
             </div>
           </div>
         ) : (
           <>
-            {turns.map((t) => <Turn key={t.id} turn={t} boardId={boardId} />)}
-            {live ? <Turn turn={live} boardId={boardId} pending />
-              : sending && <Turn turn={{ id: 'wait', role: 'assistant', userId: null, name: 'Claude', color: null, parts: [], createdAt: 0 }} boardId={boardId} pending />}
+            {turns.map((t) => <Turn key={t.id} turn={t} boardId={boardId} notebook={notebook} />)}
+            {live ? <Turn turn={live} boardId={boardId} pending notebook={notebook} />
+              : sending && <Turn turn={{ id: 'wait', role: 'assistant', userId: null, name: 'Claude', color: null, parts: [], createdAt: 0 }} boardId={boardId} pending notebook={notebook} />}
           </>
         )}
       </div>
@@ -226,6 +237,11 @@ function Panel({ teamId, boardId, leaving = false }: { teamId: string; boardId: 
           {selected > 0 && (
             <div className="ai-selection">
               <LocateFixed size={12} />{t('selectionContext', { count: selected })}
+            </div>
+          )}
+          {notebook && pageTitle != null && (
+            <div className="ai-selection">
+              <FileText size={12} />{t('pageContext', { title: pageTitle })}
             </div>
           )}
           <div className="ai-compose-row">

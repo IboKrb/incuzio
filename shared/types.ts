@@ -97,6 +97,11 @@ export interface Board {
   updatedAt: number;
   itemCount: number;
   preview: PreviewRect[];
+  /** Art des Bereichs: freie Fläche (canvas) oder Notizbuch mit Seiten (notebook) */
+  kind: BoardKind;
+  /** Nur bei Notizbüchern: Zahl der Seiten und die ersten Seitentitel (für die Karte) */
+  pageCount?: number;
+  pageTitles?: string[];
 }
 
 export const TASK_STATUSES = ['backlog', 'todo', 'doing', 'review', 'done'] as const;
@@ -207,6 +212,101 @@ export interface LinkPreview {
 export const BOARD_TEMPLATES = ['blank', 'project', 'brainstorm', 'moodboard', 'gdd', 'level', 'sprint'] as const;
 export type BoardTemplate = (typeof BOARD_TEMPLATES)[number];
 
+// ───────── Notizbücher: Bereiche aus Seiten statt einer freien Fläche ─────────
+
+/** canvas = freie Fläche mit Elementen (wie bisher), notebook = Notizbuch mit Seiten und Unterseiten */
+export const BOARD_KINDS = ['canvas', 'notebook'] as const;
+export type BoardKind = (typeof BOARD_KINDS)[number];
+/** Vorlagen für ein neues Notizbuch (Texte: server-content templates.notebook.*) */
+export const NOTEBOOK_TEMPLATES = ['blank', 'ideas', 'meetings'] as const;
+export type NotebookTemplate = (typeof NOTEBOOK_TEMPLATES)[number];
+/** Vorlagen für eine neue Seite in der App (leer oder Besprechung mit Datum) */
+export const PAGE_TEMPLATES = ['blank', 'meeting', 'table'] as const;
+export type PageTemplate = (typeof PAGE_TEMPLATES)[number];
+
+export const PAGE_LIMITS = {
+  /** Zeichen im Titel bzw. im Text (Markdown) einer Seite */
+  title: 200, body: 100_000,
+  /** Seiten je Notizbuch (ohne Papierkorb) */
+  perNotebook: 1000,
+  /** Ebenen: Seite, Unterseite, Unter-Unterseite */
+  depth: 3,
+  /** Seiten je Aufruf beim Anlegen (KI) und Treffer bei der Suche */
+  createPerCall: 20, searchHits: 30,
+  /** Tage im Papierkorb, gespeicherte Fassungen je Seite */
+  trashDays: 30, versions: 50,
+  /** Text, den Werkzeuge der KI höchstens auf einmal zurückgeben */
+  toolText: 40_000,
+} as const;
+
+/** Eine Seite in der Seitenliste – ohne Text. */
+export interface PageInfo {
+  id: string;
+  boardId: string;
+  parentId: string | null;
+  title: string;
+  position: number;
+  /** Stand für den Schutz beim gleichzeitigen Schreiben – wächst mit jeder Änderung von Titel oder Text */
+  version: number;
+  createdAt: number;
+  updatedAt: number;
+  /** Wer Titel oder Text zuletzt geändert hat (Name wie im Protokoll) */
+  changedBy: string | null;
+  /** Zuletzt von einer KI oder einem Skript geändert */
+  changedByAi: boolean;
+}
+
+/** Eine Seite mit Text (Markdown) und dem, was mit ihr verknüpft ist. */
+export interface PageDoc extends PageInfo {
+  body: string;
+  /** Aufgaben, die mit dieser Seite verknüpft sind */
+  tasks: { id: string; num: number | null; title: string; status: TaskStatus }[];
+  /** Seiten und Board-Elemente, die auf diese Seite zeigen */
+  backlinks: PageBacklink[];
+}
+
+export interface PageBacklink {
+  kind: 'page' | 'item';
+  boardId: string;
+  boardName: string;
+  id: string;
+  title: string;
+}
+
+/** Ein Treffer der Suche über Seiten */
+export interface PageHit {
+  id: string;
+  boardId: string;
+  boardName: string;
+  title: string;
+  /** Ausschnitt um den ersten Treffer im Text (ohne Markdown-Zeichen) */
+  snippet: string;
+  /** Pfad aus übergeordneten Seiten, z. B. „Besprechungen › Dezember“ */
+  path: string;
+}
+
+/** Eine gelöschte Seite im Papierkorb (mit ihren Unterseiten) */
+export interface PageTrashEntry {
+  id: string;
+  title: string;
+  /** Zahl der Unterseiten, die mit ihr gelöscht wurden */
+  children: number;
+  deletedAt: number;
+  deletedBy: string;
+  restoreUntil: number;
+}
+
+/** Eine frühere Fassung einer Seite */
+export interface PageVersion {
+  id: number;
+  title: string;
+  /** nur in der Einzelansicht */
+  body?: string;
+  actor: string | null;
+  ai: boolean;
+  at: number;
+}
+
 /** Vorschläge für Rollen im Team – frei erweiterbar */
 export const JOB_ROLE_SUGGESTIONS = [
   'Projektleitung', 'Planung', 'Programmierung', 'Design', 'UI/UX', 'Text & Inhalte', 'Marketing', 'Recherche', 'QA', 'Produktion',
@@ -219,8 +319,9 @@ export const JOB_ROLE_SUGGESTIONS = [
 export interface TaskRef {
   boardId: string;
   boardName: string;
+  /** ID des Elements – bei type 'page' die ID einer Seite im Notizbuch */
   itemId: string;
-  type: ItemType;
+  type: ItemType | 'page';
   title: string;
   fileId: string | null;
   src: string | null;

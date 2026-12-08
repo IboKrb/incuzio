@@ -41,5 +41,16 @@
   "deleteFailed": "Löschen fehlgeschlagen",
   "prompts": {
     "explainItem": "Erkläre das ausgewählte Element anhand seines Codes ({{paths}}). Schau zuerst in die Code-Landkarte, lies nur die nötigen Stellen und schreib dann eine kurze Erklärung in die Beschreibung des Elements: Was macht es? Warum ist es so gebaut? Wo sind die Stolperfallen? Höchstens sechs Sätze. Erfinde nichts – was du im Code nicht belegen kannst, lass weg."
-  }
+  },
+  "notebookIdeas": {
+    "summarize": "Fass diese Seite in ein paar Sätzen zusammen.",
+    "brainstorm": "Sammle zehn weitere Ideen zu diesem Thema und schreib sie auf die Seite.",
+    "tasks": "Mach aus den offenen Punkten dieser Seite Aufgaben und verknüpf sie mit der Seite.",
+    "tidy": "Räum diese Seite auf: Überschriften, Listen, klare Sätze – ohne etwas zu verlieren."
+  },
+  "notebookWelcome": {
+    "title": "Schreib mit Claude",
+    "text": "Claude liest dieses Notizbuch und eure Aufgaben, denkt mit und schreibt direkt in die Seiten: Zusammenfassungen, Ideen, Besprechungsnotizen, neue Seiten. Alle im Notizbuch sehen es sofort."
+  },
+  "pageContext": "Claude sieht die offene Seite „{{title}}“"
 }

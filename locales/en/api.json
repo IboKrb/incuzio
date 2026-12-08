@@ -167,7 +167,17 @@
     "reportCreated": "Created the report “{{title}}”",
     "reportUpdated": "Updated the report “{{title}}”",
     "reportsDeleted_one": "Deleted {{count}} report",
-    "reportsDeleted_other": "Deleted {{count}} reports"
+    "reportsDeleted_other": "Deleted {{count}} reports",
+    "pagesListed_one": "Listed {{count}} page",
+    "pagesListed_other": "Listed {{count}} pages",
+    "pageRead": "Read the page “{{title}}”",
+    "pageCreated": "Created the page “{{title}}”",
+    "pagesCreated_one": "Created {{count}} page",
+    "pagesCreated_other": "Created {{count}} pages",
+    "pageUpdated": "Updated the page “{{title}}”",
+    "pagesDeleted_one": "Moved {{count}} page to the trash",
+    "pagesDeleted_other": "Moved {{count}} pages to the trash",
+    "pageRestored": "Restored the page “{{title}}”"
   },
   "tools": {
     "getOverview": "Getting an overview",
@@ -211,7 +221,14 @@
     "getReport": "Reading a report",
     "createReport": "Creating a report",
     "updateReport": "Updating a report",
-    "deleteReports": "Deleting reports"
+    "deleteReports": "Deleting reports",
+    "listPages": "Reading the pages of a notebook",
+    "readPage": "Reading a page",
+    "createPages": "Writing pages",
+    "updatePage": "Changing a page",
+    "searchPages": "Searching the notebooks",
+    "deletePages": "Deleting pages",
+    "restorePage": "Restoring a page"
   },
   "codeRefKind": {
     "codeCard": "Code card",

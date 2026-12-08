@@ -10,7 +10,7 @@
 import {
   ARRANGE_ITEMS_INPUT, CREATE_ITEMS_INPUT, DIAGRAM_INPUT, ER_MODEL_INPUT, GROUP_ITEMS_INPUT, HUES, MOVE_ITEMS_INPUT, TIDY_INPUT, UPDATE_CONNECTIONS_INPUT, UPDATE_ITEMS_INPUT,
 } from './item-schema.ts';
-import { ACTIVITY_CATEGORIES, ITEM_TYPES, PRIORITIES, REPO_ROLES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
+import { ACTIVITY_CATEGORIES, BOARD_KINDS, ITEM_TYPES, NOTEBOOK_TEMPLATES, PAGE_LIMITS, PRIORITIES, REPO_ROLES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
 
 export interface ApiField {
   name: string;
@@ -76,8 +76,22 @@ const task = (o: string) => ({
   url: `${o}/t/${TEAM}/tasks`,
 });
 const board = (o: string) => ({
-  id: BOARD, name: 'Moodboard', description: 'References and mood', itemCount: 42, updatedAt: 1794704400000,
+  id: BOARD, name: 'Moodboard', description: 'References and mood', kind: 'canvas', itemCount: 42, updatedAt: 1794704400000,
   url: `${o}/t/${TEAM}/b/${BOARD}`,
+});
+const NOTEBOOK = 'Nb6rT2kWq9Lm';
+const PAGE = 'Pg3vX8nLq5Rt';
+/** Eine Seite in Listen (PageInfo) */
+const pageInfoSample = (o: string) => ({
+  id: PAGE, boardId: NOTEBOOK, parentId: 'Pg1aK4mZx7Hc', title: 'Meeting 12/07/2026', position: 2, version: 4,
+  createdAt: 1796630400000, updatedAt: 1796641200000, changedBy: 'Mia', changedByAi: false, url: `${o}/t/${TEAM}/b/${NOTEBOOK}?page=${PAGE}`,
+});
+/** Eine Seite mit Inhalt (PageDoc) */
+const pageDocSample = (o: string) => ({
+  ...pageInfoSample(o),
+  body: '**Date:** 12/07/2026\n**Participants:** Mia, Ben\n\n## Topics\n\n- Jump feels too sluggish\n\n## Decisions\n\n- Shorter run-up (3 frames)\n\n## Tasks\n\n- [ ] Redraw the jump animation',
+  tasks: [{ id: 'k3Jd9sLm2PqR', num: 12, title: 'Jump animation', status: 'todo' }],
+  backlinks: [{ kind: 'page', boardId: NOTEBOOK, boardName: 'Team notes', id: 'Pg1aK4mZx7Hc', title: 'Meetings' }],
 });
 const note = (o: string) => ({
   id: 'Nt5wQ8rLp2Xc', type: 'note', x: 40, y: 60, w: 200, h: 160, text: 'Jump feels too sluggish', color: 'orange',
@@ -113,6 +127,23 @@ const BOARD_BODY: ApiParam[] = [
   { name: 'name', in: 'body', type: 'string', description: 'Name of the board (at most 60 characters).' },
   { name: 'description', in: 'body', type: 'string', description: 'Short description (at most 200 characters).' },
   { name: 'color', in: 'body', type: 'string', values: HUES, description: 'Color of the board card (default yellow).' },
+];
+const BOARD_CREATE_BODY: ApiParam[] = [
+  ...BOARD_BODY.map((p) => (p.name === 'name' ? { ...p, required: true } : p)),
+  { name: 'kind', in: 'body', type: 'string', values: BOARD_KINDS, description: '`canvas` (default): a free canvas for items. `notebook`: pages with formatted text – for ideas, brainstorming and meeting notes (see /boards/:boardId/pages).' },
+  { name: 'template', in: 'body', type: 'string', values: NOTEBOOK_TEMPLATES, description: 'Only for notebooks, the first pages in the language of the request: `blank` (one empty page, default), `ideas` (collect, rate, next steps), `meetings` (an overview with a first meeting page).' },
+];
+const NOTEBOOK_PARAM: ApiParam = { name: 'boardId', in: 'path', type: 'string', required: true, description: 'ID of the notebook (a board with `kind` notebook, from GET /boards).' };
+const PAGE_PARAM: ApiParam = { name: 'pageId', in: 'path', type: 'string', required: true, description: 'ID of the page (from GET /boards/:boardId/pages or GET /pages/search).' };
+const PAGE_MD_NOTE =
+  'Markdown: `#`–`###` headings, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, lists, numbered lists, checklists (`- [ ]` / `- [x]`), quotes, code blocks, `---`, links, ' +
+  '`[[Page title]]` for a page of the same notebook and app links (`…/b/<board>?item=<id>` or `?page=<id>`) for items and other pages.';
+const PAGE_FIELDS: ApiField[] = [
+  { name: 'title', type: 'string', description: `Title (at most ${PAGE_LIMITS.title} characters).` },
+  { name: 'body', type: 'string', description: `The text (at most ${PAGE_LIMITS.body} characters). ${PAGE_MD_NOTE}` },
+  { name: 'parent', type: 'string', description: `ID of an existing page – the new page becomes its subpage (at most ${PAGE_LIMITS.depth} levels).` },
+  { name: 'parent_index', type: 'integer', description: 'Only in `pages`: instead of `parent` the position (from 0) of a page earlier in the same list.' },
+  { name: 'after', type: 'string', description: 'ID of a sibling page to place it right after. Without it: at the end.' },
 ];
 const SPRINT_BODY: ApiParam[] = [
   { name: 'name', in: 'body', type: 'string', description: 'Name of the sprint (at most 80 characters).' },
@@ -268,15 +299,17 @@ export const ENDPOINTS: ApiEndpoint[] = [
   {
     id: 'listBoards', method: 'GET', path: '/boards', auth: true, success: 200,
     summary: 'List boards',
-    description: 'All of the team\'s boards with ID, name, description, number of items, time of the last change and address in the app. You need the ID for everything that happens on a board.',
+    description: 'All of the team\'s boards with ID, name, description, `kind`, number of items (notebooks: number of pages), time of the last change and address in the app. You need the ID for everything that happens on a board. ' +
+      '`kind` is `canvas` for a free canvas with items or `notebook` for a board made of pages (GET /boards/:boardId/pages).',
     params: [],
     response: (o) => ({ boards: [board(o)] }),
   },
   {
     id: 'createBoard', method: 'POST', path: '/boards', auth: true, success: 201,
     summary: 'Create a board',
-    description: 'Creates a new, empty board in the team – for an architecture, a user flow or a new topic, say. It appears for everyone in the team right away. You need the `id` from the response for everything else.',
-    params: BOARD_BODY.map((p) => (p.name === 'name' ? { ...p, required: true } : p)),
+    description: 'Creates a new board in the team: an empty canvas – for an architecture, a user flow or a new topic, say – or, with `kind` notebook, a notebook of pages for ideas, brainstorming and meeting notes. ' +
+      'It appears for everyone in the team right away. You need the `id` from the response for everything else.',
+    params: BOARD_CREATE_BODY,
     sample: { body: { name: 'Architecture', description: 'System overview', color: 'teal' } },
     response: (o) => ({ board: { ...board(o), name: 'Architecture', description: 'System overview', itemCount: 0 } }),
   },
@@ -1213,6 +1246,93 @@ export const ENDPOINTS: ApiEndpoint[] = [
     sample: { path: { reportId: 'Rp4mL8qTz2Kd' } },
     response: (o) => ({ deleted: [reportSummary(o)] }),
   },
+  {
+    id: 'listPages', method: 'GET', path: '/boards/:boardId/pages', auth: true, success: 200,
+    summary: 'Pages of a notebook',
+    description:
+      'All pages of a notebook in the order of the page list (each page, then its subpages) – without their text. `parentId` is the page above (null = top level), `version` grows with every change of title or text, ' +
+      '`changedBy`/`changedByAi` say who changed it last. `trash` lists deleted pages that can still be restored (30 days). A canvas board returns 400.',
+    params: [NOTEBOOK_PARAM],
+    sample: { path: { boardId: NOTEBOOK } },
+    response: (o) => ({
+      notebook: { id: NOTEBOOK, name: 'Team notes', url: `${o}/t/${TEAM}/b/${NOTEBOOK}` },
+      pages: [{ ...pageInfoSample(o), id: 'Pg1aK4mZx7Hc', parentId: null, title: 'Meetings', position: 1 }, pageInfoSample(o)],
+      trash: [],
+    }),
+  },
+  {
+    id: 'createPages', method: 'POST', path: '/boards/:boardId/pages', auth: true, success: 201,
+    summary: 'Write new pages',
+    description:
+      `Creates one page (fields directly in the body) or several (\`pages\`, at most ${PAGE_LIMITS.createPerCall}, all or nothing) in a notebook. New pages go to the end; \`after\` places one after a sibling, ` +
+      `\`parent\` or \`parent_index\` makes it a subpage. ${PAGE_MD_NOTE} Everyone who has the notebook open sees the pages right away; the activity log lists them under the key's name. ` +
+      `At most ${PAGE_LIMITS.perNotebook} pages per notebook and 60 new pages per minute and key.`,
+    params: [
+      NOTEBOOK_PARAM,
+      ...PAGE_FIELDS.filter((f) => f.name !== 'parent_index').map((f) => ({ ...f, in: 'body' as const })),
+      { name: 'pages', in: 'body', type: 'array', of: 'object', fields: PAGE_FIELDS, description: 'Several pages in order (instead of the fields above).' },
+    ],
+    sample: { path: { boardId: NOTEBOOK }, body: { pages: [{ title: 'Retro Sprint 3', body: '## Went well\n\n- Daily standups' }, { title: 'Ideas', parent_index: 0 }] } },
+    response: (o) => ({ pages: [pageDocSample(o)] }),
+  },
+  {
+    id: 'searchPages', method: 'GET', path: '/pages/search', auth: true, success: 200,
+    summary: 'Search the notebooks',
+    description: 'Searches titles and texts of all pages in the team\'s notebooks (or one notebook with `boardId`). Every word must appear; title matches come first. Each hit has the notebook, `path` (the pages above it) and a text passage.',
+    params: [
+      { name: 'q', in: 'query', type: 'string', required: true, description: 'Search words (case-insensitive).' },
+      { name: 'boardId', in: 'query', type: 'string', description: 'Only this notebook.' },
+      { name: 'limit', in: 'query', type: 'integer', description: `At most this many hits (default ${PAGE_LIMITS.searchHits}, maximum 100).` },
+    ],
+    sample: { query: 'q=jump%20animation' },
+    response: (o) => ({ hits: [{ id: PAGE, boardId: NOTEBOOK, boardName: 'Team notes', title: 'Meeting 12/07/2026', snippet: '… Redraw the jump animation …', path: 'Meetings', url: `${o}/t/${TEAM}/b/${NOTEBOOK}?page=${PAGE}` }] }),
+  },
+  {
+    id: 'getPage', method: 'GET', path: '/boards/:boardId/pages/:pageId', auth: true, success: 200,
+    summary: 'Read a page',
+    description:
+      'One page with its text as Markdown (`body`), `version`, who changed it last, linked `tasks` and `backlinks` (pages and items that link to it). With `format=md` the page comes as a Markdown file ' +
+      '(title as `#` heading). Send the `version` you read as `ifVersion` when you change the page.',
+    params: [NOTEBOOK_PARAM, PAGE_PARAM, { name: 'format', in: 'query', type: 'string', values: ['json', 'md'], description: '`json` (default) or `md`.' }],
+    sample: { path: { boardId: NOTEBOOK, pageId: PAGE } },
+    response: (o) => ({ page: pageDocSample(o) }),
+  },
+  {
+    id: 'updatePage', method: 'PATCH', path: '/boards/:boardId/pages/:pageId', auth: true, success: 200,
+    summary: 'Change or move a page',
+    description:
+      'Changes the title, replaces the text (`body`) or adds to it (`append` at the end, `prepend` at the top – not together with `body`). `parent` and `after` move the page with its subpages ' +
+      '(`parent` empty = top level, `after` “first” = first place). With `ifVersion` nothing is overwritten: if the page has a newer version, the answer is 409 with the current page in `page`. ' +
+      'Before someone else changes a page, the previous state is kept as an earlier version that people can restore in the app.',
+    params: [
+      NOTEBOOK_PARAM, PAGE_PARAM,
+      { name: 'title', in: 'body', type: 'string', description: `New title (at most ${PAGE_LIMITS.title} characters).` },
+      { name: 'body', in: 'body', type: 'string', description: `The whole new text. ${PAGE_MD_NOTE}` },
+      { name: 'append', in: 'body', type: 'string', description: 'Markdown added at the end.' },
+      { name: 'prepend', in: 'body', type: 'string', description: 'Markdown added at the top.' },
+      { name: 'ifVersion', in: 'body', type: 'integer', description: 'The version you read. If the page has changed since, nothing is saved (409).' },
+      { name: 'parent', in: 'body', type: 'string', description: 'Move it under this page; empty = top level.' },
+      { name: 'after', in: 'body', type: 'string', description: 'Move it right after this sibling page; “first” = first place.' },
+    ],
+    sample: { path: { boardId: NOTEBOOK, pageId: PAGE }, body: { append: '- [ ] Check the landing sound', ifVersion: 4 } },
+    response: (o) => ({ page: { ...pageDocSample(o), version: 5, changedBy: 'Build bot (API)', changedByAi: true } }),
+  },
+  {
+    id: 'deletePage', method: 'DELETE', path: '/boards/:boardId/pages/:pageId', auth: true, success: 200,
+    summary: 'Delete a page (only with permission to delete)',
+    description: `Moves a page with its subpages to the notebook's trash – only for keys that may delete (otherwise 403). It can be restored for ${PAGE_LIMITS.trashDays} days.`,
+    params: [NOTEBOOK_PARAM, PAGE_PARAM],
+    sample: { path: { boardId: NOTEBOOK, pageId: PAGE } },
+    response: () => ({ deleted: [{ id: PAGE, boardId: NOTEBOOK, title: 'Meeting 12/07/2026', parentId: 'Pg1aK4mZx7Hc' }], restoreUntil: 1799233200000 }),
+  },
+  {
+    id: 'restorePage', method: 'POST', path: '/boards/:boardId/pages/:pageId/restore', auth: true, success: 200,
+    summary: 'Restore a deleted page',
+    description: 'Brings a page from the trash back, with the subpages deleted together with it. If its parent page is gone, it comes back at the top level.',
+    params: [NOTEBOOK_PARAM, PAGE_PARAM],
+    sample: { path: { boardId: NOTEBOOK, pageId: PAGE } },
+    response: (o) => ({ page: pageDocSample(o) }),
+  },
 ];
 
 /** Routen der Web-App selbst (Anmeldung per Cookie). Nicht für Bots gedacht und ohne Zusage, dass sie stabil bleiben. */
@@ -1256,6 +1376,21 @@ export const INTERNAL: [method: string, path: string, summary: string, access: s
   ['GET', '/reports/:reportId/export', 'Download a report as Markdown or PDF', 'member'],
   ['PATCH', '/reports/:reportId', 'Rename a report or change its summary', 'member'],
   ['DELETE', '/reports/:reportId', 'Delete a report', 'creator or admin'],
+  ['GET', '/boards/:boardId/pages', 'Pages of a notebook (without text) and the number of pages in the trash', 'member'],
+  ['POST', '/boards/:boardId/pages', 'Create a page (blank or from the meeting template, as subpage or after another page)', 'member'],
+  ['GET', '/boards/:boardId/pages/trash', 'Deleted pages of a notebook', 'member'],
+  ['GET', '/boards/:boardId/pages/search', 'Search the pages of one notebook', 'member'],
+  ['GET', '/teams/:teamId/pages/search', 'Search the pages of all notebooks', 'member'],
+  ['GET', '/pages/:pageId', 'Read a page with text, linked tasks and backlinks', 'member'],
+  ['PATCH', '/pages/:pageId', 'Change title or text of a page (baseVersion: 409 if someone was faster)', 'member'],
+  ['POST', '/pages/:pageId/move', 'Move a page (parent, after)', 'member'],
+  ['DELETE', '/pages/:pageId', 'Move a page with its subpages to the trash', 'member'],
+  ['POST', '/pages/:pageId/restore', 'Restore a page from the trash', 'member'],
+  ['GET', '/pages/:pageId/versions', 'Earlier versions of a page', 'member'],
+  ['GET', '/pages/:pageId/versions/:versionId', 'One earlier version with its text', 'member'],
+  ['POST', '/pages/:pageId/versions/:versionId/restore', 'Bring back an earlier version', 'member'],
+  ['POST', '/pages/:pageId/tasks', 'Link a task to a page', 'member'],
+  ['DELETE', '/pages/:pageId/tasks/:taskId', 'Unlink a task from a page', 'member'],
   ['POST', '/teams/:teamId/events', 'Add an event (milestone or appointment) to the timeline', 'member'],
   ['PATCH', '/events/:eventId', 'Change or move an event', 'member'],
   ['DELETE', '/events/:eventId', 'Delete an event', 'member'],
@@ -1351,7 +1486,7 @@ const GENERAL = {
 };
 const ABOUT =
   'Interface for bots, scripts and AI systems that work on the board like a person: create boards, read content, create notes, shapes, frames and whole diagrams, ' +
-  'move and connect items, comment, upload and download files, export boards as JSON, SVG, PNG or PDF, maintain tasks and sprints, create reports (sprint report, weekly status, project status), fetch activity.';
+  'move and connect items, comment, upload and download files, export boards as JSON, SVG, PNG or PDF, read and write the pages of notebooks, maintain tasks and sprints, create reports (sprint report, weekly status, project status), fetch activity.';
 
 /** Wie ein Programm vorgeht, das am Board arbeitet – kurz genug, um es einem Sprachmodell mitzugeben. */
 const GUIDE = [
@@ -1360,6 +1495,7 @@ const GUIDE = [
   'Flows and architectures: `POST /boards/:boardId/diagrams` takes nodes and connections and arranges them itself – that is more reliable than single items with coordinates.',
   'Connect: `POST /boards/:boardId/connections` draws labeled arrows between existing items. They follow their items when those are moved.',
   'Tidy up: `POST /boards/:boardId/tidy` sorts out diagrams (layers, right-angled arrows, nothing overlaps) – useful at the end too if connected items were created one by one. `POST /boards/:boardId/arrange` arranges loose items into a grid, row or column. Frames are groups; `POST /boards/:boardId/groups` puts one around items that belong together. `DELETE /boards/:boardId/items` moves to the trash – only with a key that may delete.',
+  'Notebooks: boards with `kind` notebook consist of pages with formatted text instead of items. `GET /boards/:boardId/pages` lists them, `GET …/pages/:pageId` reads one as Markdown, `POST …/pages` writes new ones, `PATCH …/pages/:pageId` changes one (`append` adds notes at the end; send `ifVersion`), `GET /pages/search` searches all notebooks.',
   'Everything the API does, the people on the board see right away; the activity log lists it under the API key\'s name.',
 ];
 
@@ -1382,7 +1518,7 @@ export function mcpInfo(origin: string) {
     auth: `Authorization: Bearer ${KEY}`,
     about:
       'The same capabilities as this REST API as MCP tools: read the overview, map and content of a board, look at images, create items and whole diagrams, ' +
-      'move, arrange and connect them, tidy up messy diagrams (`incuzio_tidy_board`, with arrow colors if you like), form groups (`incuzio_group_items`), draw ER models (`incuzio_create_er_model`, also from SQL), read the timeline and add events (`incuzio_list_timeline`, `incuzio_save_events`), comment, create boards, maintain tasks and sprints, create reports and write their conclusion (`incuzio_create_report`, `incuzio_update_report`), trash. All tools start with `incuzio_` and describe themselves. ' +
+      'move, arrange and connect them, tidy up messy diagrams (`incuzio_tidy_board`, with arrow colors if you like), form groups (`incuzio_group_items`), draw ER models (`incuzio_create_er_model`, also from SQL), read the timeline and add events (`incuzio_list_timeline`, `incuzio_save_events`), comment, create boards, maintain tasks and sprints, create reports and write their conclusion (`incuzio_create_report`, `incuzio_update_report`), read and write the pages of notebooks (`incuzio_list_pages`, `incuzio_read_page`, `incuzio_create_pages`, `incuzio_update_page`, `incuzio_search_pages`), trash. All tools start with `incuzio_` and describe themselves. ' +
       'Deleting is only available for keys an admin has allowed it for. `incuzio_upload_from_url` fetches images and files from a public web address onto the board; ' +
       'files that only exist locally go through the REST API.',
     setup: {
@@ -1531,7 +1667,7 @@ export function markdown(origin: string): string {
     '',
     `**Formats.** ${GENERAL.formats.replace('Date.now()', '`Date.now()`')}`,
     '',
-    '**Deleting.** Only a key an admin has allowed it for can delete items on the board (in the app: Settings → Integrations → API keys → “May delete”). Deleted items stay in the board\'s trash for 30 days and can be restored through the API. The same permission is needed to delete events and saved reports; reports are gone for good. The API can\'t delete boards, tasks, sprints or comments.',
+    '**Deleting.** Only a key an admin has allowed it for can delete items on the board (in the app: Settings → Integrations → API keys → “May delete”). Deleted items stay in the board\'s trash for 30 days and can be restored through the API. The same permission is needed to delete events, pages of notebooks (trash, 30 days) and saved reports; reports are gone for good. The API can\'t delete boards, tasks, sprints or comments.',
     '',
     '**From the browser.** The API is meant for calls from servers and scripts. Web pages on other addresses can\'t call it directly from the browser (no CORS).',
     '',

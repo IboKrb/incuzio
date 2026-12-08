@@ -1,4 +1,5 @@
 // Verknüpfungen zwischen Aufgaben und Board-Elementen („Referenzen“): für REST, MCP und Claude im Chat dieselbe Logik.
+// Seiten in Notizbüchern hängen genauso an Aufgaben – mit ihrer ID als Element-ID (server/pages.ts).
 import { all, get, run, tx } from './db.ts';
 import { syncCounters } from './extra.ts';
 import { tr } from './i18n.ts';
@@ -37,7 +38,9 @@ export function linkItems(teamId: string, taskId: string, refs: ItemRef[], userI
           : tr(lang, 'server-errors:taskLinks.boardMissing', { item: r.itemId }));
         continue;
       }
-      if (!get('SELECT 1 AS ok FROM items WHERE board_id = ? AND id = ?', r.boardId, r.itemId)) {
+      // Ein Element auf dem Board – oder eine Seite, wenn der Bereich ein Notizbuch ist
+      const isItem = !!get('SELECT 1 AS ok FROM items WHERE board_id = ? AND id = ?', r.boardId, r.itemId);
+      if (!isItem && !get('SELECT 1 AS ok FROM pages WHERE board_id = ? AND id = ? AND deleted_at IS NULL', r.boardId, r.itemId)) {
         notes.push(tr(lang, 'server-errors:taskLinks.itemUnknown', { item: r.itemId }));
         continue;
       }

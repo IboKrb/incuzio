@@ -41,5 +41,16 @@
   "deleteFailed": "Couldn't delete",
   "prompts": {
     "explainItem": "Explain the selected item based on its code ({{paths}}). Look at the code map first, read only the parts you need, then write a short explanation into the item's description: What does it do? Why is it built this way? Where are the pitfalls? Six sentences at most. Don't make anything up – leave out whatever you can't back up with the code."
-  }
+  },
+  "notebookIdeas": {
+    "summarize": "Summarize this page in a few sentences.",
+    "brainstorm": "Come up with ten more ideas on this topic and add them to the page.",
+    "tasks": "Turn the open points on this page into tasks and link them to the page.",
+    "tidy": "Tidy up this page: headings, lists, clear sentences – without losing anything."
+  },
+  "notebookWelcome": {
+    "title": "Write with Claude",
+    "text": "Claude reads this notebook and your tasks, thinks along and writes straight into the pages: summaries, ideas, meeting notes, new pages. Everyone in the notebook sees it right away."
+  },
+  "pageContext": "Claude sees the open page “{{title}}”"
 }

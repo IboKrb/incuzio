@@ -307,5 +307,30 @@
     "tooBig": "This report would be too big to save.",
     "rateLimit": "Too many reports in a short time – wait a moment.",
     "deleteNotAllowed": "Only whoever created the report or an admin can delete it."
+  },
+  "page": {
+    "notFound": "This page doesn't exist.",
+    "notNotebook": "This board is not a notebook.",
+    "notCanvas": "This is a notebook – it has pages, not board items.",
+    "titleTooLong": "The title can be at most {{max}} characters long.",
+    "bodyTooLong": "A page can be at most {{max}} characters long.",
+    "parentUnknown": "The page “{{id}}” isn't in this notebook.",
+    "parentLoop": "A page can't go under itself or one of its subpages.",
+    "tooDeep": "Pages can be nested at most {{max}} levels deep.",
+    "limit": "A notebook can have at most {{max}} pages.",
+    "afterUnknown": "The page “{{id}}” to place it after isn't in this notebook.",
+    "afterOtherParent": "The page to place it after has to be on the same level.",
+    "nothingToChange": "Nothing to change: give a title, a text or where the page should go.",
+    "bodyAndAppend": "Give either the whole text or text to add, not both.",
+    "notInTrash": "This page isn't in the trash.",
+    "versionUnknown": "This earlier version doesn't exist.",
+    "nothingToCreate": "No pages given.",
+    "tooMany": "At most {{max}} pages at once.",
+    "parentIndex": "Page {{index}}: parent_index has to point to a page earlier in the list.",
+    "pagesOrOne": "Send either one page or a list under “pages”, not both.",
+    "queryMissing": "What should be searched for? Give q.",
+    "rateLimit": "Too many new pages at once. Wait a moment.",
+    "conflict": "{{name}} changed this page in the meantime – nothing was saved.",
+    "conflictAnon": "Someone changed this page in the meantime – nothing was saved."
   }
 }

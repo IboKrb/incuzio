@@ -60,7 +60,7 @@
   },
   "boards": {
     "title": "Boards",
-    "intro": "Each board is an infinite canvas – for references, sketches, notes and everything else.",
+    "intro": "Each board is an infinite canvas for references, sketches and notes – or a notebook with pages of formatted text.",
     "activeSprint": "Active sprint",
     "sprintDone": "{{done}}/{{total}} done",
     "myTasks": "Your tasks",
@@ -76,7 +76,9 @@
     "deleteTitle": "Delete “{{name}}”?",
     "deleteText": "The board and everything on it will be deleted permanently. This can't be undone.",
     "deleteConfirm": "Delete board",
-    "deleted": "Board deleted"
+    "deleted": "Board deleted",
+    "cardMetaNotebook_one": "{{count}} page · {{ago}}",
+    "cardMetaNotebook_other": "{{count}} pages · {{ago}}"
   },
   "boardModal": {
     "editTitle": "Edit board",
@@ -86,7 +88,12 @@
     "description": "Short description",
     "icon": "Icon",
     "template": "Template",
-    "create": "Create board"
+    "create": "Create board",
+    "kind": "Type",
+    "kindCanvas": "Canvas",
+    "kindCanvasHint": "Arrange notes, diagrams, images and files freely",
+    "kindNotebook": "Notebook",
+    "kindNotebookHint": "Pages of formatted text – for ideas, brainstorming and meeting notes"
   },
   "templates": {
     "blank": {
@@ -224,5 +231,19 @@
     "regenerate": "Create new link",
     "regenerated": "New invite link is active",
     "leakHint": "Link in the wrong hands? A new link invalidates the old one."
+  },
+  "notebookTemplates": {
+    "blank": {
+      "name": "Blank",
+      "hint": "One empty page"
+    },
+    "ideas": {
+      "name": "Ideas",
+      "hint": "Collect, rate, next steps"
+    },
+    "meetings": {
+      "name": "Meetings",
+      "hint": "Overview and one page per meeting"
+    }
   }
 }

@@ -60,7 +60,7 @@
   },
   "boards": {
     "title": "Bereiche",
-    "intro": "Jeder Bereich ist eine unendliche Fläche – für Referenzen, Skizzen, Notizen und alles andere.",
+    "intro": "Jeder Bereich ist eine unendliche Fläche für Referenzen, Skizzen und Notizen – oder ein Notizbuch mit Seiten aus formatiertem Text.",
     "activeSprint": "Aktiver Sprint",
     "sprintDone": "{{done}}/{{total}} erledigt",
     "myTasks": "Deine Aufgaben",
@@ -76,7 +76,9 @@
     "deleteTitle": "„{{name}}“ löschen?",
     "deleteText": "Der Bereich und alles darauf wird endgültig gelöscht. Das lässt sich nicht rückgängig machen.",
     "deleteConfirm": "Bereich löschen",
-    "deleted": "Bereich gelöscht"
+    "deleted": "Bereich gelöscht",
+    "cardMetaNotebook_one": "{{count}} Seite · {{ago}}",
+    "cardMetaNotebook_other": "{{count}} Seiten · {{ago}}"
   },
   "boardModal": {
     "editTitle": "Bereich bearbeiten",
@@ -86,7 +88,12 @@
     "description": "Kurzbeschreibung",
     "icon": "Symbol",
     "template": "Vorlage",
-    "create": "Bereich anlegen"
+    "create": "Bereich anlegen",
+    "kind": "Art",
+    "kindCanvas": "Freie Fläche",
+    "kindCanvasHint": "Notizen, Diagramme, Bilder und Dateien frei anordnen",
+    "kindNotebook": "Notizbuch",
+    "kindNotebookHint": "Seiten mit formatiertem Text – für Ideen, Brainstorming und Besprechungen"
   },
   "templates": {
     "blank": {
@@ -224,5 +231,19 @@
     "regenerate": "Neuen Link erzeugen",
     "regenerated": "Neuer Einladungslink ist aktiv",
     "leakHint": "Link in falsche Hände geraten? Ein neuer Link macht den alten ungültig."
+  },
+  "notebookTemplates": {
+    "blank": {
+      "name": "Leer",
+      "hint": "Eine leere Seite"
+    },
+    "ideas": {
+      "name": "Ideen",
+      "hint": "Sammeln, bewerten, nächste Schritte"
+    },
+    "meetings": {
+      "name": "Besprechungen",
+      "hint": "Übersicht und eine Seite je Treffen"
+    }
   }
 }

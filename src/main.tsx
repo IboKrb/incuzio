@@ -14,6 +14,7 @@ import './styles/code.css';
 import './styles/graph.css';
 import './styles/assistant.css';
 import './styles/outline.css';
+import './styles/notebook.css';
 import './styles/motion.css';
 import './lib/kanban-flip.ts';
 import App from './App.tsx';

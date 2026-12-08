@@ -21,6 +21,7 @@ import type activity from '../../locales/en/activity.json';
 import type ai from '../../locales/en/ai.json';
 import type integrations from '../../locales/en/integrations.json';
 import type reports from '../../locales/en/reports.json';
+import type notebook from '../../locales/en/notebook.json';
 
 declare module 'i18next' {
   interface CustomTypeOptions {
@@ -44,6 +45,7 @@ declare module 'i18next' {
       ai: typeof ai;
       integrations: typeof integrations;
       reports: typeof reports;
+      notebook: typeof notebook;
     };
   }
 }

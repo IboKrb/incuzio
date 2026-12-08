@@ -167,7 +167,17 @@
     "reportCreated": "Bericht „{{title}}“ erstellt",
     "reportUpdated": "Bericht „{{title}}“ geändert",
     "reportsDeleted_one": "{{count}} Bericht gelöscht",
-    "reportsDeleted_other": "{{count}} Berichte gelöscht"
+    "reportsDeleted_other": "{{count}} Berichte gelöscht",
+    "pagesListed_one": "{{count}} Seite aufgelistet",
+    "pagesListed_other": "{{count}} Seiten aufgelistet",
+    "pageRead": "Seite „{{title}}“ gelesen",
+    "pageCreated": "Seite „{{title}}“ angelegt",
+    "pagesCreated_one": "{{count}} Seite angelegt",
+    "pagesCreated_other": "{{count}} Seiten angelegt",
+    "pageUpdated": "Seite „{{title}}“ geändert",
+    "pagesDeleted_one": "{{count}} Seite in den Papierkorb gelegt",
+    "pagesDeleted_other": "{{count}} Seiten in den Papierkorb gelegt",
+    "pageRestored": "Seite „{{title}}“ wiederhergestellt"
   },
   "tools": {
     "getOverview": "Verschafft sich einen Überblick",
@@ -211,7 +221,14 @@
     "getReport": "Liest einen Bericht",
     "createReport": "Erstellt einen Bericht",
     "updateReport": "Ändert einen Bericht",
-    "deleteReports": "Löscht Berichte"
+    "deleteReports": "Löscht Berichte",
+    "listPages": "Liest die Seiten eines Notizbuchs",
+    "readPage": "Liest eine Seite",
+    "createPages": "Schreibt Seiten",
+    "updatePage": "Ändert eine Seite",
+    "searchPages": "Durchsucht die Notizbücher",
+    "deletePages": "Löscht Seiten",
+    "restorePage": "Stellt eine Seite wieder her"
   },
   "codeRefKind": {
     "codeCard": "Code-Karte",

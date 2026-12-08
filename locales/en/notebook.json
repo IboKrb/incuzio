@@ -1,0 +1,137 @@
+{
+  "kind": "Notebook",
+  "untitled": "Untitled",
+  "someone": "someone",
+  "ai": "AI",
+  "askClaude": "Write with Claude",
+  "loadFailed": "Couldn't load the notebook.",
+  "saveFailed": "Couldn't save the page.",
+  "tooLong": "The page is too long (at most {{max}} characters). Split it into several pages.",
+  "titlePlaceholder": "Page title",
+  "editorLabel": "Page text",
+  "editorPlaceholder": "Start writing – or type # for a heading, - for a list, [] for a checklist …",
+  "linkHint": "[[Page title]] links to another page. Ctrl/⌘ + click opens a link.",
+  "save": {
+    "saving": "Saving …",
+    "dirty": "Not saved yet",
+    "saved": "Saved",
+    "error": "Not saved"
+  },
+  "meta": {
+    "changed": "Changed by {{name}} {{ago}}",
+    "created": "Created {{ago}}"
+  },
+  "conflict": {
+    "text": "{{name}} changed this page while you were writing. If you keep your version, theirs stays under “Earlier versions”.",
+    "textAnon": "Someone changed this page while you were writing. If you keep your version, the other one stays under “Earlier versions”.",
+    "theirs": "Discard mine",
+    "mine": "Keep mine"
+  },
+  "tree": {
+    "label": "Pages",
+    "empty": "No pages yet.",
+    "newPage": "New page",
+    "moreNew": "More page types",
+    "blank": "Blank page",
+    "meeting": "Meeting notes",
+    "table": "Table",
+    "options": "Page options",
+    "toggle": "Show or hide subpages",
+    "addSub": "Add subpage",
+    "up": "Move up",
+    "down": "Move down",
+    "indent": "Make it a subpage",
+    "outdent": "Move one level up",
+    "aiChanged": "Last changed by {{name}} (AI)"
+  },
+  "search": {
+    "placeholder": "Search pages",
+    "none": "No page found."
+  },
+  "toolbar": {
+    "label": "Formatting",
+    "h1": "Heading 1",
+    "h2": "Heading 2",
+    "h3": "Heading 3",
+    "paragraph": "Normal text",
+    "bold": "Bold",
+    "italic": "Italic",
+    "strike": "Strikethrough",
+    "code": "Code",
+    "bullets": "Bulleted list",
+    "numbers": "Numbered list",
+    "checklist": "Checklist",
+    "quote": "Quote",
+    "codeBlock": "Code block",
+    "line": "Divider",
+    "table": "Insert table",
+    "link": "Link",
+    "unlink": "Remove link",
+    "task": "Task from selection"
+  },
+  "table": {
+    "label": "Table",
+    "column": "Column {{n}}",
+    "rowAbove": "Insert row above",
+    "rowBelow": "Insert row below",
+    "colLeft": "Insert column left",
+    "colRight": "Insert column right",
+    "deleteRow": "Delete row",
+    "deleteCol": "Delete column",
+    "deleteTable": "Delete table",
+    "hint": "Tab jumps to the next cell, Enter to the row below – at the end a new row appears."
+  },
+  "link": {
+    "title": "Insert link",
+    "url": "Web address",
+    "insert": "Insert",
+    "page": "Or link a page of this notebook",
+    "pageSearch": "Search pages"
+  },
+  "tasks": {
+    "title": "Tasks",
+    "empty": "No linked tasks.",
+    "link": "Link task",
+    "linked": "Task linked",
+    "unlink": "Remove link",
+    "modalTitle": "Link a task",
+    "newTask": "New task",
+    "newPlaceholder": "What needs to be done?",
+    "create": "Create",
+    "existing": "Or link an existing task",
+    "search": "Search tasks",
+    "none": "No matching task."
+  },
+  "backlinks": {
+    "title": "Linked from",
+    "empty": "No page or item links here yet."
+  },
+  "versions": {
+    "title": "Earlier versions",
+    "intro": "Before someone else changes the page, the old state is kept here – while you write yourself, at most every 15 minutes. Pick a version to look at it and bring it back if needed.",
+    "empty": "No earlier versions yet.",
+    "restore": "Restore this version",
+    "restored": "Version restored"
+  },
+  "trash": {
+    "title": "Trash",
+    "intro": "Deleted pages stay here for {{days}} days and can be restored.",
+    "empty": "The trash is empty.",
+    "restore": "Restore",
+    "restored": "Page restored",
+    "by": "Deleted by {{name}} {{ago}}",
+    "children_one": "with {{count}} subpage",
+    "children_other": "with {{count}} subpages"
+  },
+  "delete": {
+    "title": "Delete “{{name}}”?",
+    "text": "The page goes to the trash and can be restored there for {{days}} days.",
+    "textKids": "The page and its subpages go to the trash and can be restored there for {{days}} days.",
+    "confirm": "Delete page",
+    "done": "Page moved to the trash"
+  },
+  "start": {
+    "title": "This notebook is still empty",
+    "text": "Start with a blank page or with meeting notes – Claude can write in here too."
+  }
+}

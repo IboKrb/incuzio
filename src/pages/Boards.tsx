@@ -2,8 +2,9 @@ import { useEffect, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Trans, useTranslation } from 'react-i18next';
-import { ArrowRight, Check, Ellipsis, Pencil, Plus, Sparkles, Trash2 } from 'lucide-react';
-import type { Board, BoardTemplate, PreviewRect, TeamNews } from '../../shared/types.ts';
+import { ArrowRight, Check, Ellipsis, FileText, NotebookText, Pencil, Plus, Shapes, Sparkles, Trash2 } from 'lucide-react';
+import type { Board, BoardKind, BoardTemplate, NotebookTemplate, PreviewRect, TeamNews } from '../../shared/types.ts';
+import { NOTEBOOK_TEMPLATES } from '../../shared/types.ts';
 import { api } from '../lib/api.ts';
 import { useAuth } from '../state/auth.ts';
 import { useTeam } from '../state/team.ts';
@@ -16,8 +17,23 @@ import { StatsSummary } from './Stats.tsx';
 // Reihenfolge der Vorlagen; Name und Hinweis stehen in locales/<lang>/teams.json → templates.<id>
 const TEMPLATES = ['blank', 'project', 'brainstorm', 'sprint', 'moodboard', 'gdd', 'level'] as const satisfies readonly BoardTemplate[];
 
+/** Notizbuch: die ersten Seitentitel wie ein Inhaltsverzeichnis. */
+function NotebookPreview({ board }: { board: Board }) {
+  const titles = board.pageTitles ?? [];
+  return (
+    <div className="board-cover notebook" style={{ ['--nb-accent' as string]: pastel(board.color) }}>
+      {titles.length ? (
+        <ul>
+          {titles.slice(0, 5).map((title, i) => <li key={i}><FileText size={11} />{title || '…'}</li>)}
+        </ul>
+      ) : <NotebookText size={40} style={{ color: pastel(board.color) }} />}
+    </div>
+  );
+}
+
 /** Schematische Mini-Ansicht des Bereichs: Rahmen, Notizen und Medien als farbige Flächen. */
 function BoardPreview({ board }: { board: Board }) {
+  if (board.kind === 'notebook') return <NotebookPreview board={board} />;
   const rects = board.preview;
   if (!rects.length) {
     return (
@@ -61,7 +77,15 @@ function BoardModal({ board, onClose }: { board?: Board; onClose: () => void }) 
   const [color, setColor] = useState(board?.color ?? 'yellow');
   const [description, setDescription] = useState(board?.description ?? '');
   const [template, setTemplate] = useState<BoardTemplate>('blank');
+  const [kind, setKind] = useState<BoardKind>('canvas');
+  const [notebookTemplate, setNotebookTemplate] = useState<NotebookTemplate>('blank');
   const [busy, setBusy] = useState(false);
+
+  function pickKind(next: BoardKind) {
+    setKind(next);
+    // Symbol mitwechseln, solange man noch keins selbst gewählt hat
+    if (icon === 'map' || icon === 'notebook') setIcon(next === 'notebook' ? 'notebook' : 'map');
+  }
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -72,7 +96,9 @@ function BoardModal({ board, onClose }: { board?: Board; onClose: () => void }) 
         await useTeam.getState().reload();
         onClose();
       } else {
-        const { id } = await api.post<{ id: string }>(`/teams/${teamId}/boards`, { name: name.trim(), icon, color, description, template });
+        const { id } = await api.post<{ id: string }>(`/teams/${teamId}/boards`, {
+          name: name.trim(), icon, color, description, kind, template: kind === 'notebook' ? notebookTemplate : template,
+        });
         await useTeam.getState().reload();
         navigate(`/t/${teamId}/b/${id}`);
       }
@@ -85,6 +111,20 @@ function BoardModal({ board, onClose }: { board?: Board; onClose: () => void }) 
   return (
     <Modal title={board ? t('boardModal.editTitle') : t('boardModal.newTitle')} onClose={onClose} width={540}>
       <form className="form" onSubmit={submit}>
+        {!board && (
+          <div className="kind-grid" role="radiogroup" aria-label={t('boardModal.kind')}>
+            <button type="button" role="radio" className={cx('kind-pick', kind === 'canvas' && 'on')} onClick={() => pickKind('canvas')} aria-checked={kind === 'canvas'}>
+              <Shapes size={20} />
+              <b>{t('boardModal.kindCanvas')}</b>
+              <small>{t('boardModal.kindCanvasHint')}</small>
+            </button>
+            <button type="button" role="radio" className={cx('kind-pick', kind === 'notebook' && 'on')} onClick={() => pickKind('notebook')} aria-checked={kind === 'notebook'}>
+              <NotebookText size={20} />
+              <b>{t('boardModal.kindNotebook')}</b>
+              <small>{t('boardModal.kindNotebookHint')}</small>
+            </button>
+          </div>
+        )}
         <label className="field">
           <span>{t('boardModal.name')}</span>
           <input className="input" value={name} onChange={(e) => setName(e.target.value)} placeholder={t('boardModal.namePlaceholder')} maxLength={60} autoFocus required />
@@ -107,7 +147,20 @@ function BoardModal({ board, onClose }: { board?: Board; onClose: () => void }) 
             ))}
           </div>
         </div>
-        {!board && (
+        {!board && kind === 'notebook' && (
+          <div className="field">
+            <span>{t('boardModal.template')}</span>
+            <div className="template-grid">
+              {NOTEBOOK_TEMPLATES.map((id) => (
+                <button key={id} type="button" className={cx('template', notebookTemplate === id && 'on')} onClick={() => setNotebookTemplate(id)} aria-pressed={notebookTemplate === id}>
+                  <b>{t(`notebookTemplates.${id}.name`)}</b>
+                  <small>{t(`notebookTemplates.${id}.hint`)}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {!board && kind === 'canvas' && (
           <div className="field">
             <span>{t('boardModal.template')}</span>
             <div className="template-grid">
@@ -266,7 +319,11 @@ export default function BoardsPage() {
                 <span className="board-dot lg" style={{ background: pastel(b.color) }}><BoardIcon name={b.icon} size={16} /></span>
                 <div className="grow">
                   <h3>{b.name}</h3>
-                  <p className="faint">{b.description || t('boards.cardMeta', { count: b.itemCount, ago: fmtAgo(b.updatedAt) })}</p>
+                  <p className="faint">
+                    {b.description || (b.kind === 'notebook'
+                      ? t('boards.cardMetaNotebook', { count: b.pageCount ?? 0, ago: fmtAgo(b.updatedAt) })
+                      : t('boards.cardMeta', { count: b.itemCount, ago: fmtAgo(b.updatedAt) }))}
+                  </p>
                 </div>
                 <Menu button={<Ellipsis size={17} />} label={t('boards.options')} className="btn icon sm ghost">
                   <MenuItem icon={<Pencil size={15} />} onClick={() => setModal({ board: b })}>{t('common:actions.edit')}</MenuItem>

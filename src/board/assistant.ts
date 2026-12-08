@@ -75,6 +75,12 @@ export function selectChat(chatId: string | null) {
   else useAssistant.setState({ chatId: null, turns: [], live: null, loading: false });
 }
 
+// Im Notizbuch: die Seite, die gerade offen ist – Claude bekommt sie als Zusammenhang (statt einer Auswahl auf der Fläche)
+let openPage: string | null = null;
+export function setAssistantPage(pageId: string | null) {
+  openPage = pageId;
+}
+
 export async function sendMessage(text: string): Promise<boolean> {
   const s = S();
   const me = useAuth.getState().me;
@@ -89,6 +95,7 @@ export async function sendMessage(text: string): Promise<boolean> {
       chatId: s.chatId,
       text,
       selection: useBoard.getState().selection.slice(0, 40),
+      ...(openPage ? { page: openPage } : {}),
       tz: Intl.DateTimeFormat().resolvedOptions().timeZone,
     });
     // Neue Unterhaltung: Die Ereignisse dazu kamen an, bevor wir ihre ID kannten – einmal sauber laden

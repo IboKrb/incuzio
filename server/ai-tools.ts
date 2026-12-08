@@ -44,13 +44,15 @@ import { createReport, deleteReports, listReports, mayDeleteReport, reportOut, r
 import type { ReportRow, Who } from './reports.ts';
 import { factsFor, readFacts, reportDoc, reportTitle } from './report-doc.ts';
 import { reportMarkdown } from './report-render.ts';
+import { createPages, deletePages, depthOf, listPages, movePage, notebookRow, PageConflict, pageDoc, pageInfo, pageRow, pageUrl, restorePage, searchPages, updatePage } from './pages.ts';
+import type { NotebookRow, PageRow, PageWho } from './pages.ts';
 import { aiActivityFilter, aiListCode, aiReadCode, codeChanges, codeRefs, GitHubError, saveRepoDescription } from './github.ts';
 import { aiCodeMap, prepareCodeMap } from './codemap.ts';
 import { aiListRepos } from './code-overview.ts';
 import { entityFields, entityHeight, entityWidth, erIssueKey, isCard, isMany, parseSql, ratioOf } from '../shared/er.ts';
 import type { Card, ErField, ErIssue, ErModel, ErRelation } from '../shared/er.ts';
 import { canConnect, connectorOps, inGroup, insideFrame, r1, relBends, routedIds, routeLines, touchedIds, unitsOf, withFrameChildren, wrapRect } from '../shared/geometry.ts';
-import { EFFORTS, PRIORITIES, REPO_ROLES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
+import { EFFORTS, PAGE_LIMITS, PRIORITIES, REPO_ROLES, REPORT_KINDS, REPORT_LIMITS, SPRINT_STATUSES, TASK_STATUSES } from '../shared/types.ts';
 import type { Item, KnowledgeGraph, Op, TaskRef } from '../shared/types.ts';
 import { LANG_CODES } from '../shared/i18n-config.ts';
 
@@ -124,12 +126,16 @@ const intIn = (v: unknown, min: number, max: number, def: number): number =>
   (Number.isInteger(v) ? Math.min(max, Math.max(min, v as number)) : def);
 const actorOf = (ctx: ToolCtx) => ctx.actor;
 
-function boardOf(ctx: ToolCtx, id?: string) {
+/** Ein Bereich des Teams. Notizbücher haben keine Elemente – Werkzeuge für Elemente bekommen dort einen Hinweis auf die Seiten. */
+function boardOf(ctx: ToolCtx, id?: string, o: { notebooks?: boolean } = {}) {
   const boardId = id ?? ctx.boardId;
   const b = ID_RE.test(boardId)
-    ? get<{ id: string; name: string }>('SELECT id, name FROM boards WHERE id = ? AND team_id = ?', boardId, ctx.teamId)
+    ? get<{ id: string; name: string; kind: string }>('SELECT id, name, kind FROM boards WHERE id = ? AND team_id = ?', boardId, ctx.teamId)
     : undefined;
   if (!b) oops(`The board “${boardId}” does not exist in this team. get_overview lists all boards with their IDs.`);
+  if (b!.kind === 'notebook' && !o.notebooks) {
+    oops(`“${b!.name}” is a notebook – it consists of pages, not board items. Use list_pages, read_page, create_pages and update_page there.`);
+  }
   return b!;
 }
 
@@ -533,7 +539,7 @@ function routeNew(after: Record<string, Item>, lines: Item[]) {
 const getOverview: ToolDef = {
   name: 'get_overview',
   description:
-    'Overview of the team: members with username and roles, all boards with ID, sprints with progress and the number of tasks per status. ' +
+    'Overview of the team: members with username and roles, all boards with ID (notebooks – boards made of pages – with kind “notebook”), sprints with progress and the number of tasks per status. ' +
     'Call it before you assign tasks to someone, name a sprint or work on another board – that way you know the right usernames and IDs.',
   input_schema: { type: 'object', properties: {}, additionalProperties: false },
   run(_input, ctx) {
@@ -547,9 +553,15 @@ const getOverview: ToolDef = {
       return { username: m.username, name: m.display_name, rights: m.role, roles };
     });
     const boards = all<any>(
-      `SELECT b.id, b.name, b.description, (SELECT COUNT(*) FROM items i WHERE i.board_id = b.id) AS n
+      `SELECT b.id, b.name, b.description, b.kind, (SELECT COUNT(*) FROM items i WHERE i.board_id = b.id) AS n,
+         (SELECT COUNT(*) FROM pages p WHERE p.board_id = b.id AND p.deleted_at IS NULL) AS pages
        FROM boards b WHERE b.team_id = ? ORDER BY b.created_at`, ctx.teamId,
-    ).map((b) => ({ id: b.id, name: b.name, description: b.description || undefined, items: b.n, current: b.id === ctx.boardId || undefined }));
+    ).map((b) => ({
+      id: b.id, name: b.name, description: b.description || undefined,
+      // Notizbücher bestehen aus Seiten (list_pages), freie Flächen aus Elementen (read_board)
+      ...(b.kind === 'notebook' ? { kind: 'notebook', pages: b.pages } : { items: b.n }),
+      current: b.id === ctx.boardId || undefined,
+    }));
     const sprints = all<any>('SELECT * FROM sprints WHERE team_id = ? ORDER BY created_at', ctx.teamId).map((s) => {
       const c = get<any>("SELECT COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks WHERE team_id = ? AND sprint_id = ?", ctx.teamId, s.id);
       return { id: s.id, name: s.name, goal: s.goal || undefined, start_date: s.start_date, end_date: s.end_date, status: s.status, tasks: c.total, done: c.done ?? 0 };
@@ -684,7 +696,7 @@ const getBriefing: ToolDef = {
     additionalProperties: false,
   },
   run(input, ctx) {
-    const boardId = input.board_id ? boardOf(ctx, input.board_id).id : undefined;
+    const boardId = input.board_id ? boardOf(ctx, input.board_id, { notebooks: true }).id : undefined;
     const { text, data } = buildBriefing(ctx.teamId, boardId);
     // Den Text gibt es für die REST-API auch als Markdown (GET /briefing?format=text)
     return { content: text, summary: tr(ctx.lang, 'api:summary.briefing'), data: { ...data, markdown: text } };
@@ -696,6 +708,7 @@ const searchItemsTool: ToolDef = {
   description:
     'Searches all of the team\'s boards: by text (in text, title, name, description, link and fields), by item type from the structure (`roles`, e.g. ["Interface"]) and by status. ' +
     'Per match: board, ID, type, status, frame, a text passage with the search term and the review state. Continue with get_item (id and board_id from the match). ' +
+    'A text search also lists matching pages from notebooks (continue with read_page). ' +
     'Give at least one of text, roles or state.',
   input_schema: {
     type: 'object',
@@ -709,15 +722,25 @@ const searchItemsTool: ToolDef = {
     additionalProperties: false,
   },
   run(input, ctx) {
-    if (input.board_id) boardOf(ctx, input.board_id);
+    if (input.board_id) boardOf(ctx, input.board_id, { notebooks: true });
     let found: ReturnType<typeof searchItems>;
     try {
       found = searchItems(ctx.teamId, input);
     } catch (err) {
       oops((err as Error).message);
     }
-    const n = Number(found!.data.total);
-    return { content: found!.text, summary: n ? tr(ctx.lang, 'api:summary.searchHits', { count: n }) : tr(ctx.lang, 'api:summary.noHits'), data: found!.data };
+    // Seiten in Notizbüchern gleich mit – wer „alles zu X“ sucht, soll die Besprechungsnotizen nicht übersehen
+    const pages = typeof input.text === 'string' && input.text.trim() && !input.roles?.length && !input.state
+      ? searchPages(ctx.teamId, input.text, { boardId: input.board_id ?? null, limit: 10 }) : [];
+    const pageText = pages.length
+      ? `\n\nPages in notebooks (continue with read_page):\n${pages.map((h) => `[${h.id}] “${pageTitle(h.title)}” · notebook “${h.boardName}” (${h.boardId}) — ${h.snippet}`).join('\n')}`
+      : '';
+    const n = Number(found!.data.total) + pages.length;
+    return {
+      content: found!.text + pageText,
+      summary: n ? tr(ctx.lang, 'api:summary.searchHits', { count: n }) : tr(ctx.lang, 'api:summary.noHits'),
+      data: { ...found!.data, ...(pages.length ? { pages: pages.map((h) => ({ ...h, url: pageUrl(ctx.teamId, h.boardId, h.id) || undefined })) } : {}) },
+    };
   },
 };
 
@@ -748,7 +771,7 @@ const getKnowledgeGraph: ToolDef = {
   },
   run(input, ctx) {
     // Ein Bereich muss zum Team gehören
-    const boardId = input.board_id ? boardOf(ctx, input.board_id).id : undefined;
+    const boardId = input.board_id ? boardOf(ctx, input.board_id, { notebooks: true }).id : undefined;
     // Wie REST: nur Leerzeichen gilt als nicht angegeben – sonst würde `to` bei leerem Fokus still übergangen
     const focus = typeof input.focus === 'string' ? input.focus.trim() : '';
     const to = typeof input.to === 'string' ? input.to.trim() : '';
@@ -801,7 +824,7 @@ const getStats: ToolDef = {
     if (input.assignee && !assignee) oops(`“${input.assignee}” is not in the team. get_overview lists the usernames.`);
     const sprint = input.sprint ? sprintRef(ctx.teamId, input.sprint) : null;
     if (input.sprint && !sprint) oops(input.sprint === 'active' ? 'No sprint is running right now.' : `The sprint “${input.sprint}” does not exist.`);
-    const board = input.board_id ? boardOf(ctx, input.board_id).id : null;
+    const board = input.board_id ? boardOf(ctx, input.board_id, { notebooks: true }).id : null;
     for (const k of ['from', 'to'] as const) if (input[k] && !optDate(input[k])) oops(`Give \`${k}\` as YYYY-MM-DD.`);
     const stats = computeStats(ctx.teamId, { from: input.from ?? null, to: input.to ?? null, assignee, sprint, label: input.label ?? null, board, tz: 0 });
     return { content: statsText(stats), summary: tr(ctx.lang, 'api:summary.stats'), data: stats };
@@ -2513,6 +2536,296 @@ const deleteReportsTool: ToolDef = {
   },
 };
 
+// ───────────────────────── Notizbücher ─────────────────────────
+// Bereiche aus Seiten statt einer Fläche (server/pages.ts). Die KI liest und schreibt Seiten als Markdown wie ein Mensch
+// in der App. Löschen und Wiederherstellen gibt es nur über die API (delete_pages braucht die Lösch-Erlaubnis).
+
+const PAGE_ID = { type: 'string', description: 'ID of the page (from list_pages or search_pages).' };
+const PAGE_MD =
+  'Markdown: # ## ### headings, **bold**, *italic*, ~~strike~~, `code`, - lists, 1. numbered lists, - [ ] and - [x] checklists, > quotes, ``` code blocks, --- lines, ' +
+  'tables (a header row, a separator row like | --- | :---: | ---: |, then one line per row: | a | b | c |; write \\| for a | inside a cell; no line breaks in cells), ' +
+  '[text](https://…) links, [[Page title]] links to a page of the same notebook. Link a board item or another page with its app link (/t/<team>/b/<board>?item=<id> or ?page=<id>).';
+
+/** Wer handelt – Protokoll in der Sprache der Person, Fehlermeldungen für das Modell englisch. */
+const pageWho = (ctx: ToolCtx): PageWho => ({ userId: ctx.userId, actor: actorOf(ctx), ai: true, lang: ctx.lang, errLang: 'en' });
+
+function notebookOf(ctx: ToolCtx, id?: unknown): NotebookRow {
+  const boardId = typeof id === 'string' && id ? id : ctx.boardId;
+  const nb = notebookRow(ctx.teamId, boardId);
+  if (nb) return nb;
+  const b = typeof boardId === 'string' && ID_RE.test(boardId)
+    ? get<{ name: string }>('SELECT name FROM boards WHERE id = ? AND team_id = ?', boardId, ctx.teamId) : undefined;
+  return oops(b
+    ? `“${clip(b.name, 60)}” is a canvas board, not a notebook – use read_board and create_items there. list_pages without board_id lists the notebooks.`
+    : boardId
+      ? `The notebook “${clip(String(boardId), 40)}” does not exist in this team. list_pages without board_id lists the notebooks.`
+      : 'Give board_id – the ID of a notebook (list_pages without board_id lists them).');
+}
+
+function pageOf(ctx: ToolCtx, id: unknown): PageRow {
+  return pageRow(ctx.teamId, id) ?? oops(`The page “${clip(String(id ?? ''), 40)}” does not exist (or is in the trash). list_pages lists the pages of a notebook, search_pages searches all of them.`);
+}
+
+const utc = (ms: number) => `${new Date(ms).toISOString().slice(0, 16).replace('T', ' ')} UTC`;
+const pageTitle = (title: string) => title || 'Untitled';
+
+/** Text höchstens PAGE_LIMITS.toolText Zeichen – sonst gekappt mit einem Hinweis. */
+function pageCap(text: string, more: string): string {
+  const max = PAGE_LIMITS.toolText;
+  return text.length <= max ? text : `${text.slice(0, max).replace(/\n[^\n]*$/, '')}\n\n… (cut – ${more})`;
+}
+
+/** Seitenliste eines Notizbuchs: eine Zeile je Seite, Unterseiten eingerückt. */
+function pageTree(rows: PageRow[]): string {
+  return rows.map((r) => `${'  '.repeat(depthOf(rows, r.id))}- [${r.id}] ${pageTitle(r.title)} · v${r.version}` +
+    `${r.content_actor ? ` · ${r.content_actor}${r.content_ai ? ' (AI)' : ''}` : ''} · ${utc(r.updated_at)}`).join('\n');
+}
+
+/** Eine Seite für Aufrufer, die kein Sprachmodell sind (REST): Inhalt, Aufgaben, Rückverweise und Adresse. */
+const pageData = (r: PageRow) => ({ ...pageDoc(r), url: pageUrl(r.team_id, r.board_id, r.id) || undefined });
+
+/** Konflikte beim gleichzeitigen Schreiben werden zur Meldung an die KI. */
+function pageTool<T>(fn: () => T): T {
+  try {
+    return fn();
+  } catch (e) {
+    if (e instanceof PageConflict) oops(e.message);
+    throw e;
+  }
+}
+
+const listPagesTool: ToolDef = {
+  name: 'list_pages',
+  description:
+    'Lists the pages of a notebook. A notebook is a board of kind notebook: instead of a canvas it consists of pages with formatted text – ideas, brainstorming, meeting notes. ' +
+    'One line per page with ID, title, version and who changed it last; subpages are indented below their page. ' +
+    'Without `board_id` (outside a notebook): all notebooks of the team with their pages. Read a page with read_page, find text with search_pages.',
+  input_schema: {
+    type: 'object',
+    properties: { board_id: { type: 'string', description: 'ID of the notebook. Without it: the open notebook in the chat, otherwise all notebooks.' } },
+    additionalProperties: false,
+  },
+  run(input, ctx) {
+    const here = notebookRow(ctx.teamId, ctx.boardId);
+    const books: NotebookRow[] = input.board_id
+      ? [notebookOf(ctx, input.board_id)]
+      : here ? [here] : all<NotebookRow>("SELECT id, team_id, name, kind FROM boards WHERE team_id = ? AND kind = 'notebook' ORDER BY created_at", ctx.teamId);
+    if (!books.length) {
+      return { content: 'This team has no notebooks yet. create_board with kind “notebook” creates one.', summary: tr(ctx.lang, 'api:summary.pagesListed', { count: 0 }), data: { notebooks: [] } };
+    }
+    let total = 0;
+    const parts: string[] = [];
+    const notebooks = books.map((nb) => {
+      const rows = listPages(nb.id);
+      total += rows.length;
+      const url = appUrl(`/t/${ctx.teamId}/b/${nb.id}`) || undefined;
+      parts.push(`## ${nb.name} (notebook ${nb.id}) · ${rows.length} page${rows.length === 1 ? '' : 's'}${url ? ` · ${url}` : ''}\n${rows.length ? pageTree(rows) : '(no pages yet)'}`);
+      return { id: nb.id, name: nb.name, url, pages: rows.map(pageInfo) };
+    });
+    return {
+      content: pageCap(parts.join('\n\n'), 'name a notebook with board_id'),
+      summary: tr(ctx.lang, 'api:summary.pagesListed', { count: total }),
+      boardId: books.length === 1 ? books[0].id : undefined,
+      data: { notebooks },
+    };
+  },
+};
+
+const readPageTool: ToolDef = {
+  name: 'read_page',
+  description:
+    'Reads a page of a notebook: title, the text as Markdown, version, who changed it last (and whether that was an AI), its place in the notebook, subpages, linked tasks ' +
+    'and what links to it. Always read a page before you change it, and send the version you read as if_version to update_page.',
+  input_schema: { type: 'object', properties: { id: PAGE_ID }, required: ['id'], additionalProperties: false },
+  run(input, ctx) {
+    const row = pageOf(ctx, input.id);
+    const doc = pageData(row);
+    const nb = get<{ name: string }>('SELECT name FROM boards WHERE id = ?', row.board_id)!;
+    const rows = listPages(row.board_id);
+    const byId = new Map(rows.map((r) => [r.id, r]));
+    const path: string[] = [];
+    for (let p = row.parent_id ? byId.get(row.parent_id) : undefined; p && path.length < 5; p = p.parent_id ? byId.get(p.parent_id) : undefined) path.unshift(pageTitle(p.title));
+    const kids = rows.filter((r) => r.parent_id === row.id);
+    const head = [
+      `Page “${pageTitle(row.title)}” [${row.id}] in notebook “${nb.name}” (${row.board_id})${path.length ? ` · under ${path.join(' › ')}` : ''}`,
+      `version ${row.version}${row.content_actor ? ` · changed by ${row.content_actor}${row.content_ai ? ' (AI)' : ''}` : ''} · ${utc(row.updated_at)}${doc.url ? ` · ${doc.url}` : ''}`,
+      ...(kids.length ? [`Subpages: ${kids.map((k) => `[${k.id}] ${pageTitle(k.title)}`).join(', ')}`] : []),
+      ...(doc.tasks.length ? [`Linked tasks: ${doc.tasks.map((t) => `${t.num ? `#${t.num} ` : ''}“${t.title}” (${t.status}, ${t.id})`).join('; ')}`] : []),
+      ...(doc.backlinks.length ? [`Linked from: ${doc.backlinks.map((b) => (b.kind === 'page' ? `page “${pageTitle(b.title)}” [${b.id}]` : `item “${b.title}” on “${b.boardName}” [${b.boardId}:${b.id}]`)).join('; ')}`] : []),
+    ].join('\n');
+    const body = row.body.trim() ? pageCap(row.body, `full text: GET /api/v1/boards/${row.board_id}/pages/${row.id}`) : '(empty page)';
+    return { content: `${head}\n\n---\n\n${body}`, summary: tr(ctx.lang, 'api:summary.pageRead', { title: clip(pageTitle(row.title), 60) }), boardId: row.board_id, data: { page: doc } };
+  },
+};
+
+const createPagesTool: ToolDef = {
+  name: 'create_pages',
+  description:
+    `Creates pages in a notebook (at most ${PAGE_LIMITS.createPerCall} per call, all or nothing) – for ideas, brainstorming, meeting notes, summaries. ` +
+    'Each page has a title and a text as Markdown. New pages go to the end; `after` places one after a sibling, `parent` or `parent_index` makes it a subpage ' +
+    `(at most ${PAGE_LIMITS.depth} levels). Everyone who has the notebook open sees the pages right away.`,
+  input_schema: {
+    type: 'object',
+    properties: {
+      board_id: { type: 'string', description: 'ID of the notebook. In the chat: the open notebook if you leave it out.' },
+      pages: {
+        type: 'array',
+        description: `The pages in order (1 to ${PAGE_LIMITS.createPerCall}).`,
+        items: {
+          type: 'object',
+          properties: {
+            title: { type: 'string', description: `Title (at most ${PAGE_LIMITS.title} characters).` },
+            body: { type: 'string', description: `The text. ${PAGE_MD}` },
+            parent: { type: 'string', description: 'ID of an existing page – the new page becomes its subpage.' },
+            parent_index: { type: 'integer', description: 'Instead of parent: position (from 0) of a page earlier in this list – for a page with subpages in one call.' },
+            after: { type: 'string', description: 'ID of a sibling page to place this one right after. Without it: at the end.' },
+          },
+          additionalProperties: false,
+        },
+      },
+    },
+    required: ['pages'],
+    additionalProperties: false,
+  },
+  run(input, ctx) {
+    const nb = notebookOf(ctx, input.board_id);
+    if (!rateLimit(`pages:${ctx.teamId}:${ctx.userId ?? (ctx.keyId ? `key:${ctx.keyId}` : ctx.actor)}`, 60, 60_000)) oops('Too many new pages: at most 60 per minute. Wait a moment.');
+    const made = createPages(nb, (input.pages as any[]).map((p) => ({ title: p.title, body: p.body, parent: p.parent, parentIndex: p.parent_index, after: p.after })), pageWho(ctx), oops);
+    const lines = made.map((r) => `[${r.id}] ${pageTitle(r.title)}${r.parent_id ? ` (under ${r.parent_id})` : ''}`);
+    return {
+      content: `Created ${made.length} page${made.length === 1 ? '' : 's'} in “${nb.name}”:\n${lines.join('\n')}`,
+      summary: made.length === 1 ? tr(ctx.lang, 'api:summary.pageCreated', { title: clip(pageTitle(made[0].title), 60) }) : tr(ctx.lang, 'api:summary.pagesCreated', { count: made.length }),
+      boardId: nb.id,
+      data: { pages: made.map(pageData) },
+    };
+  },
+};
+
+const updatePageTool: ToolDef = {
+  name: 'update_page',
+  description:
+    'Changes a page: `title`, the whole text (`body`) or adds to it (`append` at the end, `prepend` at the top – e.g. new notes without rewriting the rest). ' +
+    '`parent` and `after` move it (with its subpages). Send the version from read_page as `if_version`: if someone changed the page in the meantime, nothing is saved ' +
+    'and you get the current version. Earlier versions are kept – people can restore them in the app.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      id: PAGE_ID,
+      title: { type: 'string', description: `New title (at most ${PAGE_LIMITS.title} characters).` },
+      body: { type: 'string', description: `The whole new text – replaces the old one. ${PAGE_MD}` },
+      append: { type: 'string', description: 'Markdown added at the end (not together with body). Table rows (| a | b |) right after a table at the end of the page become new rows of that table.' },
+      prepend: { type: 'string', description: 'Markdown added at the top (not together with body).' },
+      if_version: { type: 'integer', description: 'The version you read (read_page). If the page has a newer one, nothing is saved.' },
+      parent: { type: 'string', description: 'Move it under this page (ID); an empty text moves it to the top level.' },
+      after: { type: 'string', description: 'Move it right after this sibling page (ID); “first” puts it first.' },
+    },
+    required: ['id'],
+    additionalProperties: false,
+  },
+  run(input, ctx) {
+    let row = pageOf(ctx, input.id);
+    const who = pageWho(ctx);
+    const edit = ['title', 'body', 'append', 'prepend'].some((k) => input[k] !== undefined);
+    const move = input.parent !== undefined || input.after !== undefined;
+    if (!edit && !move) oops('Nothing to change: give title, body, append, prepend, parent or after.');
+    let changed = false;
+    if (edit) {
+      const out = pageTool(() => updatePage(row, { title: input.title, body: input.body, append: input.append, prepend: input.prepend, ifVersion: input.if_version }, who, oops));
+      row = out.row;
+      changed = out.changed;
+    } else if (input.if_version !== undefined && Number(input.if_version) !== row.version) {
+      oops(new PageConflict(row).message);
+    }
+    if (move) {
+      row = movePage(row, { parent: input.parent, after: input.after }, who, oops);
+      changed = true;
+    }
+    const url = pageUrl(row.team_id, row.board_id, row.id);
+    return {
+      content: changed
+        ? `Saved page “${pageTitle(row.title)}” [${row.id}] – now version ${row.version}${url ? ` (${url})` : ''}.`
+        : `No change – the page already looks like this (version ${row.version}).`,
+      summary: tr(ctx.lang, 'api:summary.pageUpdated', { title: clip(pageTitle(row.title), 60) }),
+      boardId: row.board_id,
+      data: { page: pageData(row), changed },
+    };
+  },
+};
+
+const searchPagesTool: ToolDef = {
+  name: 'search_pages',
+  description:
+    'Searches the titles and texts of all pages in the team\'s notebooks (or one notebook with board_id). Every word must appear; title matches come first. ' +
+    'Per match: page ID, title, notebook, where it sits and a text passage. Continue with read_page. search_items searches the items on canvas boards.',
+  input_schema: {
+    type: 'object',
+    properties: {
+      query: { type: 'string', description: 'Search words (case-insensitive).' },
+      board_id: { type: 'string', description: 'Only search this notebook.' },
+      limit: { type: 'integer', description: `At most this many matches (default ${PAGE_LIMITS.searchHits}, maximum 100).` },
+    },
+    required: ['query'],
+    additionalProperties: false,
+  },
+  run(input, ctx) {
+    const boardId = input.board_id ? notebookOf(ctx, input.board_id).id : null;
+    if (!String(input.query ?? '').trim()) oops('`query` is empty.');
+    const hits = searchPages(ctx.teamId, input.query, { boardId, limit: intIn(input.limit, 1, 100, PAGE_LIMITS.searchHits) });
+    const content = hits.length
+      ? hits.map((h) => `[${h.id}] “${pageTitle(h.title)}” · notebook “${h.boardName}” (${h.boardId})${h.path ? ` · ${h.path}` : ''}\n  ${h.snippet}`).join('\n')
+      : 'No page matches.';
+    return {
+      content,
+      summary: hits.length ? tr(ctx.lang, 'api:summary.searchHits', { count: hits.length }) : tr(ctx.lang, 'api:summary.noHits'),
+      data: { hits: hits.map((h) => ({ ...h, url: pageUrl(ctx.teamId, h.boardId, h.id) || undefined })) },
+    };
+  },
+};
+
+const deletePagesTool: ToolDef = {
+  name: 'delete_pages',
+  description: 'Moves pages with their subpages to the trash of their notebook (up to 50 ids). They can be restored for 30 days (restore_page).',
+  apiOnly: true,
+  input_schema: {
+    type: 'object',
+    properties: { ids: { type: 'array', items: { type: 'string' }, description: 'IDs of the pages.' } },
+    required: ['ids'],
+    additionalProperties: false,
+  },
+  run(input, ctx) {
+    const ids: string[] = [...new Set<string>(input.ids)];
+    if (!ids.length) oops('`ids` is empty.');
+    if (ids.length > 50) oops('At most 50 pages per call.');
+    // Erst alles prüfen, dann löschen – ein Fehler soll nichts halb löschen
+    const rows = ids.map((id) => pageOf(ctx, id));
+    const out = deletePages(rows, pageWho(ctx));
+    const result = { deleted: out.pages.map((r) => ({ id: r.id, boardId: r.board_id, title: r.title, parentId: r.parent_id })), restoreUntil: Date.now() + PAGE_LIMITS.trashDays * 86_400_000 };
+    return {
+      content: `Moved ${out.pages.length} page${out.pages.length === 1 ? '' : 's'} (subpages included) to the trash: ${out.pages.map((r) => `[${r.id}] ${pageTitle(r.title)}`).join(', ')}. ` +
+        `restore_page brings them back for ${PAGE_LIMITS.trashDays} days (id of the page you deleted).`,
+      summary: tr(ctx.lang, 'api:summary.pagesDeleted', { count: out.pages.length }),
+      boardId: rows[0].board_id,
+      data: result,
+    };
+  },
+};
+
+const restorePageTool: ToolDef = {
+  name: 'restore_page',
+  description: 'Brings a deleted page back from the trash, with the subpages deleted together with it. If its parent page is gone, it comes back at the top level.',
+  apiOnly: true,
+  input_schema: { type: 'object', properties: { id: { type: 'string', description: 'ID of the deleted page.' } }, required: ['id'], additionalProperties: false },
+  run(input, ctx) {
+    const row = restorePage(ctx.teamId, input.id, pageWho(ctx), oops);
+    return {
+      content: `Restored page “${pageTitle(row.title)}” [${row.id}].`,
+      summary: tr(ctx.lang, 'api:summary.pageRestored', { title: clip(pageTitle(row.title), 60) }),
+      boardId: row.board_id,
+      data: { page: pageData(row) },
+    };
+  },
+};
+
 const TASK_FIELDS = {
   title: { type: 'string' },
   description: { type: 'string' },
@@ -2916,7 +3229,7 @@ const markWorking: ToolDef = {
     additionalProperties: false,
   },
   run(input, ctx) {
-    const boardId = input.board_id ? boardOf(ctx, input.board_id).id : input.task_id && !input.item_id ? null : ctx.boardId || null;
+    const boardId = input.board_id ? boardOf(ctx, input.board_id, { notebooks: true }).id : input.task_id && !input.item_id ? null : ctx.boardId || null;
     let mark: ReturnType<typeof setMark>;
     try {
       mark = setMark(ctx.teamId, { userId: ctx.userId, actor: ctx.actor, ai: true }, { boardId, itemId: input.item_id, taskId: input.task_id }, input.note, input.minutes);
@@ -2984,15 +3297,17 @@ const getActivity: ToolDef = {
 const TOOLS: ToolDef[] = [
   arrangeItems, createDiagram, createErModel, createItems, createTasks, endWorking, getCodeMap, listCode, listRepos, listTimeline, lookupFile, markWorking, readCode, saveEvents, getActivity, getBriefing, getItem, getKnowledgeGraph, getOverview, getStats, getStructureTool, groupItems, listTasks, moveItems, readBoard, saveSprint,
   searchItemsTool, tidyBoard, updateItems, updateRepo, updateTasks, viewImage, createReportTool, getReportTool, listReportsTool, updateReportTool,
+  createPagesTool, listPagesTool, readPageTool, searchPagesTool, updatePageTool,
 ].sort((a, b) => a.name.localeCompare(b.name));
 /** Lesende Werkzeuge (und die Markierung selbst) bekommen keinen Hinweis auf Markierungen anderer. Berichte und Repo-Beschreibungen schreiben nicht auf Boards. */
 const NO_MARK_NOTICE = new Set([
   'get_briefing', 'search_items', 'get_overview', 'read_board', 'get_item', 'get_structure', 'view_image', 'list_tasks', 'list_timeline', 'get_activity',
   'mark_working', 'end_working', 'lookup_file', 'get_project_map', 'get_stats', 'list_code', 'read_code', 'get_code_map', 'list_repos', 'update_repo', 'export_tasks', 'get_knowledge_graph',
   'list_reports', 'get_report', 'create_report', 'update_report',
+  'list_pages', 'read_page', 'search_pages',
 ]);
 /** Zusätzlich über die API erreichbar – Claude im Chat bekommt diese Werkzeuge nicht (er soll nichts löschen können). */
-const API_TOOLS: ToolDef[] = [deleteEvents, deleteItems, deleteReportsTool, exportTasks, getProjectMap, updateConnections];
+const API_TOOLS: ToolDef[] = [deleteEvents, deleteItems, deletePagesTool, deleteReportsTool, exportTasks, getProjectMap, restorePageTool, updateConnections];
 const BY_NAME = new Map([...TOOLS, ...API_TOOLS].map((t) => [t.name, t]));
 
 /** Werkzeug-Beschreibungen für die API. */

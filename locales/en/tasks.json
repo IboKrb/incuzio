@@ -112,7 +112,8 @@
     "draw": "Drawing",
     "frame": "Frame",
     "checklist": "Checklist",
-    "entity": "Table"
+    "entity": "Table",
+    "page": "Page"
   },
   "modal": {
     "editTitle": "Edit task",

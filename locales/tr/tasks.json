@@ -112,7 +112,8 @@
     "draw": "Çizim",
     "frame": "Çerçeve",
     "checklist": "Kontrol listesi",
-    "entity": "Tablo"
+    "entity": "Tablo",
+    "page": "Sayfa"
   },
   "modal": {
     "editTitle": "Görevi düzenle",

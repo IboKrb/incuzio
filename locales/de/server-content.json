@@ -157,7 +157,18 @@
       "sprint": "Sprint-Bericht: {{name}}",
       "weekly": "Wochenstatus {{range}}",
       "project": "Projektstand {{date}}"
-    }
+    },
+    "notebookCreated": "hat das Notizbuch „{{board}}“ angelegt",
+    "pageCreated": "hat die Seite „{{page}}“ in „{{board}}“ angelegt",
+    "pagesCreated_one": "hat {{count}} Seite in „{{board}}“ angelegt",
+    "pagesCreated_other": "hat {{count}} Seiten in „{{board}}“ angelegt",
+    "pageUpdated": "hat die Seite „{{page}}“ in „{{board}}“ bearbeitet",
+    "pageDeleted": "hat die Seite „{{page}}“ in „{{board}}“ gelöscht",
+    "pageDeletedWith_one": "hat die Seite „{{page}}“ und {{count}} Unterseite in „{{board}}“ gelöscht",
+    "pageDeletedWith_other": "hat die Seite „{{page}}“ und {{count}} Unterseiten in „{{board}}“ gelöscht",
+    "pageRestored": "hat die Seite „{{page}}“ in „{{board}}“ wiederhergestellt",
+    "pageVersionRestored": "hat eine frühere Fassung der Seite „{{page}}“ in „{{board}}“ zurückgeholt",
+    "pageTaskLinked": "hat die Aufgabe „{{task}}“ mit der Seite „{{page}}“ verknüpft"
   },
   "review": {
     "noKind": "keine",
@@ -478,6 +489,23 @@
       "setGoal": "Sprint-Ziel festlegen",
       "assignTasks": "Aufgaben verteilen",
       "checkResult": "Ergebnis prüfen"
+    },
+    "notebook": {
+      "blank": {
+        "first": "Erste Seite"
+      },
+      "ideas": {
+        "collect": "Ideen sammeln",
+        "collectBody": "Erst sammeln, dann sortieren – eine Idee pro Zeile, nichts ist zu klein.\n\n- \n- \n- ",
+        "rate": "Bewerten",
+        "rateBody": "Welche Ideen lohnen sich? Markiere die Favoriten **fett** und notiere, warum.\n\n## Top 3\n\n1. \n2. \n3. \n\n## Später\n\n- ",
+        "next": "Nächste Schritte",
+        "nextBody": "Was passiert jetzt, und wer macht es? Mach aus jedem Schritt eine Aufgabe.\n\n- [ ] \n- [ ] "
+      },
+      "meetings": {
+        "overview": "Besprechungen",
+        "overviewBody": "Eine Unterseite je Besprechung. Neue Besprechungsseiten bringen eine Gliederung für Themen, Entscheidungen und Aufgaben mit.\n\n## Demnächst\n\n- "
+      }
     }
   },
   "reports": {
@@ -675,6 +703,24 @@
     },
     "file": {
       "ascii": "bericht"
+    }
+  },
+  "notebook": {
+    "untitled": "Ohne Titel",
+    "meeting": {
+      "title": "Besprechung {{date}}",
+      "date": "Datum",
+      "people": "Dabei",
+      "topics": "Themen",
+      "decisions": "Entscheidungen",
+      "tasks": "Aufgaben"
+    },
+    "table": {
+      "title": "Tabelle",
+      "item": "Eintrag",
+      "who": "Wer",
+      "due": "Bis wann",
+      "note": "Notiz"
     }
   }
 }

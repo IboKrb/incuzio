@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { create } from 'zustand';
 import {
   BookOpen, Box, Briefcase, Brush, Bug, CalendarDays, Castle, ChartColumn, CircleAlert, CircleCheck, Clapperboard, CodeXml, Compass,
-  Dices, Flame, Gamepad2, Gem, Ghost, GraduationCap, House, Info, Layers, Lightbulb, Map as MapIcon, Megaphone, Mountain, Music, Palette,
+  Dices, Flame, Gamepad2, Gem, Ghost, GraduationCap, House, Info, Layers, Lightbulb, Map as MapIcon, Megaphone, Mountain, Music, NotebookPen, Palette,
   Presentation, Puzzle, Rocket, Scroll, Skull, Sparkles, Swords, Target, Trophy, Users, WandSparkles, X, Zap,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
@@ -280,6 +280,7 @@ export const BOARD_ICONS: Record<string, LucideIcon> = {
   bug: Bug, layers: Layers, palette: Palette, brush: Brush, film: Clapperboard, music: Music, sparkles: Sparkles, compass: Compass,
   puzzle: Puzzle, box: Box, trophy: Trophy, flame: Flame, zap: Zap, gem: Gem, mountain: Mountain,
   gamepad: Gamepad2, swords: Swords, scroll: Scroll, castle: Castle, ghost: Ghost, skull: Skull, wand: WandSparkles, dice: Dices,
+  notebook: NotebookPen,
 };
 /** Name eines Symbols aus BOARD_ICONS für Screenreader und Tooltips (common:boardIcon.*); unbekannte IDs bleiben, wie sie sind. */
 export function boardIconLabel(name: string): string {

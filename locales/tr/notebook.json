@@ -1,0 +1,137 @@
+{
+  "kind": "Not defteri",
+  "untitled": "Başlıksız",
+  "someone": "biri",
+  "ai": "YZ",
+  "askClaude": "Claude ile yaz",
+  "loadFailed": "Not defteri yüklenemedi.",
+  "saveFailed": "Sayfa kaydedilemedi.",
+  "tooLong": "Sayfa çok uzun (en fazla {{max}} karakter). Birkaç sayfaya böl.",
+  "titlePlaceholder": "Sayfa başlığı",
+  "editorLabel": "Sayfa metni",
+  "editorPlaceholder": "Yazmaya başla – ya da başlık için #, liste için -, kontrol listesi için [] yaz …",
+  "linkHint": "[[Sayfa başlığı]] başka bir sayfaya bağlantı verir. Ctrl/⌘ + tık bir bağlantıyı açar.",
+  "save": {
+    "saving": "Kaydediliyor …",
+    "dirty": "Henüz kaydedilmedi",
+    "saved": "Kaydedildi",
+    "error": "Kaydedilmedi"
+  },
+  "meta": {
+    "changed": "{{name}} tarafından {{ago}} değiştirildi",
+    "created": "{{ago}} oluşturuldu"
+  },
+  "conflict": {
+    "text": "{{name}} sen yazarken bu sayfayı değiştirdi. Kendi sürümünü korursan diğeri “Önceki sürümler” altında kalır.",
+    "textAnon": "Biri sen yazarken bu sayfayı değiştirdi. Kendi sürümünü korursan diğeri “Önceki sürümler” altında kalır.",
+    "theirs": "Benimkini at",
+    "mine": "Benimkini koru"
+  },
+  "tree": {
+    "label": "Sayfalar",
+    "empty": "Henüz sayfa yok.",
+    "newPage": "Yeni sayfa",
+    "moreNew": "Diğer sayfa türleri",
+    "blank": "Boş sayfa",
+    "meeting": "Toplantı notu",
+    "table": "Tablo",
+    "options": "Sayfa seçenekleri",
+    "toggle": "Alt sayfaları göster veya gizle",
+    "addSub": "Alt sayfa ekle",
+    "up": "Yukarı taşı",
+    "down": "Aşağı taşı",
+    "indent": "Alt sayfa yap",
+    "outdent": "Bir seviye yukarı",
+    "aiChanged": "En son {{name}} değiştirdi (YZ)"
+  },
+  "search": {
+    "placeholder": "Sayfalarda ara",
+    "none": "Sayfa bulunamadı."
+  },
+  "toolbar": {
+    "label": "Biçimlendirme",
+    "h1": "Başlık 1",
+    "h2": "Başlık 2",
+    "h3": "Başlık 3",
+    "paragraph": "Normal metin",
+    "bold": "Kalın",
+    "italic": "İtalik",
+    "strike": "Üstü çizili",
+    "code": "Kod",
+    "bullets": "Madde işaretli liste",
+    "numbers": "Numaralı liste",
+    "checklist": "Kontrol listesi",
+    "quote": "Alıntı",
+    "codeBlock": "Kod bloğu",
+    "line": "Ayırıcı çizgi",
+    "table": "Tablo ekle",
+    "link": "Bağlantı",
+    "unlink": "Bağlantıyı kaldır",
+    "task": "Seçimden görev"
+  },
+  "table": {
+    "label": "Tablo",
+    "column": "Sütun {{n}}",
+    "rowAbove": "Üste satır ekle",
+    "rowBelow": "Alta satır ekle",
+    "colLeft": "Sola sütun ekle",
+    "colRight": "Sağa sütun ekle",
+    "deleteRow": "Satırı sil",
+    "deleteCol": "Sütunu sil",
+    "deleteTable": "Tabloyu sil",
+    "hint": "Tab bir sonraki hücreye, Enter alttaki satıra geçer – sonda yeni bir satır oluşur."
+  },
+  "link": {
+    "title": "Bağlantı ekle",
+    "url": "Web adresi",
+    "insert": "Ekle",
+    "page": "Ya da bu not defterinden bir sayfaya bağlantı ver",
+    "pageSearch": "Sayfa ara"
+  },
+  "tasks": {
+    "title": "Görevler",
+    "empty": "Bağlı görev yok.",
+    "link": "Görev bağla",
+    "linked": "Görev bağlandı",
+    "unlink": "Bağlantıyı kaldır",
+    "modalTitle": "Görev bağla",
+    "newTask": "Yeni görev",
+    "newPlaceholder": "Ne yapılması gerekiyor?",
+    "create": "Oluştur",
+    "existing": "Ya da mevcut bir görevi bağla",
+    "search": "Görev ara",
+    "none": "Uygun görev yok."
+  },
+  "backlinks": {
+    "title": "Buraya bağlananlar",
+    "empty": "Henüz hiçbir sayfa veya öğe buraya bağlanmıyor."
+  },
+  "versions": {
+    "title": "Önceki sürümler",
+    "intro": "Sayfayı başka biri değiştirmeden önce eski hâli burada saklanır – kendin yazarken en fazla 15 dakikada bir. Görmek için bir sürüm seç, gerekirse geri getir.",
+    "empty": "Henüz önceki sürüm yok.",
+    "restore": "Bu sürümü geri yükle",
+    "restored": "Sürüm geri yüklendi"
+  },
+  "trash": {
+    "title": "Çöp kutusu",
+    "intro": "Silinen sayfalar {{days}} gün burada kalır ve geri getirilebilir.",
+    "empty": "Çöp kutusu boş.",
+    "restore": "Geri getir",
+    "restored": "Sayfa geri getirildi",
+    "by": "{{name}} tarafından {{ago}} silindi",
+    "children_one": "{{count}} alt sayfayla",
+    "children_other": "{{count}} alt sayfayla"
+  },
+  "delete": {
+    "title": "“{{name}}” silinsin mi?",
+    "text": "Sayfa çöp kutusuna gider ve orada {{days}} gün boyunca geri getirilebilir.",
+    "textKids": "Sayfa ve alt sayfaları çöp kutusuna gider ve orada {{days}} gün boyunca geri getirilebilir.",
+    "confirm": "Sayfayı sil",
+    "done": "Sayfa çöp kutusuna taşındı"
+  },
+  "start": {
+    "title": "Bu not defteri henüz boş",
+    "text": "Boş bir sayfayla ya da toplantı notuyla başla – Claude da buraya yazabilir."
+  }
+}

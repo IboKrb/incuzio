@@ -28,6 +28,7 @@ import type { Card, Notation } from '../../shared/er.ts';
 import { addField, addForeignKey, copySql, importSql, makeJunction, PRESETS, setRelation } from './er-actions.ts';
 import { Canvas } from './Canvas.tsx';
 import { AssistantPanel } from './Assistant.tsx';
+import NotebookPage from '../notebook/NotebookPage.tsx';
 import { OutlinePanel } from './Outline.tsx';
 import { DetailsPanel } from './Details.tsx';
 import { BoardMarksButton } from './marks.tsx';
@@ -848,7 +849,15 @@ function Lightbox() {
 
 // ───────────────────────── Seite ─────────────────────────
 
+/** Ein Bereich ist entweder eine freie Fläche oder ein Notizbuch aus Seiten – hier wird entschieden, was gezeigt wird. */
 export default function BoardPage() {
+  const { teamId = '', boardId = '' } = useParams();
+  const kind = useTeam((s) => s.boards.find((b) => b.id === boardId)?.kind);
+  if (kind === 'notebook') return <NotebookPage key={boardId} teamId={teamId} boardId={boardId} />;
+  return <CanvasPage />;
+}
+
+function CanvasPage() {
   const { t } = useTranslation('board');
   const { teamId = '', boardId = '' } = useParams();
   const exists = useTeam((s) => s.boards.some((b) => b.id === boardId));

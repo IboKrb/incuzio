@@ -2,7 +2,7 @@
 
 > This file is generated from `server/api-catalog.ts` (`npm run docs`). Please change it there, not here.
 
-Interface for bots, scripts and AI systems that work on the board like a person: create boards, read content, create notes, shapes, frames and whole diagrams, move and connect items, comment, upload and download files, export boards as JSON, SVG, PNG or PDF, maintain tasks and sprints, create reports (sprint report, weekly status, project status), fetch activity.
+Interface for bots, scripts and AI systems that work on the board like a person: create boards, read content, create notes, shapes, frames and whole diagrams, move and connect items, comment, upload and download files, export boards as JSON, SVG, PNG or PDF, read and write the pages of notebooks, maintain tasks and sprints, create reports (sprint report, weekly status, project status), fetch activity.
 
 **Base address:** `https://incuzio.example.com/api/v1`
 
@@ -73,6 +73,13 @@ Interface for bots, scripts and AI systems that work on the board like a person:
 | `GET` | [`/reports/:reportId`](#getreport) | Read a report (JSON, Markdown or PDF) | yes |
 | `PATCH` | [`/reports/:reportId`](#updatereport) | Rename a report or write its conclusion | yes |
 | `DELETE` | [`/reports/:reportId`](#deletereport) | Delete a report (only with permission to delete) | yes |
+| `GET` | [`/boards/:boardId/pages`](#listpages) | Pages of a notebook | yes |
+| `POST` | [`/boards/:boardId/pages`](#createpages) | Write new pages | yes |
+| `GET` | [`/pages/search`](#searchpages) | Search the notebooks | yes |
+| `GET` | [`/boards/:boardId/pages/:pageId`](#getpage) | Read a page | yes |
+| `PATCH` | [`/boards/:boardId/pages/:pageId`](#updatepage) | Change or move a page | yes |
+| `DELETE` | [`/boards/:boardId/pages/:pageId`](#deletepage) | Delete a page (only with permission to delete) | yes |
+| `POST` | [`/boards/:boardId/pages/:pageId/restore`](#restorepage) | Restore a deleted page | yes |
 
 ## Basics
 
@@ -84,7 +91,7 @@ Interface for bots, scripts and AI systems that work on the board like a person:
 
 **Formats.** Responses are JSON (UTF-8); only the file download and the exports return the file itself. Points in time are milliseconds since 1970 (like `Date.now()`), calendar days have the form YYYY-MM-DD. IDs are short strings. Positions and sizes on the board are pixels at 100 % zoom; x grows to the right, y downwards.
 
-**Deleting.** Only a key an admin has allowed it for can delete items on the board (in the app: Settings → Integrations → API keys → “May delete”). Deleted items stay in the board's trash for 30 days and can be restored through the API. The same permission is needed to delete events and saved reports; reports are gone for good. The API can't delete boards, tasks, sprints or comments.
+**Deleting.** Only a key an admin has allowed it for can delete items on the board (in the app: Settings → Integrations → API keys → “May delete”). Deleted items stay in the board's trash for 30 days and can be restored through the API. The same permission is needed to delete events, pages of notebooks (trash, 30 days) and saved reports; reports are gone for good. The API can't delete boards, tasks, sprints or comments.
 
 **From the browser.** The API is meant for calls from servers and scripts. Web pages on other addresses can't call it directly from the browser (no CORS).
 
@@ -97,7 +104,8 @@ Interface for bots, scripts and AI systems that work on the board like a person:
 3. Flows and architectures: `POST /boards/:boardId/diagrams` takes nodes and connections and arranges them itself – that is more reliable than single items with coordinates.
 4. Connect: `POST /boards/:boardId/connections` draws labeled arrows between existing items. They follow their items when those are moved.
 5. Tidy up: `POST /boards/:boardId/tidy` sorts out diagrams (layers, right-angled arrows, nothing overlaps) – useful at the end too if connected items were created one by one. `POST /boards/:boardId/arrange` arranges loose items into a grid, row or column. Frames are groups; `POST /boards/:boardId/groups` puts one around items that belong together. `DELETE /boards/:boardId/items` moves to the trash – only with a key that may delete.
-6. Everything the API does, the people on the board see right away; the activity log lists it under the API key's name.
+6. Notebooks: boards with `kind` notebook consist of pages with formatted text instead of items. `GET /boards/:boardId/pages` lists them, `GET …/pages/:pageId` reads one as Markdown, `POST …/pages` writes new ones, `PATCH …/pages/:pageId` changes one (`append` adds notes at the end; send `ifVersion`), `GET /pages/search` searches all notebooks.
+7. Everything the API does, the people on the board see right away; the activity log lists it under the API key's name.
 
 ## MCP access for AI agents
 
@@ -105,7 +113,7 @@ Agents that speak the Model Context Protocol (Claude Code, claude.ai, Cursor, yo
 
 - **Address:** `https://incuzio.example.com/mcp` · transport: Streamable HTTP (stateless, without a session)
 - **Authentication:** the same API key as here, in the header `Authorization: Bearer qb_…` (alternatively `X-API-Key`). No OAuth.
-- **Tools:** The same capabilities as this REST API as MCP tools: read the overview, map and content of a board, look at images, create items and whole diagrams, move, arrange and connect them, tidy up messy diagrams (`incuzio_tidy_board`, with arrow colors if you like), form groups (`incuzio_group_items`), draw ER models (`incuzio_create_er_model`, also from SQL), read the timeline and add events (`incuzio_list_timeline`, `incuzio_save_events`), comment, create boards, maintain tasks and sprints, create reports and write their conclusion (`incuzio_create_report`, `incuzio_update_report`), trash. All tools start with `incuzio_` and describe themselves. Deleting is only available for keys an admin has allowed it for. `incuzio_upload_from_url` fetches images and files from a public web address onto the board; files that only exist locally go through the REST API.
+- **Tools:** The same capabilities as this REST API as MCP tools: read the overview, map and content of a board, look at images, create items and whole diagrams, move, arrange and connect them, tidy up messy diagrams (`incuzio_tidy_board`, with arrow colors if you like), form groups (`incuzio_group_items`), draw ER models (`incuzio_create_er_model`, also from SQL), read the timeline and add events (`incuzio_list_timeline`, `incuzio_save_events`), comment, create boards, maintain tasks and sprints, create reports and write their conclusion (`incuzio_create_report`, `incuzio_update_report`), read and write the pages of notebooks (`incuzio_list_pages`, `incuzio_read_page`, `incuzio_create_pages`, `incuzio_update_page`, `incuzio_search_pages`), trash. All tools start with `incuzio_` and describe themselves. Deleting is only available for keys an admin has allowed it for. `incuzio_upload_from_url` fetches images and files from a public web address onto the board; files that only exist locally go through the REST API.
 - **Protocol:** The server serves version 2026-07-28 and older clients (2025) at the same address. It answers `GET` and `DELETE` with 405 because there are no sessions.
 
 Set it up in Claude Code:
@@ -239,6 +247,7 @@ Response:
       "id": "4pXa91LmQz0c",
       "name": "Moodboard",
       "description": "References and mood",
+      "kind": "canvas",
       "itemCount": 42,
       "updatedAt": 1794704400000,
       "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/4pXa91LmQz0c"
@@ -289,7 +298,7 @@ Response:
 
 `GET /boards` · success: 200
 
-All of the team's boards with ID, name, description, number of items, time of the last change and address in the app. You need the ID for everything that happens on a board.
+All of the team's boards with ID, name, description, `kind`, number of items (notebooks: number of pages), time of the last change and address in the app. You need the ID for everything that happens on a board. `kind` is `canvas` for a free canvas with items or `notebook` for a board made of pages (GET /boards/:boardId/pages).
 
 ```bash
 curl "https://incuzio.example.com/api/v1/boards" \
@@ -305,6 +314,7 @@ Response:
       "id": "4pXa91LmQz0c",
       "name": "Moodboard",
       "description": "References and mood",
+      "kind": "canvas",
       "itemCount": 42,
       "updatedAt": 1794704400000,
       "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/4pXa91LmQz0c"
@@ -318,13 +328,15 @@ Response:
 
 `POST /boards` · success: 201
 
-Creates a new, empty board in the team – for an architecture, a user flow or a new topic, say. It appears for everyone in the team right away. You need the `id` from the response for everything else.
+Creates a new board in the team: an empty canvas – for an architecture, a user flow or a new topic, say – or, with `kind` notebook, a notebook of pages for ideas, brainstorming and meeting notes. It appears for everyone in the team right away. You need the `id` from the response for everything else.
 
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `name` | JSON body | string | yes | Name of the board (at most 60 characters). |
 | `description` | JSON body | string | – | Short description (at most 200 characters). |
 | `color` | JSON body | string | – | Color of the board card (default yellow). Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
+| `kind` | JSON body | string | – | `canvas` (default): a free canvas for items. `notebook`: pages with formatted text – for ideas, brainstorming and meeting notes (see /boards/:boardId/pages). Allowed: `canvas`, `notebook`. |
+| `template` | JSON body | string | – | Only for notebooks, the first pages in the language of the request: `blank` (one empty page, default), `ideas` (collect, rate, next steps), `meetings` (an overview with a first meeting page). Allowed: `blank`, `ideas`, `meetings`. |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards" \
@@ -341,6 +353,7 @@ Response:
     "id": "4pXa91LmQz0c",
     "name": "Architecture",
     "description": "System overview",
+    "kind": "canvas",
     "itemCount": 0,
     "updatedAt": 1794704400000,
     "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/4pXa91LmQz0c"
@@ -377,6 +390,7 @@ Response:
     "id": "4pXa91LmQz0c",
     "name": "Moodboard forest level",
     "description": "References and mood",
+    "kind": "canvas",
     "itemCount": 42,
     "updatedAt": 1794704400000,
     "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/4pXa91LmQz0c"
@@ -3686,6 +3700,380 @@ Response:
 }
 ```
 
+<a id="listpages"></a>
+### Pages of a notebook
+
+`GET /boards/:boardId/pages` · success: 200
+
+All pages of a notebook in the order of the page list (each page, then its subpages) – without their text. `parentId` is the page above (null = top level), `version` grows with every change of title or text, `changedBy`/`changedByAi` say who changed it last. `trash` lists deleted pages that can still be restored (30 days). A canvas board returns 400.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+
+```bash
+curl "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages" \
+  -H "Authorization: Bearer qb_YOUR_KEY"
+```
+
+Response:
+
+```json
+{
+  "notebook": {
+    "id": "Nb6rT2kWq9Lm",
+    "name": "Team notes",
+    "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm"
+  },
+  "pages": [
+    {
+      "id": "Pg1aK4mZx7Hc",
+      "boardId": "Nb6rT2kWq9Lm",
+      "parentId": null,
+      "title": "Meetings",
+      "position": 1,
+      "version": 4,
+      "createdAt": 1796630400000,
+      "updatedAt": 1796641200000,
+      "changedBy": "Mia",
+      "changedByAi": false,
+      "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt"
+    },
+    {
+      "id": "Pg3vX8nLq5Rt",
+      "boardId": "Nb6rT2kWq9Lm",
+      "parentId": "Pg1aK4mZx7Hc",
+      "title": "Meeting 12/07/2026",
+      "position": 2,
+      "version": 4,
+      "createdAt": 1796630400000,
+      "updatedAt": 1796641200000,
+      "changedBy": "Mia",
+      "changedByAi": false,
+      "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt"
+    }
+  ],
+  "trash": []
+}
+```
+
+<a id="createpages"></a>
+### Write new pages
+
+`POST /boards/:boardId/pages` · success: 201
+
+Creates one page (fields directly in the body) or several (`pages`, at most 20, all or nothing) in a notebook. New pages go to the end; `after` places one after a sibling, `parent` or `parent_index` makes it a subpage. Markdown: `#`–`###` headings, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, lists, numbered lists, checklists (`- [ ]` / `- [x]`), quotes, code blocks, `---`, links, `[[Page title]]` for a page of the same notebook and app links (`…/b/<board>?item=<id>` or `?page=<id>`) for items and other pages. Everyone who has the notebook open sees the pages right away; the activity log lists them under the key's name. At most 1000 pages per notebook and 60 new pages per minute and key.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+| `title` | JSON body | string | – | Title (at most 200 characters). |
+| `body` | JSON body | string | – | The text (at most 100000 characters). Markdown: `#`–`###` headings, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, lists, numbered lists, checklists (`- [ ]` / `- [x]`), quotes, code blocks, `---`, links, `[[Page title]]` for a page of the same notebook and app links (`…/b/<board>?item=<id>` or `?page=<id>`) for items and other pages. |
+| `parent` | JSON body | string | – | ID of an existing page – the new page becomes its subpage (at most 3 levels). |
+| `after` | JSON body | string | – | ID of a sibling page to place it right after. Without it: at the end. |
+| `pages` | JSON body | list of objects | – | Several pages in order (instead of the fields above). |
+
+Fields of each entry in `pages`:
+
+| Field | Type | Required | Meaning |
+| --- | --- | --- | --- |
+| `title` | string | – | Title (at most 200 characters). |
+| `body` | string | – | The text (at most 100000 characters). Markdown: `#`–`###` headings, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, lists, numbered lists, checklists (`- [ ]` / `- [x]`), quotes, code blocks, `---`, links, `[[Page title]]` for a page of the same notebook and app links (`…/b/<board>?item=<id>` or `?page=<id>`) for items and other pages. |
+| `parent` | string | – | ID of an existing page – the new page becomes its subpage (at most 3 levels). |
+| `parent_index` | integer | – | Only in `pages`: instead of `parent` the position (from 0) of a page earlier in the same list. |
+| `after` | string | – | ID of a sibling page to place it right after. Without it: at the end. |
+
+```bash
+curl -X POST "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages" \
+  -H "Authorization: Bearer qb_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"pages":[{"title":"Retro Sprint 3","body":"## Went well\n\n- Daily standups"},{"title":"Ideas","parent_index":0}]}'
+```
+
+Response:
+
+```json
+{
+  "pages": [
+    {
+      "id": "Pg3vX8nLq5Rt",
+      "boardId": "Nb6rT2kWq9Lm",
+      "parentId": "Pg1aK4mZx7Hc",
+      "title": "Meeting 12/07/2026",
+      "position": 2,
+      "version": 4,
+      "createdAt": 1796630400000,
+      "updatedAt": 1796641200000,
+      "changedBy": "Mia",
+      "changedByAi": false,
+      "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt",
+      "body": "**Date:** 12/07/2026\n**Participants:** Mia, Ben\n\n## Topics\n\n- Jump feels too sluggish\n\n## Decisions\n\n- Shorter run-up (3 frames)\n\n## Tasks\n\n- [ ] Redraw the jump animation",
+      "tasks": [
+        {
+          "id": "k3Jd9sLm2PqR",
+          "num": 12,
+          "title": "Jump animation",
+          "status": "todo"
+        }
+      ],
+      "backlinks": [
+        {
+          "kind": "page",
+          "boardId": "Nb6rT2kWq9Lm",
+          "boardName": "Team notes",
+          "id": "Pg1aK4mZx7Hc",
+          "title": "Meetings"
+        }
+      ]
+    }
+  ]
+}
+```
+
+<a id="searchpages"></a>
+### Search the notebooks
+
+`GET /pages/search` · success: 200
+
+Searches titles and texts of all pages in the team's notebooks (or one notebook with `boardId`). Every word must appear; title matches come first. Each hit has the notebook, `path` (the pages above it) and a text passage.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `q` | query (?…) | string | yes | Search words (case-insensitive). |
+| `boardId` | query (?…) | string | – | Only this notebook. |
+| `limit` | query (?…) | integer | – | At most this many hits (default 30, maximum 100). |
+
+```bash
+curl "https://incuzio.example.com/api/v1/pages/search?q=jump%20animation" \
+  -H "Authorization: Bearer qb_YOUR_KEY"
+```
+
+Response:
+
+```json
+{
+  "hits": [
+    {
+      "id": "Pg3vX8nLq5Rt",
+      "boardId": "Nb6rT2kWq9Lm",
+      "boardName": "Team notes",
+      "title": "Meeting 12/07/2026",
+      "snippet": "… Redraw the jump animation …",
+      "path": "Meetings",
+      "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt"
+    }
+  ]
+}
+```
+
+<a id="getpage"></a>
+### Read a page
+
+`GET /boards/:boardId/pages/:pageId` · success: 200
+
+One page with its text as Markdown (`body`), `version`, who changed it last, linked `tasks` and `backlinks` (pages and items that link to it). With `format=md` the page comes as a Markdown file (title as `#` heading). Send the `version` you read as `ifVersion` when you change the page.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+| `pageId` | path | string | yes | ID of the page (from GET /boards/:boardId/pages or GET /pages/search). |
+| `format` | query (?…) | string | – | `json` (default) or `md`. Allowed: `json`, `md`. |
+
+```bash
+curl "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages/Pg3vX8nLq5Rt" \
+  -H "Authorization: Bearer qb_YOUR_KEY"
+```
+
+Response:
+
+```json
+{
+  "page": {
+    "id": "Pg3vX8nLq5Rt",
+    "boardId": "Nb6rT2kWq9Lm",
+    "parentId": "Pg1aK4mZx7Hc",
+    "title": "Meeting 12/07/2026",
+    "position": 2,
+    "version": 4,
+    "createdAt": 1796630400000,
+    "updatedAt": 1796641200000,
+    "changedBy": "Mia",
+    "changedByAi": false,
+    "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt",
+    "body": "**Date:** 12/07/2026\n**Participants:** Mia, Ben\n\n## Topics\n\n- Jump feels too sluggish\n\n## Decisions\n\n- Shorter run-up (3 frames)\n\n## Tasks\n\n- [ ] Redraw the jump animation",
+    "tasks": [
+      {
+        "id": "k3Jd9sLm2PqR",
+        "num": 12,
+        "title": "Jump animation",
+        "status": "todo"
+      }
+    ],
+    "backlinks": [
+      {
+        "kind": "page",
+        "boardId": "Nb6rT2kWq9Lm",
+        "boardName": "Team notes",
+        "id": "Pg1aK4mZx7Hc",
+        "title": "Meetings"
+      }
+    ]
+  }
+}
+```
+
+<a id="updatepage"></a>
+### Change or move a page
+
+`PATCH /boards/:boardId/pages/:pageId` · success: 200
+
+Changes the title, replaces the text (`body`) or adds to it (`append` at the end, `prepend` at the top – not together with `body`). `parent` and `after` move the page with its subpages (`parent` empty = top level, `after` “first” = first place). With `ifVersion` nothing is overwritten: if the page has a newer version, the answer is 409 with the current page in `page`. Before someone else changes a page, the previous state is kept as an earlier version that people can restore in the app.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+| `pageId` | path | string | yes | ID of the page (from GET /boards/:boardId/pages or GET /pages/search). |
+| `title` | JSON body | string | – | New title (at most 200 characters). |
+| `body` | JSON body | string | – | The whole new text. Markdown: `#`–`###` headings, `**bold**`, `*italic*`, `~~strike~~`, `` `code` ``, lists, numbered lists, checklists (`- [ ]` / `- [x]`), quotes, code blocks, `---`, links, `[[Page title]]` for a page of the same notebook and app links (`…/b/<board>?item=<id>` or `?page=<id>`) for items and other pages. |
+| `append` | JSON body | string | – | Markdown added at the end. |
+| `prepend` | JSON body | string | – | Markdown added at the top. |
+| `ifVersion` | JSON body | integer | – | The version you read. If the page has changed since, nothing is saved (409). |
+| `parent` | JSON body | string | – | Move it under this page; empty = top level. |
+| `after` | JSON body | string | – | Move it right after this sibling page; “first” = first place. |
+
+```bash
+curl -X PATCH "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages/Pg3vX8nLq5Rt" \
+  -H "Authorization: Bearer qb_YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"append":"- [ ] Check the landing sound","ifVersion":4}'
+```
+
+Response:
+
+```json
+{
+  "page": {
+    "id": "Pg3vX8nLq5Rt",
+    "boardId": "Nb6rT2kWq9Lm",
+    "parentId": "Pg1aK4mZx7Hc",
+    "title": "Meeting 12/07/2026",
+    "position": 2,
+    "version": 5,
+    "createdAt": 1796630400000,
+    "updatedAt": 1796641200000,
+    "changedBy": "Build bot (API)",
+    "changedByAi": true,
+    "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt",
+    "body": "**Date:** 12/07/2026\n**Participants:** Mia, Ben\n\n## Topics\n\n- Jump feels too sluggish\n\n## Decisions\n\n- Shorter run-up (3 frames)\n\n## Tasks\n\n- [ ] Redraw the jump animation",
+    "tasks": [
+      {
+        "id": "k3Jd9sLm2PqR",
+        "num": 12,
+        "title": "Jump animation",
+        "status": "todo"
+      }
+    ],
+    "backlinks": [
+      {
+        "kind": "page",
+        "boardId": "Nb6rT2kWq9Lm",
+        "boardName": "Team notes",
+        "id": "Pg1aK4mZx7Hc",
+        "title": "Meetings"
+      }
+    ]
+  }
+}
+```
+
+<a id="deletepage"></a>
+### Delete a page (only with permission to delete)
+
+`DELETE /boards/:boardId/pages/:pageId` · success: 200
+
+Moves a page with its subpages to the notebook's trash – only for keys that may delete (otherwise 403). It can be restored for 30 days.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+| `pageId` | path | string | yes | ID of the page (from GET /boards/:boardId/pages or GET /pages/search). |
+
+```bash
+curl -X DELETE "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages/Pg3vX8nLq5Rt" \
+  -H "Authorization: Bearer qb_YOUR_KEY"
+```
+
+Response:
+
+```json
+{
+  "deleted": [
+    {
+      "id": "Pg3vX8nLq5Rt",
+      "boardId": "Nb6rT2kWq9Lm",
+      "title": "Meeting 12/07/2026",
+      "parentId": "Pg1aK4mZx7Hc"
+    }
+  ],
+  "restoreUntil": 1799233200000
+}
+```
+
+<a id="restorepage"></a>
+### Restore a deleted page
+
+`POST /boards/:boardId/pages/:pageId/restore` · success: 200
+
+Brings a page from the trash back, with the subpages deleted together with it. If its parent page is gone, it comes back at the top level.
+
+| Parameter | Where | Type | Required | Meaning |
+| --- | --- | --- | --- | --- |
+| `boardId` | path | string | yes | ID of the notebook (a board with `kind` notebook, from GET /boards). |
+| `pageId` | path | string | yes | ID of the page (from GET /boards/:boardId/pages or GET /pages/search). |
+
+```bash
+curl -X POST "https://incuzio.example.com/api/v1/boards/Nb6rT2kWq9Lm/pages/Pg3vX8nLq5Rt/restore" \
+  -H "Authorization: Bearer qb_YOUR_KEY"
+```
+
+Response:
+
+```json
+{
+  "page": {
+    "id": "Pg3vX8nLq5Rt",
+    "boardId": "Nb6rT2kWq9Lm",
+    "parentId": "Pg1aK4mZx7Hc",
+    "title": "Meeting 12/07/2026",
+    "position": 2,
+    "version": 4,
+    "createdAt": 1796630400000,
+    "updatedAt": 1796641200000,
+    "changedBy": "Mia",
+    "changedByAi": false,
+    "url": "https://incuzio.example.com/t/Tm8kQ2vLx4Rb/b/Nb6rT2kWq9Lm?page=Pg3vX8nLq5Rt",
+    "body": "**Date:** 12/07/2026\n**Participants:** Mia, Ben\n\n## Topics\n\n- Jump feels too sluggish\n\n## Decisions\n\n- Shorter run-up (3 frames)\n\n## Tasks\n\n- [ ] Redraw the jump animation",
+    "tasks": [
+      {
+        "id": "k3Jd9sLm2PqR",
+        "num": 12,
+        "title": "Jump animation",
+        "status": "todo"
+      }
+    ],
+    "backlinks": [
+      {
+        "kind": "page",
+        "boardId": "Nb6rT2kWq9Lm",
+        "boardName": "Team notes",
+        "id": "Pg1aK4mZx7Hc",
+        "title": "Meetings"
+      }
+    ]
+  }
+}
+```
+
 ## Appendix: routes of the web app
 
 The interface itself uses these routes. They live under `/api`, need a sign-in in the browser (cookie) instead of an API key and can change with every version. Your own programs should use the interface above – the list here is only for reference.
@@ -3731,6 +4119,21 @@ The interface itself uses these routes. They live under `/api`, need a sign-in i
 | `GET` | `/api/reports/:reportId/export` | Download a report as Markdown or PDF | member |
 | `PATCH` | `/api/reports/:reportId` | Rename a report or change its summary | member |
 | `DELETE` | `/api/reports/:reportId` | Delete a report | creator or admin |
+| `GET` | `/api/boards/:boardId/pages` | Pages of a notebook (without text) and the number of pages in the trash | member |
+| `POST` | `/api/boards/:boardId/pages` | Create a page (blank or from the meeting template, as subpage or after another page) | member |
+| `GET` | `/api/boards/:boardId/pages/trash` | Deleted pages of a notebook | member |
+| `GET` | `/api/boards/:boardId/pages/search` | Search the pages of one notebook | member |
+| `GET` | `/api/teams/:teamId/pages/search` | Search the pages of all notebooks | member |
+| `GET` | `/api/pages/:pageId` | Read a page with text, linked tasks and backlinks | member |
+| `PATCH` | `/api/pages/:pageId` | Change title or text of a page (baseVersion: 409 if someone was faster) | member |
+| `POST` | `/api/pages/:pageId/move` | Move a page (parent, after) | member |
+| `DELETE` | `/api/pages/:pageId` | Move a page with its subpages to the trash | member |
+| `POST` | `/api/pages/:pageId/restore` | Restore a page from the trash | member |
+| `GET` | `/api/pages/:pageId/versions` | Earlier versions of a page | member |
+| `GET` | `/api/pages/:pageId/versions/:versionId` | One earlier version with its text | member |
+| `POST` | `/api/pages/:pageId/versions/:versionId/restore` | Bring back an earlier version | member |
+| `POST` | `/api/pages/:pageId/tasks` | Link a task to a page | member |
+| `DELETE` | `/api/pages/:pageId/tasks/:taskId` | Unlink a task from a page | member |
 | `POST` | `/api/teams/:teamId/events` | Add an event (milestone or appointment) to the timeline | member |
 | `PATCH` | `/api/events/:eventId` | Change or move an event | member |
 | `DELETE` | `/api/events/:eventId` | Delete an event | member |

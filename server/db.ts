@@ -675,3 +675,46 @@ db.exec(`
     PRIMARY KEY (sprint_id, phase)
   );
 `);
+
+// ───────── Notizbücher: nur neue Tabellen und eine neue Spalte ─────────
+// Ein Bereich ist entweder eine freie Fläche (canvas, wie bisher – Standard für alle bestehenden Bereiche) oder ein
+// Notizbuch (notebook) mit Seiten. Seiten haben Text in Markdown, eine Ebene darüber (parent_id, bis zu drei Ebenen) und
+// eine Reihenfolge unter Geschwistern (position). version wächst mit jeder Änderung von Titel oder Text (Schutz beim
+// gleichzeitigen Schreiben). Gelöschte Seiten bleiben mit deleted_at 30 Tage im Papierkorb; was in einem Zug gelöscht
+// wurde (eine Seite samt Unterseiten), trägt dieselbe deleted_batch. page_versions hält frühere Fassungen fest – vor allem,
+// damit sich eine von einer KI überschriebene Seite zurückholen lässt.
+addColumn('boards', 'kind', "TEXT NOT NULL DEFAULT 'canvas'");
+db.exec(`
+  CREATE TABLE IF NOT EXISTS pages (
+    id TEXT PRIMARY KEY,
+    team_id TEXT NOT NULL REFERENCES teams(id) ON DELETE CASCADE,
+    board_id TEXT NOT NULL REFERENCES boards(id) ON DELETE CASCADE,
+    parent_id TEXT,
+    title TEXT NOT NULL DEFAULT '',
+    body TEXT NOT NULL DEFAULT '',
+    position REAL NOT NULL DEFAULT 0,
+    version INTEGER NOT NULL DEFAULT 1,
+    created_by TEXT,
+    created_at INTEGER NOT NULL,
+    updated_at INTEGER NOT NULL,
+    content_by TEXT,
+    content_actor TEXT,
+    content_ai INTEGER NOT NULL DEFAULT 0,
+    deleted_at INTEGER,
+    deleted_by TEXT,
+    deleted_batch TEXT
+  );
+  CREATE INDEX IF NOT EXISTS idx_pages_board ON pages(board_id, parent_id, position);
+  CREATE INDEX IF NOT EXISTS idx_pages_team ON pages(team_id);
+  CREATE TABLE IF NOT EXISTS page_versions (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    page_id TEXT NOT NULL REFERENCES pages(id) ON DELETE CASCADE,
+    title TEXT NOT NULL,
+    body TEXT NOT NULL,
+    actor TEXT,
+    user_id TEXT,
+    ai INTEGER NOT NULL DEFAULT 0,
+    at INTEGER NOT NULL
+  );
+  CREATE INDEX IF NOT EXISTS idx_page_versions_page ON page_versions(page_id, at);
+`);

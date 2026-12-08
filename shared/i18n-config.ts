@@ -28,7 +28,7 @@ export const LANG_CODES: readonly Lang[] = LANGS.map((l) => l.code);
 /** All namespaces – one file locales/<lang>/<namespace>.json each */
 export const NAMESPACES = [
   'common', 'auth', 'teams', 'board', 'items', 'assistant', 'tasks', 'decisions', 'graph', 'code', 'structure', 'models',
-  'stats', 'activity', 'ai', 'integrations', 'reports', 'server-errors', 'server-content', 'api',
+  'stats', 'activity', 'ai', 'integrations', 'reports', 'notebook', 'server-errors', 'server-content', 'api',
 ] as const;
 export type Namespace = (typeof NAMESPACES)[number];
 

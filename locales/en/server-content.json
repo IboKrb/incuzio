@@ -157,7 +157,18 @@
       "sprint": "Sprint report: {{name}}",
       "weekly": "Weekly status {{range}}",
       "project": "Project status {{date}}"
-    }
+    },
+    "notebookCreated": "created the notebook “{{board}}”",
+    "pageCreated": "created the page “{{page}}” in “{{board}}”",
+    "pagesCreated_one": "created {{count}} page in “{{board}}”",
+    "pagesCreated_other": "created {{count}} pages in “{{board}}”",
+    "pageUpdated": "edited the page “{{page}}” in “{{board}}”",
+    "pageDeleted": "deleted the page “{{page}}” in “{{board}}”",
+    "pageDeletedWith_one": "deleted the page “{{page}}” and {{count}} subpage in “{{board}}”",
+    "pageDeletedWith_other": "deleted the page “{{page}}” and {{count}} subpages in “{{board}}”",
+    "pageRestored": "restored the page “{{page}}” in “{{board}}”",
+    "pageVersionRestored": "brought back an earlier version of the page “{{page}}” in “{{board}}”",
+    "pageTaskLinked": "linked the task “{{task}}” to the page “{{page}}”"
   },
   "review": {
     "noKind": "none",
@@ -478,6 +489,23 @@
       "setGoal": "Set the sprint goal",
       "assignTasks": "Assign tasks",
       "checkResult": "Review the result"
+    },
+    "notebook": {
+      "blank": {
+        "first": "First page"
+      },
+      "ideas": {
+        "collect": "Collect ideas",
+        "collectBody": "Collect first, sort later – one idea per line, nothing is too small.\n\n- \n- \n- ",
+        "rate": "Rate",
+        "rateBody": "Which ideas are worth it? Mark the favourites **bold** and note why.\n\n## Top 3\n\n1. \n2. \n3. \n\n## Later\n\n- ",
+        "next": "Next steps",
+        "nextBody": "What happens now, and who does it? Turn each step into a task.\n\n- [ ] \n- [ ] "
+      },
+      "meetings": {
+        "overview": "Meetings",
+        "overviewBody": "One subpage per meeting. New meeting pages come with a structure for topics, decisions and tasks.\n\n## Coming up\n\n- "
+      }
     }
   },
   "reports": {
@@ -675,6 +703,24 @@
     },
     "file": {
       "ascii": "report"
+    }
+  },
+  "notebook": {
+    "untitled": "Untitled",
+    "meeting": {
+      "title": "Meeting {{date}}",
+      "date": "Date",
+      "people": "Participants",
+      "topics": "Topics",
+      "decisions": "Decisions",
+      "tasks": "Tasks"
+    },
+    "table": {
+      "title": "Table",
+      "item": "Item",
+      "who": "Who",
+      "due": "Due",
+      "note": "Note"
     }
   }
 }
