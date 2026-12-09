@@ -284,6 +284,31 @@ test('Ohne APP_URL (oder mit ungültiger) gibt es 404 statt Umleitung', async ()
   }
 });
 
+test('Tour-Video: CSP erlaubt eigene Videos, Range-Anfragen liefern Teilstücke', async () => {
+  const video = path.join(dir, 'media', 'tour.mp4');
+  fs.writeFileSync(video, Buffer.alloc(4096, 7));
+  try {
+    await withServer(homepage({ hosts: ['incuzio.com'], dir, appUrl: 'https://app.incuzio.com' }), async (port) => {
+      const r = await new Promise<Reply>((resolve, reject) => {
+        const req = http.request({ host: '127.0.0.1', port, path: '/media/tour.mp4', headers: { Host: 'incuzio.com', Range: 'bytes=0-99' } }, (res) => {
+          let body = '';
+          res.on('data', (c) => { body += c; });
+          res.on('end', () => resolve({ status: res.statusCode ?? 0, headers: res.headers, body }));
+        });
+        req.on('error', reject);
+        req.end();
+      });
+      assert.equal(r.status, 206);
+      assert.equal(r.headers['content-range'], 'bytes 0-99/4096');
+      assert.match(String(r.headers['content-type']), /^video\/mp4/);
+      assert.match(String(r.headers['content-security-policy']), /media-src 'self'/);
+      assert.doesNotMatch(String(r.headers['content-security-policy']), /media-src[^;]*https?:/);
+    });
+  } finally {
+    fs.rmSync(video, { force: true });
+  }
+});
+
 test('Hostliste wird sauber gelesen', () => {
   assert.deepEqual(parseHosts(' Incuzio.com , www.incuzio.com:443,,incuzio.com, incuzio.de. '), ['incuzio.com', 'www.incuzio.com', 'incuzio.de']);
   assert.deepEqual(parseHosts(undefined), []);

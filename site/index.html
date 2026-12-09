@@ -14,8 +14,10 @@
   <meta property="og:title" content="Incuzio – a living memory for your project">
   <meta property="og:description" content="Boards, tasks, a code map from GitHub and decisions in one shared place – for people and AI agents.">
   <meta property="og:url" content="https://incuzio.com/">
-  <meta property="og:image" content="https://incuzio.com/media/hero.png">
-  <meta property="og:image:alt" content="An Incuzio board with notes, a diagram and linked tasks">
+  <meta property="og:image" content="https://incuzio.com/media/tour-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta property="og:image:alt" content="Six views of Incuzio: board, members, architecture, tasks, code map and statistics">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/styles.css">
   <!-- Sprachumschalter EN/DE und Platzhalter für fehlende Bilder; ohne JavaScript bleibt die Seite englisch -->
@@ -31,7 +33,9 @@
         <span class="brand__name">Incuzio</span>
       </a>
       <nav class="nav" aria-label="Main" data-de-aria-label="Hauptmenü">
+        <a href="#views"><span data-l="en">Views</span><span data-l="de" lang="de">Ansichten</span></a>
         <a href="#features"><span data-l="en">Features</span><span data-l="de" lang="de">Funktionen</span></a>
+        <a href="#guide"><span data-l="en">Quick guide</span><span data-l="de" lang="de">Schnellstart</span></a>
         <a href="#agents"><span data-l="en">AI agents</span><span data-l="de" lang="de">KI-Agenten</span></a>
         <a href="#license"><span data-l="en">License</span><span data-l="de" lang="de">Lizenz</span></a>
         <a href="https://github.com/IboKrb/incuzio">GitHub</a>
@@ -45,6 +49,7 @@
 
   <main id="main">
     <section class="hero wrap">
+      <div class="hero__text">
       <p class="eyebrow">
         <svg class="eyebrow__tiles" viewBox="6 7 20 18" width="18" height="16" aria-hidden="true" focusable="false"><rect x="6" y="7" width="11" height="11" rx="2" fill="#ffb224"/><rect x="19" y="7" width="7" height="7" rx="2" fill="#8ec5ff"/><rect x="19" y="16" width="7" height="9" rx="2" fill="#a6e77e"/><rect x="6" y="20" width="11" height="5" rx="2" fill="#ff9fd0"/></svg>
         <span data-l="en">For people and AI agents</span><span data-l="de" lang="de">Für Menschen und KI-Agenten</span>
@@ -73,15 +78,136 @@
         <span data-l="en">Available in English, German and Turkish</span>
         <span data-l="de" lang="de">Verfügbar auf Englisch, Deutsch und Türkisch</span>
       </p>
+      </div>
+
+      <figure class="tour" id="tour">
+        <div class="tour__frame">
+          <video class="tour__video" src="/media/incuzio-tour.mp4" poster="/media/tour-poster.jpg"
+                 width="960" height="540" preload="none" playsinline controls
+                 aria-label="Tour video: one week with the sample team Hikeloop"
+                 data-de-aria-label="Tour-Video: eine Woche mit dem Beispielteam Hikeloop"></video>
+          <button type="button" class="tour__play" data-tour-play
+                  aria-label="Play the tour video" data-de-aria-label="Tour-Video abspielen">
+            <span class="tour__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+            <span class="tour__play-text"><span data-l="en">Watch the tour</span><span data-l="de" lang="de">Tour ansehen</span> <span class="tour__len">2:23</span></span>
+          </button>
+        </div>
+        <figcaption class="tour__cap">
+          <span data-l="en">One week with the sample team Hikeloop, recorded in the real app. Jump to a day:</span>
+          <span data-l="de" lang="de">Eine Woche mit dem Beispielteam Hikeloop, aufgenommen in der echten App. Spring zu einem Tag:</span>
+        </figcaption>
+        <ol class="chapters">
+          <li><button type="button" class="chapter" data-t="0"><span class="chapter__name"><span data-l="en">Intro</span><span data-l="de" lang="de">Intro</span></span><span class="chapter__time">0:00</span></button></li>
+          <li><button type="button" class="chapter" data-t="10.7"><span class="chapter__name"><span data-l="en">The team</span><span data-l="de" lang="de">Das Team</span></span><span class="chapter__time">0:10</span></button></li>
+          <li><button type="button" class="chapter chapter--amber" data-t="15.1"><span class="chapter__name"><span data-l="en">Mon · Plan</span><span data-l="de" lang="de">Mo · Planen</span></span><span class="chapter__time">0:15</span></button></li>
+          <li><button type="button" class="chapter chapter--green" data-t="40.5"><span class="chapter__name"><span data-l="en">Tue · Code</span><span data-l="de" lang="de">Di · Code</span></span><span class="chapter__time">0:40</span></button></li>
+          <li><button type="button" class="chapter chapter--pink" data-t="55.8"><span class="chapter__name"><span data-l="en">Wed · Build</span><span data-l="de" lang="de">Mi · Bauen</span></span><span class="chapter__time">0:55</span></button></li>
+          <li><button type="button" class="chapter chapter--blue" data-t="93.5"><span class="chapter__name"><span data-l="en">Thu · AI</span><span data-l="de" lang="de">Do · KI</span></span><span class="chapter__time">1:33</span></button></li>
+          <li><button type="button" class="chapter chapter--amber" data-t="111"><span class="chapter__name"><span data-l="en">Fri · Ship</span><span data-l="de" lang="de">Fr · Ausliefern</span></span><span class="chapter__time">1:51</span></button></li>
+        </ol>
+      </figure>
     </section>
 
-    <div class="wrap">
-      <figure class="shot shot--board">
-        <img src="/media/hero.png" width="1600" height="1000" fetchpriority="high"
-             alt="An Incuzio board with notes, a diagram and linked tasks"
-             data-de-alt="Ein Incuzio-Board mit Notizen, einem Diagramm und verknüpften Aufgaben">
-      </figure>
-    </div>
+    <section id="views" class="section section--first wrap" aria-labelledby="views-title">
+      <div class="section__head">
+        <h2 id="views-title"><span data-l="en">Take a look around</span><span data-l="de" lang="de">Schau dich um</span></h2>
+        <p data-l="en">Ten views of the same project. Click through them – every picture shows the sample team Hikeloop in the real app.</p>
+        <p data-l="de" lang="de">Zehn Ansichten desselben Projekts. Klick dich durch – jedes Bild zeigt das Beispielteam Hikeloop in der echten App.</p>
+      </div>
+      <div class="views" data-views>
+        <div class="views__tabs" role="tablist" aria-label="Views" data-de-aria-label="Ansichten">
+          <button type="button" role="tab" class="views__tab" id="tab-overview" aria-controls="view-overview" aria-selected="true"><span data-l="en">Overview</span><span data-l="de" lang="de">Übersicht</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-board" aria-controls="view-board" aria-selected="false" tabindex="-1"><span data-l="en">Board</span><span data-l="de" lang="de">Board</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-tasks" aria-controls="view-tasks" aria-selected="false" tabindex="-1"><span data-l="en">Tasks</span><span data-l="de" lang="de">Aufgaben</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-timeline" aria-controls="view-timeline" aria-selected="false" tabindex="-1"><span data-l="en">Timeline</span><span data-l="de" lang="de">Zeitstrahl</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-code-map" aria-controls="view-code-map" aria-selected="false" tabindex="-1"><span data-l="en">Code map</span><span data-l="de" lang="de">Code-Landkarte</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-er-model" aria-controls="view-er-model" aria-selected="false" tabindex="-1"><span data-l="en">Data model</span><span data-l="de" lang="de">Datenmodell</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-decisions" aria-controls="view-decisions" aria-selected="false" tabindex="-1"><span data-l="en">Decisions</span><span data-l="de" lang="de">Entscheidungen</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-graph" aria-controls="view-graph" aria-selected="false" tabindex="-1"><span data-l="en">Knowledge graph</span><span data-l="de" lang="de">Wissensgraph</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-report" aria-controls="view-report" aria-selected="false" tabindex="-1"><span data-l="en">Reports</span><span data-l="de" lang="de">Berichte</span></button>
+          <button type="button" role="tab" class="views__tab" id="tab-ai" aria-controls="view-ai" aria-selected="false" tabindex="-1"><span data-l="en">AI changes</span><span data-l="de" lang="de">KI-Änderungen</span></button>
+        </div>
+
+        <div class="views__panels">
+          <figure class="view" role="tabpanel" id="view-overview" aria-labelledby="tab-overview">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/overview.png"><img src="/media/overview.png" width="1440" height="900" loading="lazy" alt="The team overview with what changed since the last visit" data-de-alt="Die Team-Übersicht mit allem, was sich seit dem letzten Besuch geändert hat"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Team overview.</b> What changed since your last visit: boards, tasks, comments and commits, including the work of AI agents.</span>
+              <span data-l="de" lang="de"><b>Team-Übersicht.</b> Was sich seit deinem letzten Besuch geändert hat: Boards, Aufgaben, Kommentare und Commits, auch die Arbeit von KI-Agenten.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-board" aria-labelledby="tab-board">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/board.png"><img src="/media/board.png" width="1440" height="900" loading="lazy" alt="A board with the release roadmap: goals and the building blocks they depend on" data-de-alt="Ein Board mit der Release-Roadmap: Ziele und die Bausteine, von denen sie abhängen"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Board.</b> An infinite canvas. Elements have a type, details and code references, like the goals and building blocks of this roadmap.</span>
+              <span data-l="de" lang="de"><b>Board.</b> Eine unendliche Fläche. Elemente haben eine Art, Details und Code-Verweise, wie die Ziele und Bausteine dieser Roadmap.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-tasks" aria-labelledby="tab-tasks">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/tasks.png"><img src="/media/tasks.png" width="1440" height="900" loading="lazy" alt="The task board of a sprint with columns from Backlog to Done" data-de-alt="Das Aufgaben-Board eines Sprints mit Spalten von Backlog bis Done"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Tasks.</b> Sprints on a task board from Backlog to Done, with effort, priority, labels and branches.</span>
+              <span data-l="de" lang="de"><b>Aufgaben.</b> Sprints auf einem Aufgaben-Board von Backlog bis Done, mit Aufwand, Priorität, Labels und Branches.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-timeline" aria-labelledby="tab-timeline">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/timeline.png"><img src="/media/timeline.png" width="1440" height="900" loading="lazy" alt="The timeline with milestones, sprints, features, branches and tasks" data-de-alt="Der Zeitstrahl mit Meilensteinen, Sprints, Features, Branches und Aufgaben"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Timeline.</b> Milestones, sprints, features, branches and due dates on one line.</span>
+              <span data-l="de" lang="de"><b>Zeitstrahl.</b> Meilensteine, Sprints, Features, Branches und Fälligkeiten auf einer Linie.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-code-map" aria-labelledby="tab-code-map">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/code-map.png"><img src="/media/code-map.png" width="1440" height="900" loading="lazy" alt="The code map of a repository with packages, descriptions and dependencies" data-de-alt="Die Code-Landkarte eines Repos mit Paketen, Beschreibungen und Abhängigkeiten"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Code map.</b> Built from your GitHub repositories and updated on every push: system, building blocks, files and functions, described from READMEs and comments.</span>
+              <span data-l="de" lang="de"><b>Code-Landkarte.</b> Aus deinen GitHub-Repos gebaut und nach jedem Push aktuell: System, Bausteine, Dateien und Funktionen, beschrieben aus READMEs und Kommentaren.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-er-model" aria-labelledby="tab-er-model">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/er-model.png"><img src="/media/er-model.png" width="1440" height="900" loading="lazy" alt="An ER model with tables, keys and relationships" data-de-alt="Ein ER-Modell mit Tabellen, Schlüsseln und Beziehungen"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Data model.</b> An ER model from CREATE TABLE statements, with keys and crow’s-foot relationships.</span>
+              <span data-l="de" lang="de"><b>Datenmodell.</b> Ein ER-Modell aus CREATE-TABLE-Anweisungen, mit Schlüsseln und Krähenfuß-Beziehungen.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-decisions" aria-labelledby="tab-decisions">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/decisions.png"><img src="/media/decisions.png" width="1440" height="900" loading="lazy" alt="The decisions page with open and decided items" data-de-alt="Die Seite mit offenen und getroffenen Entscheidungen"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Decisions.</b> All decisions from all boards, with the reason and the building blocks and files they affect.</span>
+              <span data-l="de" lang="de"><b>Entscheidungen.</b> Alle Entscheidungen aller Boards, mit Begründung und den Bausteinen und Dateien, die sie betreffen.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-graph" aria-labelledby="tab-graph">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/graph.png"><img src="/media/graph.png" width="1440" height="900" loading="lazy" alt="The knowledge graph of all boards" data-de-alt="Der Wissensgraph aller Boards"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Knowledge graph.</b> All building blocks from all boards and how they are connected.</span>
+              <span data-l="de" lang="de"><b>Wissensgraph.</b> Alle Bausteine aller Boards und wie sie zusammenhängen.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-report" aria-labelledby="tab-report">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/report.png"><img src="/media/report.png" width="1440" height="900" loading="lazy" alt="A generated sprint report with numbers and a burndown chart" data-de-alt="Ein erzeugter Sprint-Bericht mit Kennzahlen und Burndown-Diagramm"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>Reports.</b> Sprint, weekly and project reports generated from the data, to share as Markdown or PDF.</span>
+              <span data-l="de" lang="de"><b>Berichte.</b> Sprint-, Wochen- und Projektberichte aus den Daten, zum Teilen als Markdown oder PDF.</span>
+            </figcaption>
+          </figure>
+          <figure class="view" role="tabpanel" id="view-ai" aria-labelledby="tab-ai">
+            <a class="shot view__shot" target="_blank" rel="noopener" href="/media/ai.png"><img src="/media/ai.png" width="1440" height="900" loading="lazy" alt="The AI changes page with a proposal and the latest changes by AI agents" data-de-alt="Die Seite KI-Änderungen mit einem Vorschlag und den letzten Änderungen von KI-Agenten"></a>
+            <figcaption class="view__text">
+              <span data-l="en"><b>AI changes.</b> Everything AI agents changed. Small things apply directly, big rebuilds wait as a proposal; Accept marks a change as verified, Revert restores the previous state.</span>
+              <span data-l="de" lang="de"><b>KI-Änderungen.</b> Alles, was KI-Agenten geändert haben. Kleines gilt sofort, große Umbauten warten als Vorschlag; Annehmen markiert eine Änderung als geprüft, Rückgängig stellt den alten Stand wieder her.</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="views__nav">
+          <button type="button" class="views__step" data-view-step="-1" aria-label="Previous view" data-de-aria-label="Vorherige Ansicht"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <span class="views__count" data-view-count aria-live="polite">1 / 10</span>
+          <button type="button" class="views__step" data-view-step="1" aria-label="Next view" data-de-aria-label="Nächste Ansicht"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </section>
 
     <section id="features" class="section wrap" aria-labelledby="features-title">
       <div class="section__head">
@@ -123,6 +249,45 @@
       </ul>
     </section>
 
+    <section id="guide" class="section wrap" aria-labelledby="guide-title">
+      <div class="section__head">
+        <h2 id="guide-title"><span data-l="en">Quick guide</span><span data-l="de" lang="de">Schnellstart</span></h2>
+        <p data-l="en">From zero to a shared memory in four steps. Each step has its moment in the tour video.</p>
+        <p data-l="de" lang="de">In vier Schritten zum gemeinsamen Gedächtnis. Zu jedem Schritt gibt es die passende Stelle im Tour-Video.</p>
+      </div>
+      <ol class="steps">
+        <li class="step step--amber">
+          <h3><span data-l="en">Start Incuzio</span><span data-l="de" lang="de">Incuzio starten</span></h3>
+          <p data-l="en">You need Node.js 24 or newer. Then open <code>localhost:4700</code> – or run the Docker image on your own server.</p>
+          <p data-l="de" lang="de">Du brauchst Node.js 24 oder neuer. Danach <code>localhost:4700</code> öffnen – oder das Docker-Image auf deinem eigenen Server starten.</p>
+          <div class="code code--step"><pre><code><span class="code__prompt" aria-hidden="true">$ </span>npm install
+<span class="code__prompt" aria-hidden="true">$ </span>npm run dev</code></pre></div>
+        </li>
+        <li class="step step--blue">
+          <h3><span data-l="en">Create your team</span><span data-l="de" lang="de">Team anlegen</span></h3>
+          <p data-l="en">The first account is always free. Create a team, start a board and a sprint, and invite the people you work with.</p>
+          <p data-l="de" lang="de">Das erste Konto ist immer frei. Leg ein Team an, starte ein Board und einen Sprint und lade die Leute ein, mit denen du arbeitest.</p>
+          <button type="button" class="step__tour" data-tour-jump="15.1"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span data-l="en">See it in the tour</span><span data-l="de" lang="de">Im Video ansehen</span> <span class="step__time">0:15</span></button>
+        </li>
+        <li class="step step--green">
+          <h3><span data-l="en">Connect GitHub</span><span data-l="de" lang="de">GitHub verbinden</span></h3>
+          <p data-l="en">Add one or more repositories. Incuzio draws the code map from the code and keeps it up to date after every push.</p>
+          <p data-l="de" lang="de">Füge ein oder mehrere Repos hinzu. Incuzio zeichnet daraus die Code-Landkarte und hält sie nach jedem Push aktuell.</p>
+          <button type="button" class="step__tour" data-tour-jump="40.5"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span data-l="en">See it in the tour</span><span data-l="de" lang="de">Im Video ansehen</span> <span class="step__time">0:40</span></button>
+        </li>
+        <li class="step step--pink">
+          <h3><span data-l="en">Connect your AI agent</span><span data-l="de" lang="de">KI-Agenten verbinden</span></h3>
+          <p data-l="en">Claude, Codex, Cursor or your own agent connects via MCP, reads a short briefing and works on the board like a team member.</p>
+          <p data-l="de" lang="de">Claude, Codex, Cursor oder dein eigener Agent verbindet sich über MCP, liest ein kurzes Briefing und arbeitet am Board wie ein Mitglied im Team.</p>
+          <button type="button" class="step__tour" data-tour-jump="93.5"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg><span data-l="en">See it in the tour</span><span data-l="de" lang="de">Im Video ansehen</span> <span class="step__time">1:33</span></button>
+        </li>
+      </ol>
+      <a class="link guide__more" href="https://github.com/IboKrb/incuzio#quick-start">
+        <span data-l="en">Full guide in the README on GitHub</span><span data-l="de" lang="de">Ausführliche Anleitung in der README auf GitHub</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </section>
+
     <section id="agents" class="section section--split wrap" aria-labelledby="agents-title">
       <div class="split__text">
         <h2 id="agents-title"><span data-l="en">One picture for people and agents</span><span data-l="de" lang="de">Ein Bild für Menschen und Agenten</span></h2>
@@ -137,9 +302,9 @@
         </div>
       </div>
       <figure class="shot shot--map">
-        <img src="/media/code-map.png" width="1600" height="1000" loading="lazy"
-             alt="The code map: the files and modules of a repository and how they connect"
-             data-de-alt="Die Code-Landkarte: Dateien und Module eines Repos und wie sie zusammenhängen">
+        <img src="/media/ai.png" width="1440" height="900" loading="lazy"
+             alt="The AI changes page: what agents changed, with a proposal waiting for a person to accept it"
+             data-de-alt="Die Seite KI-Änderungen: was Agenten geändert haben, mit einem Vorschlag, der auf einen Menschen wartet">
       </figure>
     </section>
 
