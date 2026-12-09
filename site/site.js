@@ -70,6 +70,11 @@
     var times = chapters.map(function (c) { return Number(c.getAttribute('data-t')) || 0; });
     // Bis zum Start nur der große Knopf; die Steuerleiste kommt mit dem ersten Abspielen (ohne JavaScript ist sie immer da)
     video.controls = false;
+    // Wer im Browser „Datensparen“ eingeschaltet hat, bekommt auch auf großen Bildschirmen die kleinere Fassung
+    if (navigator.connection && navigator.connection.saveData) {
+      var hd = video.querySelector('source[media]');
+      if (hd) hd.remove();
+    }
 
     function play(t, scroll) {
       fig.classList.add('is-started');

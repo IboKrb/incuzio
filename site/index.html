@@ -82,10 +82,14 @@
 
       <figure class="tour" id="tour">
         <div class="tour__frame">
-          <video class="tour__video" src="/media/incuzio-tour.mp4" poster="/media/tour-poster.jpg"
-                 width="960" height="540" preload="none" playsinline controls
+          <video class="tour__video" poster="/media/tour-poster.jpg"
+                 width="1920" height="1080" preload="none" playsinline controls
                  aria-label="Tour video: one week with the sample team Hikeloop"
-                 data-de-aria-label="Tour-Video: eine Woche mit dem Beispielteam Hikeloop"></video>
+                 data-de-aria-label="Tour-Video: eine Woche mit dem Beispielteam Hikeloop">
+            <!-- Ab Tablet-Breite in voller 1080p-Schärfe, auf Handys die kleinere Fassung (spart Daten) -->
+            <source src="/media/incuzio-tour-hd.mp4" type="video/mp4" media="(min-width: 700px)">
+            <source src="/media/incuzio-tour.mp4" type="video/mp4">
+          </video>
           <button type="button" class="tour__play" data-tour-play
                   aria-label="Play the tour video" data-de-aria-label="Tour-Video abspielen">
             <span class="tour__play-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" focusable="false"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
