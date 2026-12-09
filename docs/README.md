@@ -1,32 +1,31 @@
-# Incuzio – Dokumentation
+# Incuzio – Documentation
 
-| Datei | Wofür |
+| File | What it is for |
 |---|---|
-| [`HANDBUCH.md`](HANDBUCH.md) | **Alles über Incuzio:** jede Funktion der App, Bedienung, alle Tastenkürzel, Rechte, Aufgaben und Sprints, ER-Modelle, Export, Claude im Chat, Integrationen, Limits, Datenmodell, Betrieb |
-| [`KI-ANLEITUNG.md`](KI-ANLEITUNG.md) | **Kurzanleitung für KI-Agenten** (1–2 Seiten): verbinden, Arbeitsregeln, typische Abläufe mit Beispielen – zum Einfügen in den System-Prompt |
-| [`CODEX.md`](CODEX.md) | **Incuzio mit Codex:** verbinden, `AGENTS.md`-Vorlage ([`../codex/AGENTS.md`](../codex/AGENTS.md)), ausprobieren, was bei Codex anders ist |
-| [`GITHUB-EINRICHTEN.md`](GITHUB-EINRICHTEN.md) | **GitHub anbinden** (für alle, die Incuzio selbst betreiben): die GitHub App einmal anlegen, die Werte beim Hoster eintragen, ein oder mehrere Repos verbinden |
-| [`GITHUB-SETUP.md`](GITHUB-SETUP.md) | Dieselbe Anleitung auf Englisch (*the same guide in English*) |
-| [`../MCP.md`](../MCP.md) | Nachschlagewerk **MCP**: Verbinden und alle `incuzio_…`-Werkzeuge mit allen Parametern (aus dem Code erzeugt) |
-| [`../API.md`](../API.md) | Nachschlagewerk **REST-API**: alle Endpunkte mit Parametern, curl-Beispielen und Beispielantworten (aus dem Code erzeugt) |
+| [`MANUAL.md`](MANUAL.md) | **Everything about Incuzio:** every feature of the app, how to use it, all keyboard shortcuts, permissions, tasks and sprints, ER models, export, Claude in the chat, integrations, limits, data model, operations |
+| [`AI-GUIDE.md`](AI-GUIDE.md) | **Short guide for AI agents** (1–2 pages): connecting, working rules, typical workflows with examples – to paste into the system prompt |
+| [`CODEX.md`](CODEX.md) | **Incuzio with Codex:** connecting, `AGENTS.md` template ([`../codex/AGENTS.md`](../codex/AGENTS.md)), trying it out, what is different with Codex |
+| [`GITHUB-SETUP.md`](GITHUB-SETUP.md) | **Connecting GitHub** (for everyone who runs Incuzio themselves): create the GitHub App once, enter the values at your host, connect one or several repos |
+| [`I18N.md`](I18N.md) | **Translations:** how texts in app and server are translated, how to add a language |
+| [`../MCP.md`](../MCP.md) | Reference for **MCP**: connecting and all `incuzio_…` tools with all parameters (generated from the code) |
+| [`../API.md`](../API.md) | Reference for the **REST API**: all endpoints with parameters, curl examples and example responses (generated from the code) |
 
-In allen Beispielen steht `https://incuzio.example.com` für die Adresse deines eigenen Servers – setz dort deine
-Adresse ein. Eine gehostete Instanz gibt es unter `https://app.incuzio.com` (nur mit Einladung).
+In all examples, `https://incuzio.example.com` stands for the address of your own server – put your own address
+there. A hosted instance is available at `https://app.incuzio.com` (invite only).
 
-## Was gebe ich meiner KI?
+## What do I give my AI?
 
-- **Agent mit MCP** (Claude Desktop, Claude Code, Cursor …): `KI-ANLEITUNG.md` als Anleitung, dazu `MCP.md` zum
-  Nachschlagen. Für Fragen zur App auch `HANDBUCH.md`.
-- **Codex** (und andere, die `AGENTS.md` lesen): `CODEX.md` Schritt für Schritt; die Vorlage `codex/AGENTS.md` kommt
-  ins Repo des Projekts.
-- **Agent, der die REST-API benutzt** (eigene Skripte, Bots, n8n …): `KI-ANLEITUNG.md` und `API.md`. Die API beschreibt
-  sich außerdem selbst unter `https://incuzio.example.com/api/v1/endpoints`.
-- **Nur Fragen zur App** (wie geht X, welche Tasten, wer darf was): `HANDBUCH.md`.
+- **Agent with MCP** (Claude Desktop, Claude Code, Cursor …): `AI-GUIDE.md` as its guide, plus `MCP.md` to look
+  things up. For questions about the app, also `MANUAL.md`.
+- **Codex** (and others that read `AGENTS.md`): `CODEX.md` step by step; the template `codex/AGENTS.md` goes into the
+  project's repo.
+- **Agent that uses the REST API** (your own scripts, bots, n8n …): `AI-GUIDE.md` and `API.md`. The API also describes
+  itself at `https://incuzio.example.com/api/v1/endpoints`.
+- **Only questions about the app** (how does X work, which keys, who may do what): `MANUAL.md`.
 
-Eine KI, die sich per MCP verbindet, bekommt die Arbeitsregeln zusätzlich vom Server mitgeliefert – die Anleitung hilft
-trotzdem, weil sie Beispiele und den Zusammenhang erklärt.
+An AI that connects through MCP also gets the working rules from the server – the guide still helps, because it
+explains examples and the context.
 
-`API.md`, `MCP.md` und `codex/AGENTS.md` erzeugt `npm run docs` neu, sobald sich Endpunkte, Werkzeuge oder die
-Vorlage (`shared/agents-md.ts`) ändern – bitte nicht von Hand bearbeiten. `HANDBUCH.md`, `KI-ANLEITUNG.md`, `CODEX.md`,
-`GITHUB-EINRICHTEN.md` und `GITHUB-SETUP.md` werden von Hand gepflegt – wer die eine GitHub-Anleitung ändert, zieht die
-andere nach.
+`npm run docs` regenerates `API.md`, `MCP.md` and `codex/AGENTS.md` whenever endpoints, tools or the template
+(`shared/agents-md.ts`) change – please don't edit them by hand. `MANUAL.md`, `AI-GUIDE.md`, `CODEX.md`,
+`GITHUB-SETUP.md` and `I18N.md` are maintained by hand.

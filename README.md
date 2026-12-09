@@ -13,9 +13,19 @@
 tidies them up. Everyone on the board sees it live. Scripted agent via the real MCP interface, sample team
 "Hikeloop". More pictures under <a href="#screenshots">Screenshots</a>.</sub>
 
-> The app speaks English, German and Turkish (see [Languages](#languages)). The handbook and reference docs in
-> [`docs/`](docs/README.md) are in German. This README is the English entry point. There is a short German section at
-> the end: [Auf Deutsch](#auf-deutsch).
+**Contents:** [Why Incuzio](#why-incuzio) · [Features](#features) · [Languages](#languages) ·
+[Screenshots](#screenshots) · [Quick start](#quick-start) · [Docker](#docker) ·
+[Environment variables](#environment-variables) · [Connect AI agents](#connect-ai-agents) ·
+[Tech stack and layout](#tech-stack-and-layout) · [Development](#development) · [Built with Claude](#built-with-claude) ·
+[License](#license) · [Auf Deutsch](#auf-deutsch)
+
+**Features:** [Boards](#boards) · [Tasks and timeline](#tasks-and-timeline) · [Code map](#code-map) ·
+[Data model and diagrams](#data-model-and-diagrams) · [Decisions](#decisions) · [Knowledge graph](#knowledge-graph) ·
+[AI agents](#ai-agents) · [Team and integrations](#team-and-integrations)
+
+> The app speaks English, German and Turkish (see [Languages](#languages)). The manual and the guides in
+> [`docs/`](docs/README.md) are in English. There is a short German section at the end of this README:
+> [Auf Deutsch](#auf-deutsch).
 
 ## Why Incuzio
 
@@ -301,7 +311,7 @@ Some names did change, so check your agent setup:
 | `ANTHROPIC_API_KEY` | – | Optional Anthropic key for Claude in the board, for all teams on this server. Usually each team stores its own key in the app, which takes precedence |
 | `SECRET_KEY` | – | Optional secret for encrypting stored credentials. Without it, the server creates `secret.key` in the data folder once |
 | `NODE_ENV` | – | `production` in the Docker image |
-| `GITHUB_APP_ID`, `GITHUB_APP_SLUG`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_WEBHOOK_SECRET` | – | Optional: the GitHub App for the code map and branches. Setup: [docs/GITHUB-SETUP.md](docs/GITHUB-SETUP.md) (German: [docs/GITHUB-EINRICHTEN.md](docs/GITHUB-EINRICHTEN.md)) |
+| `GITHUB_APP_ID`, `GITHUB_APP_SLUG`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_WEBHOOK_SECRET` | – | Optional: the GitHub App for the code map and branches. Setup: [docs/GITHUB-SETUP.md](docs/GITHUB-SETUP.md) |
 | `GITHUB_MAX_REPOS` | `12` | Optional: how many repositories can belong to one project |
 | `CODEMAP_BUILD_SLOTS` | `2` | Optional: how many code maps the server reads in at the same time; the others wait |
 | `HOMEPAGE_HOSTS` | empty (off) | Optional, comma-separated host names that show the static homepage from `site/` instead of the app, e.g. `incuzio.com,www.incuzio.com`. There, `/privacy` and `/datenschutz` show the privacy policy, and `/imprint` and `/impressum` redirect to `IMPRINT_URL` (404 if it is not set). Most self-hosted servers don't need this |
@@ -369,7 +379,8 @@ curl -H "Authorization: Bearer qb_…" "https://incuzio.example.com/api/v1/tasks
 
 - [API.md](API.md): all REST endpoints with parameters, curl examples and sample responses.
 - [MCP.md](MCP.md): all MCP tools with their parameters.
-- [docs/KI-ANLEITUNG.md](docs/KI-ANLEITUNG.md): a short guide for agents, to paste into a system prompt.
+- [docs/AI-GUIDE.md](docs/AI-GUIDE.md): a short guide for agents, to paste into a system prompt.
+- [docs/MANUAL.md](docs/MANUAL.md): the manual with every feature of the app.
 
 ## Tech stack and layout
 
@@ -396,7 +407,7 @@ tests/          Tests (node --test)
 scripts/        Generators for API.md and MCP.md, local GitHub stand-in for development
 claude-plugin/  Claude Code plugin
 codex/          AGENTS.md template for Codex
-docs/           Handbook, guide for AI agents, Codex and GitHub setup (German; GitHub setup also in English)
+docs/           Manual, guide for AI agents, Codex and GitHub setup, translations
 ```
 
 ## Development
@@ -459,9 +470,9 @@ einschalten; die Einstellung des Betriebssystems gilt von selbst.
 - **Gehostet:** <https://app.incuzio.com> (nur mit Einladung).
 - **KI verbinden:** MCP-Adresse `https://incuzio.example.com/mcp` (eure eigene Adresse). Befehle für Claude Code,
   das Plugin und Codex stehen oben unter [Connect AI agents](#connect-ai-agents).
-- **Doku:** [Handbuch](docs/HANDBUCH.md) mit allen Funktionen, [Anleitung für KI-Agenten](docs/KI-ANLEITUNG.md),
-  [Codex](docs/CODEX.md), [GitHub einrichten](docs/GITHUB-EINRICHTEN.md) (englisch: [GitHub setup](docs/GITHUB-SETUP.md)),
-  Nachschlagewerke [API.md](API.md) und [MCP.md](MCP.md). Mehrere Repos in einem Projekt: Handbuch, Abschnitt 31.
+- **Doku (auf Englisch):** [Handbuch](docs/MANUAL.md) mit allen Funktionen, [Anleitung für KI-Agenten](docs/AI-GUIDE.md),
+  [Codex](docs/CODEX.md), [GitHub einrichten](docs/GITHUB-SETUP.md), Nachschlagewerke [API.md](API.md) und
+  [MCP.md](MCP.md). Mehrere Repos in einem Projekt: [Handbuch, Abschnitt 31](docs/MANUAL.md#31-several-repos).
 - **Lizenz:** Der Quellcode ist offen einsehbar (source-available), unter der PolyForm Noncommercial License 1.0.0.
   Das ist **keine** Open-Source-Lizenz im Sinne der OSI. Kostenlos ist Incuzio für private Nutzung, Lernen,
   Forschung und Hobby sowie für gemeinnützige Organisationen, Bildungs- und öffentliche Einrichtungen. Wer Incuzio

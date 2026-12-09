@@ -213,7 +213,7 @@
     "disconnectFailed": "Trennen hat nicht geklappt",
     "intro": "Verbindet euer Repo mit dem Board – nur lesend. Code-Verweise werden klickbar und geprüft („veraltet“, „Code seit Prüfung geändert“), Branches und Pull Requests bewegen Aufgaben (Branch-Name <code>qb-12-…</code>), Releases erscheinen im Zeitstrahl.",
     "connected": "verbunden",
-    "notConfigured": "<hl>Auf diesem Server noch nicht eingerichtet.</hl> Das macht einmal der Betreiber: eine GitHub App anlegen und sechs Angaben in der Umgebung des Servers eintragen. Die Anleitung steht in <code>docs/GITHUB-EINRICHTEN.md</code>.",
+    "notConfigured": "<hl>Auf diesem Server noch nicht eingerichtet.</hl> Das macht einmal der Betreiber: eine GitHub App anlegen und sechs Angaben in der Umgebung des Servers eintragen. Die Anleitung (auf Englisch) steht in <code>docs/GITHUB-SETUP.md</code>.",
     "missing": "Es fehlen: <list/>.",
     "invalid": "Eingetragen, aber nicht lesbar: <list/> – bitte die Schlüsseldatei noch einmal einfügen.",
     "connectHint": "Du wählst auf GitHub, welche Repos Incuzio lesen darf. Die App hat nur Leserechte und lässt sich dort jederzeit entfernen.",

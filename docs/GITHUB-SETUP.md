@@ -1,7 +1,5 @@
 # Connect GitHub to Incuzio – one-time setup
 
-*Deutsche Fassung: [GITHUB-EINRICHTEN.md](GITHUB-EINRICHTEN.md)*
-
 This guide is for everyone who runs Incuzio on their own server. You need it **once per server**. After that, every
 team connects its repos with two clicks under **Settings → Integrations → GitHub** – one or several, up to 12 per
 project. If your team uses a server that someone else runs, the operator takes care of the setup – for you only
@@ -154,7 +152,7 @@ If the team shared only one repo, there is nothing to do here. With several, the
 - **AIs may read this repo** – single repos can be closed to AIs.
 
 Everything else – the `api:path` notation, the **All repos** overview, tasks across several repos – is described in
-the [handbook, section 31](HANDBUCH.md#31-mehrere-repos) (German).
+the [manual, section 31](MANUAL.md#31-several-repos).
 
 **Repos from another account or organization:** in the same card, click **Connect another GitHub account** and choose
 the other account on GitHub. Its repos join the same project; the first account stays connected. Afterwards

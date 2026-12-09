@@ -5,7 +5,7 @@
 // Datei-Inhalte holt der Server bei Bedarf und merkt sie sich ein paar Minuten. `.env`, Schlüssel und Ähnliches werden
 // grundsätzlich ausgeblendet.
 //
-// Einrichtung (macht der Betreiber, siehe docs/GITHUB-EINRICHTEN.md): GitHub App anlegen und diese Umgebungsvariablen
+// Einrichtung (macht der Betreiber, siehe docs/GITHUB-SETUP.md): GitHub App anlegen und diese Umgebungsvariablen
 // setzen: GITHUB_APP_ID, GITHUB_APP_SLUG, GITHUB_APP_PRIVATE_KEY, GITHUB_APP_CLIENT_ID, GITHUB_APP_CLIENT_SECRET,
 // GITHUB_WEBHOOK_SECRET. Ohne sie zeigt die App nur an, dass die Anbindung noch nicht eingerichtet ist.
 import express from 'express';
