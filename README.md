@@ -443,8 +443,10 @@ You may use, change and share Incuzio free of charge for any noncommercial purpo
   organizations, public safety or health organizations, environmental protection organizations and government
   institutions.
 
-**Commercial use needs a commercial license.** That includes companies, startups, agencies, paid client projects and
-internal use inside a business. Write to [lizenz@incuzio.com](mailto:lizenz@incuzio.com).
+**Want to use Incuzio in your company? Great, just ask.** Companies, startups, agencies, paid client projects and
+internal use inside a business need a commercial license, and getting one should be easy: write to
+[hallo@incuzio.com](mailto:hallo@incuzio.com), tell me briefly who you are and what you have in mind, and we'll find
+a fair arrangement that fits your size.
 
 If you pass Incuzio on, include the [LICENSE](LICENSE) file with its `Required Notice:` line. The license text is
 what counts; this summary is not legal advice.
@@ -475,9 +477,11 @@ einschalten; die Einstellung des Betriebssystems gilt von selbst.
   [MCP.md](MCP.md). Mehrere Repos in einem Projekt: [Handbuch, Abschnitt 31](docs/MANUAL.md#31-several-repos).
 - **Lizenz:** Der Quellcode ist offen einsehbar (source-available), unter der PolyForm Noncommercial License 1.0.0.
   Das ist **keine** Open-Source-Lizenz im Sinne der OSI. Kostenlos ist Incuzio für private Nutzung, Lernen,
-  Forschung und Hobby sowie für gemeinnützige Organisationen, Bildungs- und öffentliche Einrichtungen. Wer Incuzio
-  kommerziell nutzt (Firmen, Startups, Agenturen, bezahlte Kundenprojekte, Einsatz im eigenen Unternehmen), braucht
-  eine kommerzielle Lizenz: [lizenz@incuzio.com](mailto:lizenz@incuzio.com).
+  Forschung und Hobby sowie für gemeinnützige Organisationen, Bildungs- und öffentliche Einrichtungen. **Ihr wollt
+  Incuzio in eurer Firma nutzen? Sehr gern, fragt einfach.** Für Firmen, Startups, Agenturen, bezahlte Kundenprojekte
+  und den Einsatz im eigenen Unternehmen gibt es eine kommerzielle Lizenz, und die soll unkompliziert sein: Schreibt
+  an [hallo@incuzio.com](mailto:hallo@incuzio.com), wer ihr seid und was ihr vorhabt. Wir finden eine faire Lösung,
+  die zu eurer Größe passt.
 - **Mitmachen:** siehe [CONTRIBUTING.md](CONTRIBUTING.md). Sicherheitslücken bitte nicht als öffentliches Issue
   melden, sondern vertraulich: siehe [SECURITY.md](SECURITY.md).
 - **Mit Claude gebaut:** Incuzio ist mit Hilfe von Claude Opus 5.5 (Anthropic) in Claude Code entstanden. Claude hat

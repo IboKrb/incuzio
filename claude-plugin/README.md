@@ -83,7 +83,8 @@ server stores only hashes of access keys.
 
 Incuzio and this plugin are published under the [PolyForm Noncommercial License 1.0.0](../LICENSE). The code is
 source-available, but this is not an OSI-approved open-source license. Commercial use (companies, startups, paid
-projects) needs a separate license: lizenz@incuzio.com.
+projects) needs a separate license, and getting one should be easy: write to hallo@incuzio.com and we'll find a fair
+arrangement that fits your size.
 
 ## Kurz auf Deutsch
 
@@ -93,4 +94,5 @@ Installieren mit `claude plugin marketplace add IboKrb/incuzio` und `claude plug
 dann in Claude Code `/mcp` → **plugin:incuzio:incuzio** → **Authenticate**. Wer einen eigenen Server betreibt, setzt
 vorher die Umgebungsvariable `INCUZIO_URL` (z. B. `https://incuzio.example.com`, ohne `/mcp` am Ende). Hat das Projekt
 mehrere Repos, schreibt Claude Code-Pfade mit dem Kurznamen des Repos (`api:server/auth.ts`); das Plugin gehört dann in
-jedes Repo, in dem ihr arbeitet. Für Firmen und bezahlte Projekte braucht ihr eine eigene Lizenz: lizenz@incuzio.com.
+jedes Repo, in dem ihr arbeitet. Für Firmen und bezahlte Projekte gibt es eine eigene Lizenz, und die soll unkompliziert
+sein: Schreibt einfach an hallo@incuzio.com, wir finden eine faire Lösung, die zu eurer Größe passt.
