@@ -133,5 +133,14 @@
   "start": {
     "title": "Bu not defteri henüz boş",
     "text": "Boş bir sayfayla ya da toplantı notuyla başla – Claude da buraya yazabilir."
+  },
+  "export": {
+    "title": "Dışa aktar",
+    "currentPage": "Bu sayfa",
+    "wholeNotebook": "Tüm not defteri",
+    "markdown": "Markdown (.md)",
+    "pdf": "PDF (.pdf)",
+    "saved": "{{name}} olarak dışa aktarıldı",
+    "failed": "Dışa aktarma başarısız oldu."
   }
 }

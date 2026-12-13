@@ -13,33 +13,33 @@ import { tr } from './i18n.ts';
 
 /** Art, Felder und Status aus der Struktur des Teams (get_structure). */
 const ROLE_FIELDS = {
-  role: { type: 'string', description: 'Item type from the team\'s structure, by name or ID (e.g. “Module”, “Interface”, “Decision”) – get_structure lists them all. An empty text removes the type.' },
-  props: { type: 'object', additionalProperties: { type: 'string' }, description: 'Fields of the item type as { "Field name": "value" }, e.g. { "Code path": "server/ws.ts" }. Required fields must be set, choice fields only accept their options; an empty text removes a field.' },
-  state: { type: 'string', description: 'Status from the structure (e.g. “planned”, “in progress”, “done”, “outdated”). An empty text removes it.' },
+  role: { type: 'string', description: 'Structure kind (name/ID, e.g. Module, Decision); "" removes.' },
+  props: { type: 'object', additionalProperties: { type: 'string' }, description: 'Kind fields as { "Field": "value" }; "" removes.' },
+  state: { type: 'string', description: 'Structure status (e.g. planned, in progress, done); "" removes.' },
 };
-const RELATION_FIELD = { type: 'string', description: 'Connection type from the team\'s structure, by name or ID (e.g. “calls”, “reads / writes”). Without its own label, the arrow shows the type\'s name. An empty text removes it.' };
+const RELATION_FIELD = { type: 'string', description: 'Structure relation (name/ID, e.g. calls); "" removes.' };
 
 export const HUES = ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'];
 export const NEW_TYPES = ['note', 'text', 'checklist', 'frame', 'shape', 'link'] as const;
 
-export const BOARD_ID = { type: 'string', description: 'ID of another board. Omit it to use the board the chat is running in.' };
+export const BOARD_ID = { type: 'string', description: 'Board ID (omit for current chat board).' };
 
 export const clip = (s: string, max: number) => (s.length > max ? s.slice(0, max - 1) + '…' : s);
 
 /** Wie eine Verbindung geführt wird. */
 const ROUTE = {
   type: 'string', enum: ['elbow', 'straight'],
-  description: 'How the line is routed: elbow = right angles with bends, around other items (default); straight = straight from edge to edge.',
+  description: 'Line routing: elbow (default) or straight.',
 };
 
 /** Platzangabe relativ zu einem anderen Element – statt Koordinaten auszurechnen. */
-const beside = (what: string, anchor: string) => ({
-  rightOf: { type: 'string', description: `Places ${what} to the right of this item (${anchor}). The server keeps a gap; if the spot is taken, it moves further down – several “right of A” form a column.` },
-  leftOf: { type: 'string', description: `Like rightOf, but to the left (${anchor}).` },
-  below: { type: 'string', description: `Places ${what} below this item (${anchor}). If the spot is taken, the server moves further right – several “below A” form a row.` },
-  above: { type: 'string', description: `Like below, but above (${anchor}).` },
-  gap: { type: 'number', description: 'Gap to the reference item for rightOf, leftOf, above, below (default 40).' },
-  align: { type: 'string', enum: ['start', 'center', 'end'], description: 'Alignment with the reference item: center (default), start = top or left edges flush, end = bottom or right edges flush.' },
+const beside = (_what: string, anchor: string) => ({
+  rightOf: { type: 'string', description: `Place right of ${anchor}.` },
+  leftOf: { type: 'string', description: `Place left of ${anchor}.` },
+  below: { type: 'string', description: `Place below ${anchor}.` },
+  above: { type: 'string', description: `Place above ${anchor}.` },
+  gap: { type: 'number', description: 'Gap in px (default 40).' },
+  align: { type: 'string', enum: ['start', 'center', 'end'], description: 'Alignment: center (default), start, end.' },
 });
 
 export const CREATE_ITEMS_INPUT = {
@@ -48,23 +48,23 @@ export const CREATE_ITEMS_INPUT = {
     board_id: BOARD_ID,
     items: {
       type: 'array',
-      description: 'The new items. May be empty if you only want to connect existing items.',
+      description: 'New items (may be empty if only adding connections).',
       items: {
         type: 'object',
         properties: {
           type: { type: 'string', enum: [...NEW_TYPES] },
-          ref: { type: 'string', description: 'A short name of your choice, to connect the item within the same call (`connections`) or to name it as a frame (`frame`).' },
-          text: { type: 'string', description: 'Content of note, text and shape. Line breaks are allowed; Markdown is not rendered.' },
-          title: { type: 'string', description: 'Title: the heading for frame and checklist; for all others the title in the item\'s details (right sidebar).' },
-          description: { type: 'string', description: 'Description in the item\'s details (right sidebar) – for explanations, background, decisions; at most 5000 characters.' },
-          link: { type: 'string', description: 'Link stored on the item (http/https), e.g. to docs, a ticket or a source.' },
-          entries: { type: 'array', items: { type: 'string' }, description: 'Entries of a checklist.' },
-          shape: { type: 'string', enum: ['rect', 'ellipse', 'diamond'], description: 'Shape for type shape (default rect).' },
-          url: { type: 'string', description: 'URL for type link (http or https).' },
-          size: { type: 'number', description: 'Font size for type text: 16 small, 24 normal, 40 heading, 64 very large.' },
-          color: { type: 'string', enum: [...HUES, 'auto'], description: 'Color. Notes and frames: a hue (default yellow or blue). Text and shapes: auto or a hue.' },
-          frame: { type: 'string', description: 'ID of an existing frame, or the `ref` of a frame from this call, to put the item into.' },
-          ...beside('the item', 'ID of an existing item or a `ref` from this call'),
+          ref: { type: 'string', description: 'Local alias for `connections` or `frame` in this call.' },
+          text: { type: 'string', description: 'Content for note, text or shape (plain text, newlines allowed).' },
+          title: { type: 'string', description: 'Heading (frame/checklist) or details title.' },
+          description: { type: 'string', description: 'Details description (max 5000 chars).' },
+          link: { type: 'string', description: 'http/https link in details.' },
+          entries: { type: 'array', items: { type: 'string' }, description: 'Checklist items.' },
+          shape: { type: 'string', enum: ['rect', 'ellipse', 'diamond'], description: 'Shape (default rect).' },
+          url: { type: 'string', description: 'http/https URL for type link.' },
+          size: { type: 'number', description: 'Font size for type text (16/24/40/64).' },
+          color: { type: 'string', enum: [...HUES, 'auto'] },
+          frame: { type: 'string', description: 'Target frame ID or local `ref`.' },
+          ...beside('the item', 'item ID or local `ref`'),
           ...ROLE_FIELDS,
           x: { type: 'number' }, y: { type: 'number' }, w: { type: 'number' }, h: { type: 'number' },
         },
@@ -74,15 +74,15 @@ export const CREATE_ITEMS_INPUT = {
     },
     connections: {
       type: 'array',
-      description: 'Arrows or lines between items. They snap on and follow when someone moves the items. Frames cannot be connected.',
+      description: 'Arrows/lines between items (not frames).',
       items: {
         type: 'object',
         properties: {
-          from: { type: 'string', description: '`ref` from this call or the ID of an existing item.' },
-          to: { type: 'string', description: '`ref` from this call or the ID of an existing item.' },
-          label: { type: 'string', description: 'Label on the line, e.g. “yes”, “no”, “HTTPS” (at most 60 characters).' },
-          arrow: { type: 'boolean', description: 'Arrowhead at the target (default true).' },
-          dashed: { type: 'boolean', description: 'Dashed, e.g. for optional or asynchronous paths.' },
+          from: { type: 'string', description: 'Local `ref` or existing item ID.' },
+          to: { type: 'string', description: 'Local `ref` or existing item ID.' },
+          label: { type: 'string', description: 'Arrow label (max 60 chars).' },
+          arrow: { type: 'boolean', description: 'Arrowhead (default true).' },
+          dashed: { type: 'boolean' },
           color: { type: 'string', enum: [...HUES, 'auto'] },
           route: ROUTE,
           relation: RELATION_FIELD,
@@ -93,7 +93,7 @@ export const CREATE_ITEMS_INPUT = {
     },
     at: {
       type: 'object',
-      description: 'Top-left corner for everything that has neither its own position nor a frame.',
+      description: 'Top-left corner for unpositioned items.',
       properties: { x: { type: 'number' }, y: { type: 'number' } },
       required: ['x', 'y'],
       additionalProperties: false,
@@ -113,34 +113,34 @@ export const UPDATE_ITEMS_INPUT = {
         type: 'object',
         properties: {
           id: { type: 'string' },
-          if_version: { type: 'integer', description: 'The version you read (`version` when reading the item). If someone has changed the item since, nothing is saved and you get the new version – read again, then decide. Strongly recommended when you change other people\'s content.' },
-          text: { type: 'string', description: 'New content (note, text, shape only).' },
-          title: { type: 'string', description: 'Title: the heading for frames and checklists, the caption for images and videos, otherwise the title in the details.' },
-          name: { type: 'string', description: 'New name of a table (ER model).' },
+          if_version: { type: 'integer', description: 'Expected item `version`; rejects stale writes without overwriting.' },
+          text: { type: 'string', description: 'New content (note/text/shape).' },
+          title: { type: 'string', description: 'Heading, caption or details title.' },
+          name: { type: 'string', description: 'New ER table name.' },
           fields: {
             type: 'array',
-            description: 'Replaces all columns of a table (ER model). Existing columns with the same name keep their ID, so attached relationships stay in place.',
+            description: 'Replaces all ER table columns (matching names keep IDs).',
             items: {
               type: 'object',
               properties: {
-                name: { type: 'string', description: 'Column name.' },
-                type: { type: 'string', description: 'SQL data type, e.g. INT, VARCHAR(100).' },
-                pk: { type: 'boolean', description: 'Primary key.' },
-                fk: { type: 'boolean', description: 'Foreign key.' },
-                not_null: { type: 'boolean', description: 'NOT NULL.' },
-                unique: { type: 'boolean', description: 'UNIQUE.' },
-                references: { type: 'string', description: 'Target of the foreign key as “table.column”.' },
+                name: { type: 'string' },
+                type: { type: 'string', description: 'SQL type.' },
+                pk: { type: 'boolean' },
+                fk: { type: 'boolean' },
+                not_null: { type: 'boolean' },
+                unique: { type: 'boolean' },
+                references: { type: 'string', description: 'FK target as table.column.' },
               },
               required: ['name'],
               additionalProperties: false,
             },
           },
-          description: { type: 'string', description: 'Description in the item\'s details.' },
-          link: { type: 'string', description: 'Link stored on the item (http/https); an empty text removes it.' },
+          description: { type: 'string' },
+          link: { type: 'string', description: 'http/https link; "" removes.' },
           color: { type: 'string', enum: [...HUES, 'auto'] },
           entries: {
             type: 'array',
-            description: 'Replaces all entries of a checklist.',
+            description: 'Replaces all checklist entries.',
             items: {
               type: 'object',
               properties: { text: { type: 'string' }, done: { type: 'boolean' } },
@@ -167,18 +167,18 @@ export const MOVE_ITEMS_INPUT = {
     board_id: BOARD_ID,
     moves: {
       type: 'array',
-      description: 'The moves, carried out in order. Each needs `id` or `ids` and exactly one target: x/y, dx/dy, a side (rightOf, leftOf, above, below) or `into`.',
+      description: 'Moves in order. Each needs `id` or `ids` and one target: x/y, dx/dy, rightOf/leftOf/above/below or `into`.',
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'The item to move.' },
-          ids: { type: 'array', items: { type: 'string' }, description: 'Several items at once: they move as a group and keep their positions relative to each other.' },
-          x: { type: 'number', description: 'New left edge (for a group: that of the whole group).' },
-          y: { type: 'number', description: 'New top edge.' },
-          dx: { type: 'number', description: 'Move this many pixels to the right (negative: to the left).' },
-          dy: { type: 'number', description: 'Move this many pixels down (negative: up).' },
-          ...beside('the items', 'ID of an item on the board'),
-          into: { type: 'string', description: 'ID of a frame: the items move to the next free spot in this frame; the frame grows if needed.' },
+          id: { type: 'string' },
+          ids: { type: 'array', items: { type: 'string' }, description: 'Move multiple items together keeping relative offsets.' },
+          x: { type: 'number' },
+          y: { type: 'number' },
+          dx: { type: 'number', description: 'Delta x in px.' },
+          dy: { type: 'number', description: 'Delta y in px.' },
+          ...beside('the items', 'existing item ID'),
+          into: { type: 'string', description: 'Target frame ID (grows automatically).' },
         },
         additionalProperties: false,
       },
@@ -192,23 +192,22 @@ export const DIAGRAM_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    title: { type: 'string', description: 'Heading. Without groups it becomes a frame around the whole diagram, with groups a heading above it.' },
-    direction: { type: 'string', enum: ['right', 'down'], description: 'Flow direction: right = left to right (default), down = top to bottom.' },
-    route: { ...ROUTE, description: 'Routing of all arrows in the diagram: elbow = right angles with bends (default), straight = straight.' },
+    title: { type: 'string', description: 'Heading (frame around diagram if no groups, else title above).' },
+    direction: { type: 'string', enum: ['right', 'down'], description: 'Flow: right (default) or down.' },
+    route: ROUTE,
     nodes: {
       type: 'array',
-      description: 'The nodes. On a tie, the order decides what goes further up or left.',
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'A short name of your choice that `edges` refer to, e.g. “login”.' },
-          text: { type: 'string', description: 'Label of the node.' },
-          shape: { type: 'string', enum: ['rect', 'ellipse', 'diamond', 'note'], description: 'rect = step or component (default), ellipse = start/end, diamond = decision, note = sticky note.' },
+          id: { type: 'string', description: 'Local node alias for `edges`.' },
+          text: { type: 'string', description: 'Node label.' },
+          shape: { type: 'string', enum: ['rect', 'ellipse', 'diamond', 'note'], description: 'rect (default), ellipse, diamond or note.' },
           color: { type: 'string', enum: [...HUES, 'auto'] },
-          group: { type: 'string', description: '`id` of a group from `groups` whose frame the node sits in.' },
-          title: { type: 'string', description: 'Title in the node\'s details (right sidebar).' },
-          description: { type: 'string', description: 'Description in the node\'s details – what the step or component does.' },
-          link: { type: 'string', description: 'Link in the details (http/https).' },
+          group: { type: 'string', description: 'Group `id` from `groups`.' },
+          title: { type: 'string' },
+          description: { type: 'string' },
+          link: { type: 'string' },
           ...ROLE_FIELDS,
         },
         required: ['id', 'text'],
@@ -217,16 +216,16 @@ export const DIAGRAM_INPUT = {
     },
     edges: {
       type: 'array',
-      description: 'The connections between the nodes. `from` and `to` are node `id`s from this call or IDs of existing items on the board.',
+      description: 'Connections between node `id`s or existing item IDs.',
       items: {
         type: 'object',
         properties: {
           from: { type: 'string' },
           to: { type: 'string' },
-          label: { type: 'string', description: 'Label on the arrow, e.g. “yes”, “no”, “REST”.' },
+          label: { type: 'string' },
           relation: RELATION_FIELD,
-          arrow: { type: 'boolean', description: 'Arrowhead at the target (default true).' },
-          dashed: { type: 'boolean', description: 'Dashed, e.g. for optional or asynchronous paths.' },
+          arrow: { type: 'boolean' },
+          dashed: { type: 'boolean' },
           color: { type: 'string', enum: [...HUES, 'auto'] },
         },
         required: ['from', 'to'],
@@ -235,12 +234,12 @@ export const DIAGRAM_INPUT = {
     },
     groups: {
       type: 'array',
-      description: 'Labeled frames that group nodes – e.g. client, server, database in an architecture, or the phases of a flow.',
+      description: 'Frames grouping nodes (e.g. layers or phases).',
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'Short name the nodes refer to in `group`.' },
-          title: { type: 'string', description: 'Title of the frame.' },
+          id: { type: 'string' },
+          title: { type: 'string' },
           color: { type: 'string', enum: HUES },
         },
         required: ['id', 'title'],
@@ -249,13 +248,12 @@ export const DIAGRAM_INPUT = {
     },
     at: {
       type: 'object',
-      description: 'Top-left corner of the diagram. Without it, the diagram lands in the free space below the existing content.',
       properties: { x: { type: 'number' }, y: { type: 'number' } },
       required: ['x', 'y'],
       additionalProperties: false,
     },
-    rightOf: { type: 'string', description: 'Instead of `at`: place the whole diagram to the right of this existing item (ID).' },
-    below: { type: 'string', description: 'Instead of `at`: place the whole diagram below this existing item (ID).' },
+    rightOf: { type: 'string', description: 'Place diagram right of item ID.' },
+    below: { type: 'string', description: 'Place diagram below item ID.' },
   },
   required: ['nodes'],
   additionalProperties: false,
@@ -265,10 +263,10 @@ export const ARRANGE_ITEMS_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    ids: { type: 'array', items: { type: 'string' }, description: 'The items in the order you want.' },
+    ids: { type: 'array', items: { type: 'string' } },
     mode: { type: 'string', enum: ['grid', 'row', 'column'] },
-    columns: { type: 'integer', description: 'Number of columns for mode grid (default: roughly square).' },
-    gap: { type: 'number', description: 'Gap in pixels (default 24).' },
+    columns: { type: 'integer', description: 'Grid columns.' },
+    gap: { type: 'number', description: 'Gap in px (default 24).' },
     x: { type: 'number' }, y: { type: 'number' },
   },
   required: ['ids', 'mode'],
@@ -279,56 +277,42 @@ export const TIDY_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    ids: {
-      type: 'array', items: { type: 'string' },
-      description: 'Only tidy up these items (a frame counts with its content; an item in a frame brings the whole frame along). Omit it to tidy all diagrams on the board.',
-    },
-    direction: {
-      type: 'string', enum: ['auto', 'right', 'down'],
-      description: 'Reading direction: right = left to right, down = top to bottom, auto = per diagram whatever fits a landscape layout better (default).',
-    },
-    route: {
-      type: 'string', enum: ['elbow', 'straight', 'keep'],
-      description: 'Routing of the arrows in the tidied diagrams: elbow = right angles with bends (default), straight = straight, keep = leave them as they are.',
-    },
-    colors: {
-      type: 'boolean',
-      description: 'Color the arrows (default false): arrows from the same item get the same color; arrows that cross, run side by side or arrive at the same item get different ones. Overwrites existing arrow colors.',
-    },
+    ids: { type: 'array', items: { type: 'string' }, description: 'Subset to tidy (omit for whole board).' },
+    direction: { type: 'string', enum: ['auto', 'right', 'down'], description: 'auto (default), right or down.' },
+    route: { type: 'string', enum: ['elbow', 'straight', 'keep'], description: 'elbow (default), straight or keep.' },
+    colors: { type: 'boolean', description: 'Color arrows to distinguish crossings (default false).' },
   },
   additionalProperties: false,
 };
 
-const CARDINALITY = { type: 'string', enum: ['1:1', '1:n', 'n:1', 'n:m'], description: 'Cardinality from “from” to “to”: 1:1, 1:n (one row in from belongs to many in to), n:1 or n:m.' };
-const NOTATION = { type: 'string', enum: ['crow', 'chen', 'minmax'], description: 'How cardinality is drawn: crow = crow\'s foot (default), chen = 1 / n / m at the ends (relationship name in a diamond), minmax = (min,max).' };
+const CARDINALITY = { type: 'string', enum: ['1:1', '1:n', 'n:1', 'n:m'] };
+const NOTATION = { type: 'string', enum: ['crow', 'chen', 'minmax'], description: 'crow (default), chen or minmax.' };
 
 export const ER_MODEL_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    title: { type: 'string', description: 'Title. Adds a frame (group) around the whole model, e.g. “ER model shop”.' },
-    sql: { type: 'string', description: 'Instead of tables/relations: CREATE TABLE statements (MySQL, PostgreSQL, SQLite …). Primary and foreign keys become tables with relationships.' },
+    title: { type: 'string', description: 'Frame title around the model.' },
+    sql: { type: 'string', description: 'CREATE TABLE SQL (alternative to tables/relations).' },
     tables: {
       type: 'array',
-      description: 'The tables (entities) with their columns (attributes).',
       items: {
         type: 'object',
         properties: {
-          name: { type: 'string', description: 'Table name, e.g. “customer”.' },
-          color: { type: 'string', enum: [...HUES], description: 'Color of the header row (default blue).' },
-          description: { type: 'string', description: 'Description in the table\'s details.' },
+          name: { type: 'string' },
+          color: { type: 'string', enum: [...HUES] },
+          description: { type: 'string' },
           columns: {
             type: 'array',
-            description: 'The columns (attributes) of the table, in the order they should appear.',
             items: {
               type: 'object',
               properties: {
-                name: { type: 'string', description: 'Column name, e.g. “customer_id”.' },
-                type: { type: 'string', description: 'SQL data type, e.g. INT, VARCHAR(100), DATE (default TEXT).' },
-                pk: { type: 'boolean', description: 'Primary key (several = composite key).' },
-                not_null: { type: 'boolean', description: 'Required (NOT NULL).' },
-                unique: { type: 'boolean', description: 'Unique (UNIQUE).' },
-                references: { type: 'string', description: 'Foreign key as “table.column”. A relationship is created automatically (the referenced table is the 1 side).' },
+                name: { type: 'string' },
+                type: { type: 'string', description: 'SQL type (default TEXT).' },
+                pk: { type: 'boolean' },
+                not_null: { type: 'boolean' },
+                unique: { type: 'boolean' },
+                references: { type: 'string', description: 'FK target as table.column (auto-creates relation).' },
               },
               required: ['name'],
               additionalProperties: false,
@@ -341,38 +325,38 @@ export const ER_MODEL_INPUT = {
     },
     relations: {
       type: 'array',
-      description: 'Additional relationships (those from `references` are created automatically). For n:m, better create a junction table with two foreign keys.',
+      description: 'Extra relationships beyond `references`.',
       items: {
         type: 'object',
         properties: {
-          from: { type: 'string', description: 'Name of the table on one side.' },
-          to: { type: 'string', description: 'Name of the table on the other side.' },
-          from_column: { type: 'string', description: 'Column in from whose row the relationship attaches to (usually the primary key).' },
-          to_column: { type: 'string', description: 'Column in to (usually the foreign key).' },
+          from: { type: 'string' },
+          to: { type: 'string' },
+          from_column: { type: 'string' },
+          to_column: { type: 'string' },
           cardinality: CARDINALITY,
-          optional: { type: 'boolean', description: 'The “many” or second side may also have none (0 instead of 1 as the minimum).' },
-          label: { type: 'string', description: 'Name of the relationship, e.g. “orders”.' },
+          optional: { type: 'boolean' },
+          label: { type: 'string' },
         },
         required: ['from', 'to', 'cardinality'],
         additionalProperties: false,
       },
     },
     notation: NOTATION,
-    direction: { type: 'string', enum: ['right', 'down'], description: 'Layout: right = the 1 sides on the left (default), down = on top.' },
-    at: { type: 'object', properties: { x: { type: 'number' }, y: { type: 'number' } }, required: ['x', 'y'], additionalProperties: false, description: 'Top-left corner. Without it: below the existing content.' },
-    rightOf: { type: 'string', description: 'Place it to the right of this item.' },
-    below: { type: 'string', description: 'Place it below this item.' },
+    direction: { type: 'string', enum: ['right', 'down'] },
+    at: { type: 'object', properties: { x: { type: 'number' }, y: { type: 'number' } }, required: ['x', 'y'], additionalProperties: false },
+    rightOf: { type: 'string' },
+    below: { type: 'string' },
   },
   additionalProperties: false,
 };
 
-const DAY = { type: 'string', description: 'Date as YYYY-MM-DD, e.g. 2027-03-15.' };
+const DAY = { type: 'string', description: 'YYYY-MM-DD.' };
 
 export const TIMELINE_INPUT = {
   type: 'object',
   properties: {
-    from: { ...DAY, description: 'Only what is on or after this day (YYYY-MM-DD). Omit it for no lower limit.' },
-    to: { ...DAY, description: 'Only what is on or before this day (YYYY-MM-DD). Omit it for no upper limit.' },
+    from: { ...DAY, description: 'Start date inclusive (YYYY-MM-DD).' },
+    to: { ...DAY, description: 'End date inclusive (YYYY-MM-DD).' },
   },
   additionalProperties: false,
 };
@@ -382,17 +366,17 @@ export const SAVE_EVENTS_INPUT = {
   properties: {
     events: {
       type: 'array',
-      description: 'Events to create (without id) or change (with id). When changing, only give the fields that change. At most 50 per call.',
+      description: 'Create (no id) or update (with id); max 50.',
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'ID of an existing event (from list_timeline) – omit it to create one.' },
-          title: { type: 'string', description: 'Title, e.g. “Game release”, “Company founded”, “Gamescom trade fair” (at most 120 characters).' },
-          date: { ...DAY, description: 'Date or first day (YYYY-MM-DD). Required when creating.' },
-          end_date: { type: 'string', description: 'Last day of a period (YYYY-MM-DD); an empty text removes it.' },
-          kind: { type: 'string', enum: ['milestone', 'event'], description: 'milestone = a milestone on one day (diamond on the timeline), event = an appointment or period. Default: milestone, event if end_date is given.' },
-          color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'], description: 'Color (default purple for milestones, teal for events).' },
-          description: { type: 'string', description: 'Description (at most 2000 characters).' },
+          id: { type: 'string', description: 'Existing event ID (omit to create).' },
+          title: { type: 'string', description: 'Title (max 120 chars).' },
+          date: { ...DAY, description: 'Start date YYYY-MM-DD (required on create).' },
+          end_date: { type: 'string', description: 'End date YYYY-MM-DD; "" removes.' },
+          kind: { type: 'string', enum: ['milestone', 'event'] },
+          color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'] },
+          description: { type: 'string', description: 'Max 2000 chars.' },
         },
         additionalProperties: false,
       },
@@ -406,12 +390,9 @@ export const GROUP_ITEMS_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    ids: {
-      type: 'array', items: { type: 'string' }, minItems: 1,
-      description: 'The items that become a group. A frame counts with its content; attached arrows belong to their items and don\'t need to be listed.',
-    },
-    title: { type: 'string', description: 'Title of the group frame (optional, e.g. “Login flow”).' },
-    color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'], description: 'Color of the frame (default gray).' },
+    ids: { type: 'array', items: { type: 'string' }, minItems: 1, description: 'Item IDs to wrap in a frame.' },
+    title: { type: 'string' },
+    color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'] },
   },
   required: ['ids'],
   additionalProperties: false,
@@ -424,27 +405,24 @@ export const UPDATE_CONNECTIONS_INPUT = {
     board_id: BOARD_ID,
     updates: {
       type: 'array',
-      description: 'Per connection, only the fields that should change.',
+      description: 'Only fields that change.',
       items: {
         type: 'object',
         properties: {
-          id: { type: 'string', description: 'ID of the connection (from GET …/connections).' },
-          if_version: { type: 'integer', description: 'The version you read (`version` when reading the item). If someone has changed the item since, nothing is saved and you get the new version – read again, then decide. Strongly recommended when you change other people\'s content.' },
-          from: { type: 'string', description: 'New start: ID of an item.' },
-          to: { type: 'string', description: 'New target: ID of an item.' },
-          label: { type: 'string', description: 'Label; an empty text removes it.' },
-          arrow: { type: 'boolean', description: 'Arrowhead at the target.' },
-          dashed: { type: 'boolean', description: 'Dashed.' },
+          id: { type: 'string', description: 'Connection ID (from GET …/connections).' },
+          if_version: { type: 'integer', description: 'Expected `version`; rejects stale writes.' },
+          from: { type: 'string' },
+          to: { type: 'string' },
+          label: { type: 'string', description: '"" removes.' },
+          arrow: { type: 'boolean' },
+          dashed: { type: 'boolean' },
           color: { type: 'string', enum: [...HUES, 'auto'] },
           route: ROUTE,
           relation: RELATION_FIELD,
           bends: {
             type: 'array',
             maxItems: 20,
-            description:
-              'Your own bends in board coordinates, in order from start to target – use them to route an arrow yourself, e.g. around an item or along a certain path. ' +
-              'A straight connection runs from bend to bend; a right-angled one (route elbow) runs through the points and only turns at right angles in between. The ends stay on their items. ' +
-              'An empty list [] removes the bends – then it is routed automatically again.',
+            description: 'Custom waypoints in board coords; [] restores auto-routing.',
             items: {
               type: 'object',
               properties: { x: { type: 'number' }, y: { type: 'number' } },
@@ -452,7 +430,7 @@ export const UPDATE_CONNECTIONS_INPUT = {
               additionalProperties: false,
             },
           },
-          cardinality: { ...CARDINALITY, enum: [...CARDINALITY.enum, ''], description: 'Turns the connection into a relationship in the ER model (crow\'s feet at the ends instead of an arrowhead). An empty text "" turns it back into an arrow.' },
+          cardinality: { ...CARDINALITY, enum: [...CARDINALITY.enum, ''], description: 'ER cardinality; "" reverts to arrow.' },
           notation: NOTATION,
         },
         required: ['id'],
@@ -469,8 +447,8 @@ export const DELETE_ITEMS_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    ids: { type: 'array', items: { type: 'string' }, description: 'The items to move to the trash.' },
-    keepConnections: { type: 'boolean', description: 'true = arrows on the deleted items stay (with a loose end). Default: they are deleted too.' },
+    ids: { type: 'array', items: { type: 'string' }, description: 'Item IDs to move to trash.' },
+    keepConnections: { type: 'boolean', description: 'Keep attached arrows (default false).' },
   },
   required: ['ids'],
   additionalProperties: false,
@@ -481,15 +459,15 @@ export const UPLOAD_URL_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    url: { type: 'string', description: 'Full, publicly reachable URL of the file (http or https), e.g. https://example.com/screenshot.png. Not a web page, nothing behind a sign-in.' },
-    name: { type: 'string', description: 'File name with extension (e.g. main-menu.png), if it should differ from the one in the URL.' },
-    title: { type: 'string', description: 'Title. For images and videos it appears as the caption (at most 200 characters).' },
-    description: { type: 'string', description: 'Description in the item\'s details (at most 4000 characters).' },
-    link: { type: 'string', description: 'Link stored on the item (http or https) – e.g. the page the image comes from.' },
-    ...beside('the item', 'ID of an existing item'),
-    frame: { type: 'string', description: 'Places the item at the next free spot in this frame (ID of the frame); the frame grows if needed.' },
-    x: { type: 'number', description: 'Fixed position on the board. Without any placement, the item lands next to the previous uploads (rows of five).' },
-    y: { type: 'number', description: 'See x.' },
+    url: { type: 'string', description: 'Public direct http/https file URL.' },
+    name: { type: 'string', description: 'Override filename.' },
+    title: { type: 'string', description: 'Title/caption (max 200 chars).' },
+    description: { type: 'string', description: 'Details description (max 4000 chars).' },
+    link: { type: 'string' },
+    ...beside('the item', 'existing item ID'),
+    frame: { type: 'string', description: 'Target frame ID.' },
+    x: { type: 'number' },
+    y: { type: 'number' },
   },
   required: ['url'],
   additionalProperties: false,

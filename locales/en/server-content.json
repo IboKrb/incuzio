@@ -721,6 +721,12 @@
       "who": "Who",
       "due": "Due",
       "note": "Note"
+    },
+    "export": {
+      "toc": "Contents",
+      "pagesCount_one": "{{count}} page",
+      "pagesCount_other": "{{count}} pages",
+      "emptyPage": "(Empty page)"
     }
   }
 }

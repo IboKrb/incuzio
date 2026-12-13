@@ -133,5 +133,14 @@
   "start": {
     "title": "This notebook is still empty",
     "text": "Start with a blank page or with meeting notes – Claude can write in here too."
+  },
+  "export": {
+    "title": "Export",
+    "currentPage": "Current page",
+    "wholeNotebook": "Whole notebook",
+    "markdown": "Markdown (.md)",
+    "pdf": "PDF (.pdf)",
+    "saved": "Exported as {{name}}",
+    "failed": "Export failed."
   }
 }

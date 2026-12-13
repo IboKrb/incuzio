@@ -721,6 +721,12 @@
       "who": "Wer",
       "due": "Bis wann",
       "note": "Notiz"
+    },
+    "export": {
+      "toc": "Inhalt",
+      "pagesCount_one": "{{count}} Seite",
+      "pagesCount_other": "{{count}} Seiten",
+      "emptyPage": "(Leere Seite)"
     }
   }
 }

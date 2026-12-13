@@ -5,9 +5,11 @@ import { get } from './db.ts';
 import { localeOf, tr } from './i18n.ts';
 import { rateLimit } from './auth.ts';
 import {
-  createPage, deletePages, linkTask, movePage, notebookRow, pageById, pageDoc, pageFromTemplate, pageInfo, pageTrash, pageVersion, pageVersions,
-  conflictText, PageConflict, restorePage, restoreVersion, searchPages, unlinkTask, updatePage, listPages,
+  createPage, deletePages, linkTask, listPages, listPagesWithBody, movePage, notebookRow, pageById, pageDoc, pageFromTemplate, pageInfo, pageTrash, pageVersion, pageVersions,
+  conflictText, PageConflict, restorePage, restoreVersion, searchPages, unlinkTask, updatePage,
 } from './pages.ts';
+import { NOTEBOOK_EXPORT_FORMATS, sendNotebookExport, sendPageExport } from './notebook-export.ts';
+import type { NotebookExportFormat } from './notebook-export.ts';
 import type { NotebookRow, PageRow, PageWho } from './pages.ts';
 import { PAGE_TEMPLATES } from '../shared/types.ts';
 import type { PageTemplate } from '../shared/types.ts';
@@ -66,6 +68,28 @@ api.get('/boards/:boardId/pages/trash', auth, (req, res) => {
 api.get('/boards/:boardId/pages/search', auth, (req, res) => {
   const nb = notebookOf(req, res);
   res.json({ hits: searchPages(nb.team_id, req.query.q, { boardId: nb.id, untitled: tr(req.lang, 'server-content:notebook.untitled') }) });
+});
+
+const exportFormat = (v: unknown): NotebookExportFormat => {
+  const f = typeof v === 'string' ? v.toLowerCase() : 'md';
+  if (!NOTEBOOK_EXPORT_FORMATS.includes(f as NotebookExportFormat)) {
+    fail(400, 'server-errors:common.invalidRequest');
+  }
+  return f as NotebookExportFormat;
+};
+
+api.get('/boards/:boardId/pages/export', auth, async (req, res) => {
+  const nb = notebookOf(req, res);
+  const format = exportFormat(req.query.format);
+  const team = get<{ name: string }>('SELECT name FROM teams WHERE id = ?', nb.team_id)?.name ?? '';
+  await sendNotebookExport(res, nb, listPagesWithBody(nb.id), team, format, req.lang);
+});
+
+api.get('/pages/:pageId/export', auth, async (req, res) => {
+  const row = visiblePage(req, res);
+  const format = exportFormat(req.query.format);
+  const team = get<{ name: string }>('SELECT name FROM teams WHERE id = ?', row.team_id)?.name ?? '';
+  await sendPageExport(res, row, team, format, req.lang);
 });
 
 api.get('/teams/:teamId/pages/search', auth, (req, res) => {

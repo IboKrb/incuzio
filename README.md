@@ -13,15 +13,15 @@
 tidies them up. Everyone on the board sees it live. Scripted agent via the real MCP interface, sample team
 "Hikeloop". More pictures under <a href="#screenshots">Screenshots</a>.</sub>
 
-**Contents:** [Why Incuzio](#why-incuzio) · [Features](#features) · [Languages](#languages) ·
+**Contents:** [Why Incuzio](#why-incuzio) · [Token efficiency & benchmarks](#token-efficiency--benchmarks) · [Features](#features) · [Languages](#languages) ·
 [Screenshots](#screenshots) · [Quick start](#quick-start) · [Docker](#docker) ·
 [Environment variables](#environment-variables) · [Connect AI agents](#connect-ai-agents) ·
 [Tech stack and layout](#tech-stack-and-layout) · [Development](#development) · [Built with Claude](#built-with-claude) ·
 [License](#license) · [Auf Deutsch](#auf-deutsch)
 
-**Features:** [Boards](#boards) · [Tasks and timeline](#tasks-and-timeline) · [Code map](#code-map) ·
+**Features:** [Boards & notebooks](#boards) · [Tasks and timeline](#tasks-and-timeline) · [Code map](#code-map) ·
 [Data model and diagrams](#data-model-and-diagrams) · [Decisions](#decisions) · [Knowledge graph](#knowledge-graph) ·
-[AI agents](#ai-agents) · [Team and integrations](#team-and-integrations)
+[AI agents](#ai-agents) · [Multi-user & multi-AI collaboration](#multi-user--multi-ai-collaboration) · [Team and integrations](#team-and-integrations)
 
 > The app speaks English, German and Turkish (see [Languages](#languages)). The manual and the guides in
 > [`docs/`](docs/README.md) are in English. There is a short German section at the end of this README:
@@ -41,12 +41,35 @@ progress. People look at it, AI agents read it and keep it up to date, and both 
 shows who wrote it and whether a human has checked it. Elements linked to code also show whether that code has
 changed since.
 
+## Token efficiency & benchmarks
+
+Connecting a large MCP server naively can burn tokens instead of saving them: loading 56 verbose tool schemas into every turn adds ~24.6k tokens of static context, and fetching modules one by one (`get_item` × 6–9) multiplies cache-read costs across turns.
+
+Incuzio solves this at four levels without removing any architecture, diagram, ER-model or task capabilities:
+
+1. **MCP tool profiles (`/mcp?profile=core`):** Connect coding agents to `/mcp?profile=core` (22 essential tools for project memory, modules, diagrams, ER models, tasks and coordination) instead of loading all 56 tools. `/mcp?profile=planning` adds notebooks, timeline and reports (36 tools); `/mcp` keeps all 56 tools for full backwards compatibility.
+2. **One-shot startup briefing (`incuzio_get_briefing`):** Includes team member usernames, active sprint IDs and the complete team structure vocabulary (kinds, fields, relations, states) inline, eliminating separate `get_structure` and `get_overview` startup calls.
+3. **Batch inspection (`incuzio_get_item` with `ids`):** Fetch up to 25 items with full details, connections, comments and linked tasks in a single call instead of N sequential round-trips.
+4. **Compact reads (`compact: true`):** `incuzio_read_board` and `incuzio_list_tasks` omit pixel coordinates and visual styling noise when agents only need architectural and task context (~45–50% smaller payloads).
+
+### Reproducible measurements (`npm run bench`)
+
+Run `npm run bench` locally against an isolated Incuzio instance (4 boards, 12 structured modules, 30 tasks, 3 team members) to verify these numbers yourself:
+
+| Metric | Legacy MCP (56 tools) | Optimized `/mcp?profile=core` | Change |
+| --- | ---: | ---: | ---: |
+| Static MCP footprint (schemas + instructions) | 93,617 chars (~24,636 tok) | 32,379 chars (~8,521 tok) | **-65.4%** |
+| Onboarding + architecture + 6 modules + tasks | 11 calls (~9,427 payload tok) | 4 calls (~5,366 payload tok) | **-63.6% calls / -43.1% payload** |
+| Cumulative session input tokens (18k base prompt) | ~542,579 tok | ~114,558 tok | **-78.9% vs legacy MCP** |
+| vs. fresh AI scanning codebase without board (10 turns) | ~281,250 tok (raw scan) | ~114,558 tok (`profile=core`) | **-59.3% (~3.3M tok saved / 20 sessions)** |
+
+> **Honest break-even note:** For a tiny, single-session greenfield project built by one person, plain Markdown files in `docs/` are still cheaper because drawing an initial map has setup cost (we measured this openly in a multi-agent Opus benchmark on two small greenfield apps). Incuzio pays off clearly once a codebase grows across modules, spans recurring AI sessions, or involves multiple humans and AI agents collaborating on the same project.
+
 ## Features
 
 ### Boards
 
-- Any number of boards per team. Each one is an infinite, zoomable canvas with live collaboration: you see the
-  others' changes and cursors right away.
+- Any number of boards per team. Each one is either an infinite, zoomable **canvas** with live collaboration (cursors and edits in real time) or a **notebook** made of nested Markdown pages with rich formatting, tables, version history, 30-day trash and **Markdown / PDF export** for individual pages or the whole notebook.
 - Notes, text, checklists, shapes, arrows and lines, freehand pen and highlighter, frames (a frame is a group),
   images, GIFs, videos, audio and any file (drag and drop, or paste with Ctrl+V). Links get a preview card;
   YouTube, Vimeo, Spotify, Sketchfab, Figma and SoundCloud are embedded.
@@ -154,6 +177,16 @@ changed since.
 - **Claude in the board:** a chat next to the board where the team plans together with Claude, using the team's own
   Anthropic API key. Claude reads the board and tasks, looks at images, creates and edits elements, diagrams, tasks
   and sprints, and creates reports with a conclusion. It cannot delete anything.
+
+### Multi-user & multi-AI collaboration
+
+Incuzio is built and tested for teams where several humans and their personal AI agents (Claude Code, Codex, Cursor) work on the same project in parallel:
+
+- **Per-person OAuth attribution:** Every developer connects their own agent via OAuth 2.1. The activity log shows `Claude (Anna)`, `Codex (Ben)` or `Cursor (Clara)` with that person's exact team permissions.
+- **Zero silent overwrites (`if_version`):** Concurrent edits to the same module, task or notebook page check the expected version. A stale write is rejected with the fresh state so the second agent merges cleanly instead of clobbering work.
+- **Live work-mark coordination (`mark_working` / `end_working`):** Agents and humans mark active frames, boards or tasks. Other AIs see those marks immediately in `incuzio_get_briefing` and receive a warning if they write into a marked area.
+- **Human-in-the-loop guardrails:** Major restructurings (deleting typed or human-verified modules, rewiring building blocks, bulk-editing >20 items) are intercepted as proposals under *Settings → Activity → AI changes* even when delete permission is enabled.
+- **Verified by automated simulation:** [`tests/collaboration-sim.test.ts`](tests/collaboration-sim.test.ts) runs a live 3-user, 3-AI (`Claude`, `Codex`, `Cursor`) concurrency simulation over real Streamable-HTTP MCP on every `npm test`.
 
 ### Team and integrations
 
@@ -323,17 +356,21 @@ See also [`.env.example`](.env.example).
 
 ## Connect AI agents
 
-The MCP address of your server is `https://incuzio.example.com/mcp`. Agents sign in with your own account (OAuth, the
-browser opens) or with a team API key that an admin creates under *Einstellungen → Integrationen*.
+The MCP address of your server is `https://incuzio.example.com/mcp`. For everyday coding and architecture sessions, connect with **`?profile=core`** to cut static MCP schema tokens by **65%** (22 core tools: briefing, architecture, diagrams, ER models, code map, knowledge graph, tasks and work marks). Use `?profile=planning` (36 tools) if you also want notebooks, timeline and reports, or omit `profile` for all 56 tools.
+
+Agents sign in with your own account (OAuth, the browser opens) or with a team API key that an admin creates under *Settings → Integrations*.
 
 **Claude Code:**
 
 ```bash
-# with your own account – then in Claude Code: /mcp → incuzio → Authenticate
+# recommended lean profile (~65% fewer schema tokens) – then in Claude Code: /mcp → incuzio → Authenticate
+claude mcp add --transport http incuzio "https://incuzio.example.com/mcp?profile=core"
+
+# full toolset (all 56 tools including notebooks, reports and timeline)
 claude mcp add --transport http incuzio https://incuzio.example.com/mcp
 
 # with a team API key (bots, scripts)
-claude mcp add --transport http incuzio https://incuzio.example.com/mcp --header "Authorization: Bearer qb_…"
+claude mcp add --transport http incuzio "https://incuzio.example.com/mcp?profile=core" --header "Authorization: Bearer qb_…"
 ```
 
 **Claude Code plugin** (recommended): adds the briefing at session start, the file lookup before changes and the
@@ -360,7 +397,7 @@ Claude Code `/mcp` → `plugin:incuzio:incuzio` → Authenticate. Details: [clau
 **Codex:**
 
 ```bash
-codex mcp add incuzio --url https://incuzio.example.com/mcp
+codex mcp add incuzio --url "https://incuzio.example.com/mcp?profile=core"
 codex mcp login incuzio
 ```
 
@@ -415,7 +452,8 @@ docs/           Manual, guide for AI agents, Codex and GitHub setup, translation
 ```bash
 npm run dev        # server with auto-restart, frontend through Vite, http://localhost:4700
 npm run typecheck  # TypeScript check
-npm test           # tests, no running server needed
+npm test           # tests including multi-AI collaboration simulation, no running server needed
+npm run bench      # reproducible MCP token-efficiency benchmark (legacy vs profile=core)
 npm run build      # build the frontend into dist/
 npm run docs       # regenerate API.md, MCP.md and codex/AGENTS.md
 ```
@@ -454,24 +492,19 @@ what counts; this summary is not legal advice.
 ## Auf Deutsch
 
 **Incuzio** ist das gemeinsame, lebende Gedächtnis eines Projekts. Code wächst schneller als das Wissen darüber.
-Incuzio hält dieses Wissen fest: Boards mit Bedeutung (Architektur, Abläufe, Datenmodell, Entscheidungen), Aufgaben
-mit Sprints und Zeitstrahl, eine Code-Landkarte aus den GitHub-Repos des Projekts (bis zu 12, auch aus mehreren
-Konten – mit Kurznamen wie `api:server/auth.ts` und einer Übersicht, wie die Repos zusammenhängen) und eine
-Schnittstelle (MCP und REST). Über sie
-arbeiten KI-Agenten wie Claude Code, Codex oder Cursor mit wie ein Mitglied im Team. Der Wissensgraph zeigt, wie die
-Bausteine aller Bereiche zusammenhängen – in der App als eigene Seite, für KIs als Werkzeug. Berichte (Sprint-Bericht,
-Wochenstatus, Projektstand) halten den Stand als Momentaufnahme fest – zum Nachlesen, mit einem Fazit von Mensch oder
-KI und als Markdown oder PDF zum Weitergeben. Die Oberfläche gibt es auf Englisch (Standard), Deutsch und Türkisch;
-umschalten lässt sie sich auf der Anmeldeseite und im Konto-Menü. Dort lässt sich auch **Bewegung reduzieren**
-einschalten; die Einstellung des Betriebssystems gilt von selbst.
+Incuzio hält dieses Wissen fest: Boards mit Bedeutung (Architektur, Abläufe, Datenmodell, Entscheidungen), Notizbücher
+mit formatierten Seiten samt Markdown- und PDF-Export, Aufgaben mit Sprints und Zeitstrahl, eine Code-Landkarte aus den
+GitHub-Repos des Projekts (bis zu 12, auch aus mehreren Konten mit Kurznamen wie `api:server/auth.ts`) und eine
+MCP- sowie REST-Schnittstelle für KI-Agenten wie Claude Code, Codex oder Cursor.
 
+- **Token-Effizienz & reproduzierbarer Benchmark (`npm run bench`):** Über `/mcp?profile=core` sinkt der statische MCP-Schema-Bedarf um **65,4 %** (von ~24.636 auf ~8.521 Tokens bei vollem Zugriff auf Architektur, Module, Diagramme, ER-Modelle, Aufgaben und Koordination). Zusammen mit dem erweiterten Einmal-Briefing (inkl. Team-Struktur und Mitgliedern), Batch-Abrufen in `incuzio_get_item` (`ids`) und kompaktem Lesen (`compact: true`) fallen typische Onboarding-Abläufe von 11 auf 4 Aufrufe (**-78,9 %** kumulative Input-Tokens gegenüber dem alten MCP und **-59,3 %** gegenüber einer frischen Codebase-Suche ohne Board). Für winzige Einzelsitzungen ohne Vorwissen bleiben einfache Markdown-Dateien günstiger; ab mehreren Sitzungen, größeren Codebasen oder mehreren parallelen Entwicklern mit eigenen KIs spart Incuzio massiv Kontext und Zeit.
+- **Zusammenarbeit von Menschen & mehreren KIs:** Jede Person verbindet ihre eigene KI per OAuth 2.1 (`Claude (Anna)`, `Codex (Ben)`, `Cursor (Clara)`). Parallele Schreibkonflikte werden per `if_version` abgefangen, laufende Arbeiten über `mark_working` sichtbar gemacht und größere KI-Umbauten als Vorschläge zur menschlichen Prüfung angehalten (automatisch getestet in `tests/collaboration-sim.test.ts`).
 - **Ausprobieren:** Node.js 24 oder neuer, dann `npm install` und `npm run dev`. Die App läuft auf
   <http://localhost:4700>. Das erste Konto ist immer frei.
 - **Eigener Server:** Docker-Image bauen, Port 3000, dauerhaftes Volume auf `/data`, für öffentliche Server
   `SIGNUP_MODE=invite`. Mehr dazu oben unter [Docker](#docker).
 - **Gehostet:** <https://app.incuzio.com> (nur mit Einladung).
-- **KI verbinden:** MCP-Adresse `https://incuzio.example.com/mcp` (eure eigene Adresse). Befehle für Claude Code,
-  das Plugin und Codex stehen oben unter [Connect AI agents](#connect-ai-agents).
+- **KI verbinden:** Empfohlenes schlankes Profil `https://incuzio.example.com/mcp?profile=core` (oder `/mcp` für alle 56 Werkzeuge). Befehle für Claude Code, das Plugin und Codex stehen oben unter [Connect AI agents](#connect-ai-agents).
 - **Doku (auf Englisch):** [Handbuch](docs/MANUAL.md) mit allen Funktionen, [Anleitung für KI-Agenten](docs/AI-GUIDE.md),
   [Codex](docs/CODEX.md), [GitHub einrichten](docs/GITHUB-SETUP.md), Nachschlagewerke [API.md](API.md) und
   [MCP.md](MCP.md). Mehrere Repos in einem Projekt: [Handbuch, Abschnitt 31](docs/MANUAL.md#31-several-repos).

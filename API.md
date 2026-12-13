@@ -640,35 +640,35 @@ Creates items on the board and, if you like, connects them with arrows: notes, t
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `items` | JSON body | list of objects | yes | The new items. May be empty if you only want to connect existing items. |
-| `connections` | JSON body | list of objects | – | Arrows or lines between items. They snap on and follow when someone moves the items. Frames cannot be connected. |
-| `at` | JSON body | object | – | Top-left corner for everything that has neither its own position nor a frame. |
+| `items` | JSON body | list of objects | yes | New items (may be empty if only adding connections). |
+| `connections` | JSON body | list of objects | – | Arrows/lines between items (not frames). |
+| `at` | JSON body | object | – | Top-left corner for unpositioned items. |
 
 Fields of each entry in `items`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `type` | string | yes | Type of the item. Allowed: `note`, `text`, `checklist`, `frame`, `shape`, `link`. |
-| `ref` | string | – | A short name of your choice, to connect the item within the same call (`connections`) or to name it as a frame (`frame`). |
-| `text` | string | – | Content of note, text and shape. Line breaks are allowed; Markdown is not rendered. |
-| `title` | string | – | Title: the heading for frame and checklist; for all others the title in the item's details (right sidebar). |
-| `description` | string | – | Description in the item's details (right sidebar) – for explanations, background, decisions; at most 5000 characters. |
-| `link` | string | – | Link stored on the item (http/https), e.g. to docs, a ticket or a source. |
-| `entries` | list of strings | – | Entries of a checklist. |
-| `shape` | string | – | Shape for type shape (default rect). Allowed: `rect`, `ellipse`, `diamond`. |
-| `url` | string | – | URL for type link (http or https). |
-| `size` | number | – | Font size for type text: 16 small, 24 normal, 40 heading, 64 very large. |
-| `color` | string | – | Color. Notes and frames: a hue (default yellow or blue). Text and shapes: auto or a hue. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `frame` | string | – | ID of an existing frame, or the `ref` of a frame from this call, to put the item into. |
-| `rightOf` | string | – | Places the item to the right of this item (ID of an existing item or a `ref` from this call). The server keeps a gap; if the spot is taken, it moves further down – several “right of A” form a column. |
-| `leftOf` | string | – | Like rightOf, but to the left (ID of an existing item or a `ref` from this call). |
-| `below` | string | – | Places the item below this item (ID of an existing item or a `ref` from this call). If the spot is taken, the server moves further right – several “below A” form a row. |
-| `above` | string | – | Like below, but above (ID of an existing item or a `ref` from this call). |
-| `gap` | number | – | Gap to the reference item for rightOf, leftOf, above, below (default 40). |
-| `align` | string | – | Alignment with the reference item: center (default), start = top or left edges flush, end = bottom or right edges flush. Allowed: `start`, `center`, `end`. |
-| `role` | string | – | Item type from the team's structure, by name or ID (e.g. “Module”, “Interface”, “Decision”) – get_structure lists them all. An empty text removes the type. |
-| `props` | object | – | Fields of the item type as { "Field name": "value" }, e.g. { "Code path": "server/ws.ts" }. Required fields must be set, choice fields only accept their options; an empty text removes a field. |
-| `state` | string | – | Status from the structure (e.g. “planned”, “in progress”, “done”, “outdated”). An empty text removes it. |
+| `ref` | string | – | Local alias for `connections` or `frame` in this call. |
+| `text` | string | – | Content for note, text or shape (plain text, newlines allowed). |
+| `title` | string | – | Heading (frame/checklist) or details title. |
+| `description` | string | – | Details description (max 5000 chars). |
+| `link` | string | – | http/https link in details. |
+| `entries` | list of strings | – | Checklist items. |
+| `shape` | string | – | Shape (default rect). Allowed: `rect`, `ellipse`, `diamond`. |
+| `url` | string | – | http/https URL for type link. |
+| `size` | number | – | Font size for type text (16/24/40/64). |
+| `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
+| `frame` | string | – | Target frame ID or local `ref`. |
+| `rightOf` | string | – | Place right of item ID or local `ref`. |
+| `leftOf` | string | – | Place left of item ID or local `ref`. |
+| `below` | string | – | Place below item ID or local `ref`. |
+| `above` | string | – | Place above item ID or local `ref`. |
+| `gap` | number | – | Gap in px (default 40). |
+| `align` | string | – | Alignment: center (default), start, end. Allowed: `start`, `center`, `end`. |
+| `role` | string | – | Structure kind (name/ID, e.g. Module, Decision); "" removes. |
+| `props` | object | – | Kind fields as { "Field": "value" }; "" removes. |
+| `state` | string | – | Structure status (e.g. planned, in progress, done); "" removes. |
 | `x` | number | – | Left edge in pixels at 100 % zoom (x grows to the right). |
 | `y` | number | – | Top edge in pixels (y grows downwards). |
 | `w` | number | – | Width in pixels. |
@@ -678,14 +678,14 @@ Fields of each entry in `connections`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `from` | string | yes | `ref` from this call or the ID of an existing item. |
-| `to` | string | yes | `ref` from this call or the ID of an existing item. |
-| `label` | string | – | Label on the line, e.g. “yes”, “no”, “HTTPS” (at most 60 characters). |
-| `arrow` | boolean | – | Arrowhead at the target (default true). |
-| `dashed` | boolean | – | Dashed, e.g. for optional or asynchronous paths. |
+| `from` | string | yes | Local `ref` or existing item ID. |
+| `to` | string | yes | Local `ref` or existing item ID. |
+| `label` | string | – | Arrow label (max 60 chars). |
+| `arrow` | boolean | – | Arrowhead (default true). |
+| `dashed` | boolean | – |  |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `route` | string | – | How the line is routed: elbow = right angles with bends, around other items (default); straight = straight from edge to edge. Allowed: `elbow`, `straight`. |
-| `relation` | string | – | Connection type from the team's structure, by name or ID (e.g. “calls”, “reads / writes”). Without its own label, the arrow shows the type's name. An empty text removes it. |
+| `route` | string | – | Line routing: elbow (default) or straight. Allowed: `elbow`, `straight`. |
+| `relation` | string | – | Structure relation (name/ID, e.g. calls); "" removes. |
 
 Fields of `at`:
 
@@ -764,19 +764,19 @@ Fields of each entry in `updates`:
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
 | `id` | string | yes | ID of the item (from GET …/items). |
-| `if_version` | integer | – | The version you read (`version` when reading the item). If someone has changed the item since, nothing is saved and you get the new version – read again, then decide. Strongly recommended when you change other people's content. |
-| `text` | string | – | New content (note, text, shape only). |
-| `title` | string | – | Title: the heading for frames and checklists, the caption for images and videos, otherwise the title in the details. |
-| `name` | string | – | New name of a table (ER model). |
-| `fields` | list of objects | – | Replaces all columns of a table (ER model). Existing columns with the same name keep their ID, so attached relationships stay in place. |
-| `description` | string | – | Description in the item's details. |
-| `link` | string | – | Link stored on the item (http/https); an empty text removes it. |
+| `if_version` | integer | – | Expected item `version`; rejects stale writes without overwriting. |
+| `text` | string | – | New content (note/text/shape). |
+| `title` | string | – | Heading, caption or details title. |
+| `name` | string | – | New ER table name. |
+| `fields` | list of objects | – | Replaces all ER table columns (matching names keep IDs). |
+| `description` | string | – |  |
+| `link` | string | – | http/https link; "" removes. |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `entries` | list of objects | – | Replaces all entries of a checklist. |
+| `entries` | list of objects | – | Replaces all checklist entries. |
 | `size` | number | – | Font size (text only). |
-| `role` | string | – | Item type from the team's structure, by name or ID (e.g. “Module”, “Interface”, “Decision”) – get_structure lists them all. An empty text removes the type. |
-| `props` | object | – | Fields of the item type as { "Field name": "value" }, e.g. { "Code path": "server/ws.ts" }. Required fields must be set, choice fields only accept their options; an empty text removes a field. |
-| `state` | string | – | Status from the structure (e.g. “planned”, “in progress”, “done”, “outdated”). An empty text removes it. |
+| `role` | string | – | Structure kind (name/ID, e.g. Module, Decision); "" removes. |
+| `props` | object | – | Kind fields as { "Field": "value" }; "" removes. |
+| `state` | string | – | Structure status (e.g. planned, in progress, done); "" removes. |
 | `x` | number | – | Left edge in pixels at 100 % zoom (x grows to the right). |
 | `y` | number | – | Top edge in pixels (y grows downwards). |
 | `w` | number | – | Width in pixels. |
@@ -786,13 +786,13 @@ Fields of each entry in `updates[].fields`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `name` | string | yes | Column name. |
-| `type` | string | – | SQL data type, e.g. INT, VARCHAR(100). |
-| `pk` | boolean | – | Primary key. |
-| `fk` | boolean | – | Foreign key. |
-| `not_null` | boolean | – | NOT NULL. |
-| `unique` | boolean | – | UNIQUE. |
-| `references` | string | – | Target of the foreign key as “table.column”. |
+| `name` | string | yes |  |
+| `type` | string | – | SQL type. |
+| `pk` | boolean | – |  |
+| `fk` | boolean | – |  |
+| `not_null` | boolean | – |  |
+| `unique` | boolean | – |  |
+| `references` | string | – | FK target as table.column. |
 
 Fields of each entry in `updates[].entries`:
 
@@ -829,25 +829,25 @@ Moves items the way you drag them with the mouse – without having to calculate
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `moves` | JSON body | list of objects | yes | The moves, carried out in order. Each needs `id` or `ids` and exactly one target: x/y, dx/dy, a side (rightOf, leftOf, above, below) or `into`. |
+| `moves` | JSON body | list of objects | yes | Moves in order. Each needs `id` or `ids` and one target: x/y, dx/dy, rightOf/leftOf/above/below or `into`. |
 
 Fields of each entry in `moves`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `id` | string | – | The item to move. |
-| `ids` | list of strings | – | Several items at once: they move as a group and keep their positions relative to each other. |
-| `x` | number | – | New left edge (for a group: that of the whole group). |
-| `y` | number | – | New top edge. |
-| `dx` | number | – | Move this many pixels to the right (negative: to the left). |
-| `dy` | number | – | Move this many pixels down (negative: up). |
-| `rightOf` | string | – | Places the items to the right of this item (ID of an item on the board). The server keeps a gap; if the spot is taken, it moves further down – several “right of A” form a column. |
-| `leftOf` | string | – | Like rightOf, but to the left (ID of an item on the board). |
-| `below` | string | – | Places the items below this item (ID of an item on the board). If the spot is taken, the server moves further right – several “below A” form a row. |
-| `above` | string | – | Like below, but above (ID of an item on the board). |
-| `gap` | number | – | Gap to the reference item for rightOf, leftOf, above, below (default 40). |
-| `align` | string | – | Alignment with the reference item: center (default), start = top or left edges flush, end = bottom or right edges flush. Allowed: `start`, `center`, `end`. |
-| `into` | string | – | ID of a frame: the items move to the next free spot in this frame; the frame grows if needed. |
+| `id` | string | – | ID of the item (from GET …/items). |
+| `ids` | list of strings | – | Move multiple items together keeping relative offsets. |
+| `x` | number | – | Left edge in pixels at 100 % zoom (x grows to the right). |
+| `y` | number | – | Top edge in pixels (y grows downwards). |
+| `dx` | number | – | Delta x in px. |
+| `dy` | number | – | Delta y in px. |
+| `rightOf` | string | – | Place right of existing item ID. |
+| `leftOf` | string | – | Place left of existing item ID. |
+| `below` | string | – | Place below existing item ID. |
+| `above` | string | – | Place above existing item ID. |
+| `gap` | number | – | Gap in px (default 40). |
+| `align` | string | – | Alignment: center (default), start, end. Allowed: `start`, `center`, `end`. |
+| `into` | string | – | Target frame ID (grows automatically). |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/move" \
@@ -893,10 +893,10 @@ Arranges items evenly: as a grid, in a row or one below the other, in the order 
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `ids` | JSON body | list of strings | yes | The items in the order you want. |
+| `ids` | JSON body | list of strings | yes |  |
 | `mode` | JSON body | string | yes | grid, row = side by side in one row, column = one below the other. Allowed: `grid`, `row`, `column`. |
-| `columns` | JSON body | integer | – | Number of columns for mode grid (default: roughly square). |
-| `gap` | JSON body | number | – | Gap in pixels (default 24). |
+| `columns` | JSON body | integer | – | Grid columns. |
+| `gap` | JSON body | number | – | Gap in px (default 24). |
 | `x` | JSON body | number | – | Left edge in pixels at 100 % zoom (x grows to the right). |
 | `y` | JSON body | number | – | Top edge in pixels (y grows downwards). |
 
@@ -941,10 +941,10 @@ Sorts out diagrams that got messy: everything connected by arrows goes into laye
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `ids` | JSON body | list of strings | – | Only tidy up these items (a frame counts with its content; an item in a frame brings the whole frame along). Omit it to tidy all diagrams on the board. |
-| `direction` | JSON body | string | – | Reading direction: right = left to right, down = top to bottom, auto = per diagram whatever fits a landscape layout better (default). Allowed: `auto`, `right`, `down`. |
-| `route` | JSON body | string | – | Routing of the arrows in the tidied diagrams: elbow = right angles with bends (default), straight = straight, keep = leave them as they are. Allowed: `elbow`, `straight`, `keep`. |
-| `colors` | JSON body | boolean | – | Color the arrows (default false): arrows from the same item get the same color; arrows that cross, run side by side or arrive at the same item get different ones. Overwrites existing arrow colors. |
+| `ids` | JSON body | list of strings | – | Subset to tidy (omit for whole board). |
+| `direction` | JSON body | string | – | auto (default), right or down. Allowed: `auto`, `right`, `down`. |
+| `route` | JSON body | string | – | elbow (default), straight or keep. Allowed: `elbow`, `straight`, `keep`. |
+| `colors` | JSON body | boolean | – | Color arrows to distinguish crossings (default false). |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/tidy" \
@@ -984,47 +984,47 @@ Draws tables with columns, primary and foreign keys and the relationships betwee
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `title` | JSON body | string | – | Title. Adds a frame (group) around the whole model, e.g. “ER model shop”. |
-| `sql` | JSON body | string | – | Instead of tables/relations: CREATE TABLE statements (MySQL, PostgreSQL, SQLite …). Primary and foreign keys become tables with relationships. |
-| `tables` | JSON body | list of objects | – | The tables (entities) with their columns (attributes). |
-| `relations` | JSON body | list of objects | – | Additional relationships (those from `references` are created automatically). For n:m, better create a junction table with two foreign keys. |
-| `notation` | JSON body | string | – | How cardinality is drawn: crow = crow's foot (default), chen = 1 / n / m at the ends (relationship name in a diamond), minmax = (min,max). Allowed: `crow`, `chen`, `minmax`. |
-| `direction` | JSON body | string | – | Layout: right = the 1 sides on the left (default), down = on top. Allowed: `right`, `down`. |
-| `at` | JSON body | object | – | Top-left corner. Without it: below the existing content. |
-| `rightOf` | JSON body | string | – | Place it to the right of this item. |
-| `below` | JSON body | string | – | Place it below this item. |
+| `title` | JSON body | string | – | Frame title around the model. |
+| `sql` | JSON body | string | – | CREATE TABLE SQL (alternative to tables/relations). |
+| `tables` | JSON body | list of objects | – |  |
+| `relations` | JSON body | list of objects | – | Extra relationships beyond `references`. |
+| `notation` | JSON body | string | – | crow (default), chen or minmax. Allowed: `crow`, `chen`, `minmax`. |
+| `direction` | JSON body | string | – |  Allowed: `right`, `down`. |
+| `at` | JSON body | object | – |  |
+| `rightOf` | JSON body | string | – |  |
+| `below` | JSON body | string | – |  |
 
 Fields of each entry in `tables`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `name` | string | yes | Table name, e.g. “customer”. |
-| `color` | string | – | Color of the header row (default blue). Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
-| `description` | string | – | Description in the table's details. |
-| `columns` | list of objects | yes | The columns (attributes) of the table, in the order they should appear. |
+| `name` | string | yes |  |
+| `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
+| `description` | string | – |  |
+| `columns` | list of objects | yes |  |
 
 Fields of each entry in `tables[].columns`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `name` | string | yes | Column name, e.g. “customer_id”. |
-| `type` | string | – | SQL data type, e.g. INT, VARCHAR(100), DATE (default TEXT). |
-| `pk` | boolean | – | Primary key (several = composite key). |
-| `not_null` | boolean | – | Required (NOT NULL). |
-| `unique` | boolean | – | Unique (UNIQUE). |
-| `references` | string | – | Foreign key as “table.column”. A relationship is created automatically (the referenced table is the 1 side). |
+| `name` | string | yes |  |
+| `type` | string | – | SQL type (default TEXT). |
+| `pk` | boolean | – |  |
+| `not_null` | boolean | – |  |
+| `unique` | boolean | – |  |
+| `references` | string | – | FK target as table.column (auto-creates relation). |
 
 Fields of each entry in `relations`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `from` | string | yes | Name of the table on one side. |
-| `to` | string | yes | Name of the table on the other side. |
-| `from_column` | string | – | Column in from whose row the relationship attaches to (usually the primary key). |
-| `to_column` | string | – | Column in to (usually the foreign key). |
-| `cardinality` | string | yes | Cardinality from “from” to “to”: 1:1, 1:n (one row in from belongs to many in to), n:1 or n:m. Allowed: `1:1`, `1:n`, `n:1`, `n:m`. |
-| `optional` | boolean | – | The “many” or second side may also have none (0 instead of 1 as the minimum). |
-| `label` | string | – | Name of the relationship, e.g. “orders”. |
+| `from` | string | yes | Start of the connection. |
+| `to` | string | yes | End of the connection. |
+| `from_column` | string | – |  |
+| `to_column` | string | – |  |
+| `cardinality` | string | yes |  Allowed: `1:1`, `1:n`, `n:1`, `n:m`. |
+| `optional` | boolean | – |  |
+| `label` | string | – |  |
 
 Fields of `at`:
 
@@ -1089,9 +1089,9 @@ Puts a frame with some margin around the named items. On the board a frame is a 
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `ids` | JSON body | list of strings | yes | The items that become a group. A frame counts with its content; attached arrows belong to their items and don't need to be listed. |
-| `title` | JSON body | string | – | Title of the group frame (optional, e.g. “Login flow”). |
-| `color` | JSON body | string | – | Color of the frame (default gray). Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
+| `ids` | JSON body | list of strings | yes | Item IDs to wrap in a frame. |
+| `title` | JSON body | string | – |  |
+| `color` | JSON body | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/groups" \
@@ -1128,31 +1128,31 @@ Draws a whole diagram in one call: you only name nodes and connections, the serv
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `title` | JSON body | string | – | Heading. Without groups it becomes a frame around the whole diagram, with groups a heading above it. |
-| `direction` | JSON body | string | – | Flow direction: right = left to right (default), down = top to bottom. Allowed: `right`, `down`. |
-| `route` | JSON body | string | – | Routing of all arrows in the diagram: elbow = right angles with bends (default), straight = straight. Allowed: `elbow`, `straight`. |
-| `nodes` | JSON body | list of objects | yes | The nodes. On a tie, the order decides what goes further up or left. |
-| `edges` | JSON body | list of objects | – | The connections between the nodes. `from` and `to` are node `id`s from this call or IDs of existing items on the board. |
-| `groups` | JSON body | list of objects | – | Labeled frames that group nodes – e.g. client, server, database in an architecture, or the phases of a flow. |
-| `at` | JSON body | object | – | Top-left corner of the diagram. Without it, the diagram lands in the free space below the existing content. |
-| `rightOf` | JSON body | string | – | Instead of `at`: place the whole diagram to the right of this existing item (ID). |
-| `below` | JSON body | string | – | Instead of `at`: place the whole diagram below this existing item (ID). |
+| `title` | JSON body | string | – | Heading (frame around diagram if no groups, else title above). |
+| `direction` | JSON body | string | – | Flow: right (default) or down. Allowed: `right`, `down`. |
+| `route` | JSON body | string | – | Line routing: elbow (default) or straight. Allowed: `elbow`, `straight`. |
+| `nodes` | JSON body | list of objects | yes |  |
+| `edges` | JSON body | list of objects | – | Connections between node `id`s or existing item IDs. |
+| `groups` | JSON body | list of objects | – | Frames grouping nodes (e.g. layers or phases). |
+| `at` | JSON body | object | – |  |
+| `rightOf` | JSON body | string | – | Place diagram right of item ID. |
+| `below` | JSON body | string | – | Place diagram below item ID. |
 
 Fields of each entry in `nodes`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `id` | string | yes | A short name of your choice that `edges` refer to, e.g. “login”. |
-| `text` | string | yes | Label of the node. |
-| `shape` | string | – | rect = step or component (default), ellipse = start/end, diamond = decision, note = sticky note. Allowed: `rect`, `ellipse`, `diamond`, `note`. |
+| `id` | string | yes | Local node alias for `edges`. |
+| `text` | string | yes | Node label. |
+| `shape` | string | – | rect (default), ellipse, diamond or note. Allowed: `rect`, `ellipse`, `diamond`, `note`. |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `group` | string | – | `id` of a group from `groups` whose frame the node sits in. |
-| `title` | string | – | Title in the node's details (right sidebar). |
-| `description` | string | – | Description in the node's details – what the step or component does. |
-| `link` | string | – | Link in the details (http/https). |
-| `role` | string | – | Item type from the team's structure, by name or ID (e.g. “Module”, “Interface”, “Decision”) – get_structure lists them all. An empty text removes the type. |
-| `props` | object | – | Fields of the item type as { "Field name": "value" }, e.g. { "Code path": "server/ws.ts" }. Required fields must be set, choice fields only accept their options; an empty text removes a field. |
-| `state` | string | – | Status from the structure (e.g. “planned”, “in progress”, “done”, “outdated”). An empty text removes it. |
+| `group` | string | – | Group `id` from `groups`. |
+| `title` | string | – |  |
+| `description` | string | – |  |
+| `link` | string | – |  |
+| `role` | string | – | Structure kind (name/ID, e.g. Module, Decision); "" removes. |
+| `props` | object | – | Kind fields as { "Field": "value" }; "" removes. |
+| `state` | string | – | Structure status (e.g. planned, in progress, done); "" removes. |
 
 Fields of each entry in `edges`:
 
@@ -1160,18 +1160,18 @@ Fields of each entry in `edges`:
 | --- | --- | --- | --- |
 | `from` | string | yes | Start of the connection. |
 | `to` | string | yes | End of the connection. |
-| `label` | string | – | Label on the arrow, e.g. “yes”, “no”, “REST”. |
-| `relation` | string | – | Connection type from the team's structure, by name or ID (e.g. “calls”, “reads / writes”). Without its own label, the arrow shows the type's name. An empty text removes it. |
-| `arrow` | boolean | – | Arrowhead at the target (default true). |
-| `dashed` | boolean | – | Dashed, e.g. for optional or asynchronous paths. |
+| `label` | string | – |  |
+| `relation` | string | – | Structure relation (name/ID, e.g. calls); "" removes. |
+| `arrow` | boolean | – |  |
+| `dashed` | boolean | – |  |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
 
 Fields of each entry in `groups`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `id` | string | yes | Short name the nodes refer to in `group`. |
-| `title` | string | yes | Title of the frame. |
+| `id` | string | yes | ID of the item (from GET …/items). |
+| `title` | string | yes |  |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
 
 Fields of `at`:
@@ -1308,14 +1308,14 @@ Fields of each entry in `connections`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `from` | string | yes | `ref` from this call or the ID of an existing item. |
-| `to` | string | yes | `ref` from this call or the ID of an existing item. |
-| `label` | string | – | Label on the line, e.g. “yes”, “no”, “HTTPS” (at most 60 characters). |
-| `arrow` | boolean | – | Arrowhead at the target (default true). |
-| `dashed` | boolean | – | Dashed, e.g. for optional or asynchronous paths. |
+| `from` | string | yes | Local `ref` or existing item ID. |
+| `to` | string | yes | Local `ref` or existing item ID. |
+| `label` | string | – | Arrow label (max 60 chars). |
+| `arrow` | boolean | – | Arrowhead (default true). |
+| `dashed` | boolean | – |  |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `route` | string | – | How the line is routed: elbow = right angles with bends, around other items (default); straight = straight from edge to edge. Allowed: `elbow`, `straight`. |
-| `relation` | string | – | Connection type from the team's structure, by name or ID (e.g. “calls”, “reads / writes”). Without its own label, the arrow shows the type's name. An empty text removes it. |
+| `route` | string | – | Line routing: elbow (default) or straight. Allowed: `elbow`, `straight`. |
+| `relation` | string | – | Structure relation (name/ID, e.g. calls); "" removes. |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/connections" \
@@ -1356,25 +1356,25 @@ Reattaches connections to other items or changes caption, arrowhead, line style,
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `updates` | JSON body | list of objects | yes | Per connection, only the fields that should change. |
+| `updates` | JSON body | list of objects | yes | Only fields that change. |
 
 Fields of each entry in `updates`:
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `id` | string | yes | ID of the connection (from GET …/connections). |
-| `if_version` | integer | – | The version you read (`version` when reading the item). If someone has changed the item since, nothing is saved and you get the new version – read again, then decide. Strongly recommended when you change other people's content. |
-| `from` | string | – | New start: ID of an item. |
-| `to` | string | – | New target: ID of an item. |
-| `label` | string | – | Label; an empty text removes it. |
-| `arrow` | boolean | – | Arrowhead at the target. |
-| `dashed` | boolean | – | Dashed. |
+| `id` | string | yes | Connection ID (from GET …/connections). |
+| `if_version` | integer | – | Expected `version`; rejects stale writes. |
+| `from` | string | – | Start of the connection. |
+| `to` | string | – | End of the connection. |
+| `label` | string | – | "" removes. |
+| `arrow` | boolean | – |  |
+| `dashed` | boolean | – |  |
 | `color` | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`, `auto`. |
-| `route` | string | – | How the line is routed: elbow = right angles with bends, around other items (default); straight = straight from edge to edge. Allowed: `elbow`, `straight`. |
-| `relation` | string | – | Connection type from the team's structure, by name or ID (e.g. “calls”, “reads / writes”). Without its own label, the arrow shows the type's name. An empty text removes it. |
-| `bends` | list of objects | – | Your own bends in board coordinates, in order from start to target – use them to route an arrow yourself, e.g. around an item or along a certain path. A straight connection runs from bend to bend; a right-angled one (route elbow) runs through the points and only turns at right angles in between. The ends stay on their items. An empty list [] removes the bends – then it is routed automatically again. |
-| `cardinality` | string | – | Turns the connection into a relationship in the ER model (crow's feet at the ends instead of an arrowhead). An empty text "" turns it back into an arrow. Allowed: `1:1`, `1:n`, `n:1`, `n:m`, ``. |
-| `notation` | string | – | How cardinality is drawn: crow = crow's foot (default), chen = 1 / n / m at the ends (relationship name in a diamond), minmax = (min,max). Allowed: `crow`, `chen`, `minmax`. |
+| `route` | string | – | Line routing: elbow (default) or straight. Allowed: `elbow`, `straight`. |
+| `relation` | string | – | Structure relation (name/ID, e.g. calls); "" removes. |
+| `bends` | list of objects | – | Custom waypoints in board coords; [] restores auto-routing. |
+| `cardinality` | string | – | ER cardinality; "" reverts to arrow. Allowed: `1:1`, `1:n`, `n:1`, `n:m`, ``. |
+| `notation` | string | – | crow (default), chen or minmax. Allowed: `crow`, `chen`, `minmax`. |
 
 Fields of each entry in `updates[].bends`:
 
@@ -4123,8 +4123,10 @@ The interface itself uses these routes. They live under `/api`, need a sign-in i
 | `POST` | `/api/boards/:boardId/pages` | Create a page (blank or from the meeting template, as subpage or after another page) | member |
 | `GET` | `/api/boards/:boardId/pages/trash` | Deleted pages of a notebook | member |
 | `GET` | `/api/boards/:boardId/pages/search` | Search the pages of one notebook | member |
+| `GET` | `/api/boards/:boardId/pages/export` | Export a whole notebook as Markdown or PDF (?format=md|pdf) | member |
 | `GET` | `/api/teams/:teamId/pages/search` | Search the pages of all notebooks | member |
 | `GET` | `/api/pages/:pageId` | Read a page with text, linked tasks and backlinks | member |
+| `GET` | `/api/pages/:pageId/export` | Export a single notebook page as Markdown or PDF (?format=md|pdf) | member |
 | `PATCH` | `/api/pages/:pageId` | Change title or text of a page (baseVersion: 409 if someone was faster) | member |
 | `POST` | `/api/pages/:pageId/move` | Move a page (parent, after) | member |
 | `DELETE` | `/api/pages/:pageId` | Move a page with its subpages to the trash | member |

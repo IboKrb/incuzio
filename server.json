@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.IboKrb/incuzio",
+  "title": "Incuzio",
+  "description": "Shared project memory for humans and AI agents: boards, tasks, code map & decisions.",
+  "version": "1.0.0",
+  "websiteUrl": "https://incuzio.com",
+  "repository": {
+    "url": "https://github.com/IboKrb/incuzio",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://incuzio.com/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://app.incuzio.com/mcp"
+    }
+  ]
+}

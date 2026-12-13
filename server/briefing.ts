@@ -161,8 +161,20 @@ export function buildBriefing(teamId: string, boardId?: string): { text: string;
   // ── Ziel jetzt: laufender Sprint, nächster Meilenstein, Ziele in Arbeit
   const sprints = all<any>("SELECT id, name, goal, end_date FROM sprints WHERE team_id = ? AND status = 'active' ORDER BY created_at", teamId).map((s) => {
     const c = get<any>("SELECT COUNT(*) AS total, SUM(status = 'done') AS done FROM tasks WHERE team_id = ? AND sprint_id = ?", teamId, s.id);
-    return { name: s.name, goal: clip(s.goal, 200), endDate: s.end_date ?? undefined, tasks: c.total, done: c.done ?? 0 };
+    return { id: s.id, name: s.name, goal: clip(s.goal, 200), endDate: s.end_date ?? undefined, tasks: c.total, done: c.done ?? 0 };
   });
+  const members = all<{ username: string; display_name: string }>(
+    'SELECT u.username, u.display_name FROM team_members m JOIN users u ON u.id = m.user_id WHERE m.team_id = ? ORDER BY m.joined_at',
+    teamId,
+  ).map((m) => (m.display_name && m.display_name !== m.username ? `${m.username} (${m.display_name})` : m.username));
+  const kindCheat = st.kinds.map((k) => {
+    const req = k.fields.filter((f) => f.required).map((f) => `${f.name}*`);
+    const opt = k.fields.filter((f) => !f.required).map((f) => f.name);
+    const fields = [...req, ...opt];
+    return fields.length ? `${k.name}(${fields.join(', ')})` : k.name;
+  }).join(', ');
+  const relCheat = st.relations.map((r) => r.name).join(', ');
+  const stateCheat = st.statuses.map((s) => s.name).join(', ');
   const today = day(now);
   const milestone = listEvents(teamId, today).find((e) => e.kind === 'milestone');
   const next = milestone
@@ -249,9 +261,11 @@ export function buildBriefing(teamId: string, boardId?: string): { text: string;
   else out.push(`Verification of the items with a kind: ${trust.verified} verified, ${trust.unverifiedAi} unverified (AI), ${trust.changedSinceVerification} changed since verification, ${trust.verificationOutdated} verification outdated (older than ${plural(reviewDaysOf(st), 'day', 'days')}), ${trust.none} without a verification note. ` +
     `Unverified AI content in total: ${aiOpen}. Don't take unverified content as fact.`);
   out.push('', '## What this is about', description ?? 'No project description yet. An admin adds it in the app under “Settings → General” – feel free to suggest one to your human.');
+  out.push(`Members: ${members.join(', ') || 'none'}`);
+  out.push(`Structure: kinds[${kindCheat}] · relations[${relCheat}] · states[${stateCheat}]`);
 
   out.push('', '## Current goal');
-  for (const s of sprints) out.push(`- Sprint “${s.name}”${s.endDate ? ` until ${s.endDate}` : ''}: ${s.done} of ${plural(s.tasks, 'task', 'tasks')} done${s.goal ? ` – goal: ${s.goal}` : ''}`);
+  for (const s of sprints) out.push(`- Sprint “${s.name}” [${s.id}]${s.endDate ? ` until ${s.endDate}` : ''}: ${s.done} of ${plural(s.tasks, 'task', 'tasks')} done${s.goal ? ` – goal: ${s.goal}` : ''}`);
   if (!sprints.length) out.push('- No active sprint.');
   if (next) out.push(`- Next milestone: “${next.title}” on ${next.date} (in ${plural(next.inDays, 'day', 'days')}), due and still open by then: ${plural(next.openTasksDue, 'task', 'tasks')}`);
   for (const [status, label] of [['doing', 'In progress'], ['review', 'In review']] as const) {

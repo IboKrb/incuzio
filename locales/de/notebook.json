@@ -133,5 +133,14 @@
   "start": {
     "title": "Dieses Notizbuch ist noch leer",
     "text": "Fang mit einer leeren Seite oder einer Besprechungsnotiz an – Claude kann hier auch schreiben."
+  },
+  "export": {
+    "title": "Exportieren",
+    "currentPage": "Diese Seite",
+    "wholeNotebook": "Ganzes Notizbuch",
+    "markdown": "Markdown (.md)",
+    "pdf": "PDF (.pdf)",
+    "saved": "Exportiert als {{name}}",
+    "failed": "Export fehlgeschlagen."
   }
 }

@@ -721,6 +721,12 @@
       "who": "Kim",
       "due": "Ne zamana kadar",
       "note": "Not"
+    },
+    "export": {
+      "toc": "İçindekiler",
+      "pagesCount_one": "{{count}} sayfa",
+      "pagesCount_other": "{{count}} sayfa",
+      "emptyPage": "(Boş sayfa)"
     }
   }
 }

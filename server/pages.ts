@@ -101,6 +101,12 @@ export function listPages(boardId: string): PageRow[] {
   return treeOrder(rows);
 }
 
+/** Alle Seiten eines Notizbuchs samt Text, in der Reihenfolge der Seitenliste (Eltern vor Kindern). */
+export function listPagesWithBody(boardId: string): PageRow[] {
+  const rows = all<PageRow>('SELECT * FROM pages WHERE board_id = ? AND deleted_at IS NULL ORDER BY position, created_at', boardId);
+  return treeOrder(rows);
+}
+
 /** Sortiert Seiten so, wie die Liste sie zeigt: jede Seite, darunter ihre Unterseiten. Waisen landen oben. */
 export function treeOrder<T extends { id: string; parent_id: string | null }>(rows: T[]): T[] {
   const ids = new Set(rows.map((r) => r.id));

@@ -592,6 +592,7 @@ const readBoard: ToolDef = {
       frame_id: { type: 'string', description: 'Only items that lie in this frame.' },
       search: { type: 'string', description: 'Only items whose text, title, name, description or link contains this (case-insensitive).' },
       ids: { type: 'array', items: { type: 'string' }, description: 'Only exactly these items.' },
+      compact: { type: 'boolean', description: 'true = omit pixel coordinates and styling for ~50% fewer tokens (ideal for reading architecture).' },
       offset: { type: 'integer', description: 'Skip this many matches (to read on).' },
       limit: { type: 'integer', description: 'At most this many items (default 200, maximum 400).' },
     },
@@ -647,8 +648,26 @@ const readBoard: ToolDef = {
           (offset + page.length < list.length ? ` Read on with offset ${offset + page.length}.` : ''),
     ];
     const origins = originsOf(board.id);
+    const frameNames = new Map(frames.map((f) => [f.id, nameOf(f)]));
+    const compactLine = (i: Item) => {
+      const b = brief(i, frames, false, origins.get(i.id), st) as Record<string, any>;
+      if (i.type === 'line') {
+        return `[${b.id}] -> ${b.from ?? '?'} to ${b.to ?? '?'}${b.relation ? ` (${b.relation})` : ''}${b.label ? ` "${b.label}"` : ''}${b.cardinality ? ` [${b.cardinality}]` : ''}`;
+      }
+      const tag = b.role ?? b.type;
+      const headText = b.title || b.name || b.text || '';
+      const extra: string[] = [];
+      if (b.state) extra.push(b.state);
+      if (b.frame && frameNames.has(b.frame)) extra.push(`in:${frameNames.get(b.frame)}`);
+      if (b.props && Object.keys(b.props).length) extra.push(Object.entries(b.props).map(([k, v]) => `${k}=${v}`).join('; '));
+      if (b.verified) extra.push('verified');
+      else if (b.unverified_ai_content) extra.push('unverified(AI)');
+      if (b.version) extra.push(`v:${b.version}`);
+      const desc = b.description ? ` — ${clip(String(b.description), 120)}` : (b.title && b.text && b.text !== b.title ? ` — ${clip(String(b.text), 120)}` : '');
+      return `[${b.id}] ${tag}: ${headText}${extra.length ? ` (${extra.join(' · ')})` : ''}${desc}`;
+    };
     return {
-      content: [...head, ...page.map((i) => JSON.stringify(brief(i, frames, false, origins.get(i.id), st)))].join('\n'),
+      content: [...head, ...page.map((i) => (input.compact ? compactLine(i) : JSON.stringify(brief(i, frames, false, origins.get(i.id), st))))].join('\n'),
       summary: page.length
         ? tr(ctx.lang, 'api:summary.boardRead', { count: page.length, board: clip(board.name, 30) })
         : tr(ctx.lang, 'api:summary.boardReadEmpty', { board: clip(board.name, 30) }),
@@ -1063,44 +1082,83 @@ export function connectionsOf(it: Item, items: Record<string, Item>, st: Structu
 const getItem: ToolDef = {
   name: 'get_item',
   description:
-    'Everything about a single item: full text, title, description, link, item type with fields, review state, the frame it lies in, its connections ' +
-    '(arrows with direction, connection type and the item at the other end), the tasks linked to it and the comment thread. ' +
-    'Use it when read_board has shortened a text, when you are asked to explain an item (“What does this module call?”) or when it is about comments or linked tasks.',
+    'Full details of one item (`id`) or a batch of up to 25 items (`ids`) in one call: full text, description, fields, review state, frame, connections, linked tasks and comments. ' +
+    'Prefer `ids` whenever you need to inspect multiple items to save round-trips and tokens.',
   input_schema: {
     type: 'object',
-    properties: { id: { type: 'string', description: 'ID of the item.' }, board_id: BOARD_ID },
-    required: ['id'],
+    properties: {
+      id: { type: 'string', description: 'Single item ID.' },
+      ids: { type: 'array', items: { type: 'string' }, description: 'Batch up to 25 item IDs in one call (instead of calling get_item repeatedly).' },
+      board_id: BOARD_ID,
+    },
     additionalProperties: false,
   },
   run(input, ctx) {
     const board = boardOf(ctx, input.board_id);
     const items = itemsOf(board.id);
-    const it = items[input.id];
-    if (!it) oops(`The item “${input.id}” does not exist on “${board.name}” (anymore).`);
+    const batch = Array.isArray(input.ids) && input.ids.length > 0;
+    const reqIds: string[] = batch
+      ? [...new Set((input.ids as string[]).map(String))].slice(0, 25)
+      : input.id ? [String(input.id)] : [];
+    if (!reqIds.length) oops('Give `id` or `ids`.');
     const frames = Object.values(items).filter((i) => i.type === 'frame');
-    const comments = all<any>(
-      `SELECT c.text, c.created_at, c.author, u.display_name FROM comments c LEFT JOIN users u ON u.id = c.user_id
-       WHERE c.board_id = ? AND c.item_id = ? ORDER BY c.created_at`, board.id, it.id,
-    ).map((c) => ({ by: c.display_name ?? c.author ?? 'Unknown', at: new Date(c.created_at).toISOString().slice(0, 16), text: c.text }));
-    const tasks = all<any>(
-      `SELECT t.id, t.title, t.status FROM task_refs r JOIN tasks t ON t.id = r.task_id
-       WHERE r.board_id = ? AND r.item_id = ? ORDER BY r.created_at`, board.id, it.id,
-    );
     const st = getStructure(ctx.teamId).structure;
-    const out = brief(it, frames, true, originsOf(board.id).get(it.id), st);
-    const frame = typeof out.frame === 'string' ? items[out.frame] : undefined;
-    const connections = it.type === 'line' ? undefined : connectionsOf(it, items, st);
-    const working = activeMarks(ctx.teamId).filter((m) => m.boardId === board.id && (!m.itemId || m.itemId === it.id || m.itemId === frame?.id));
-    return {
-      content: JSON.stringify({
-        ...out, board: { id: board.id, name: board.name }, ...(frame ? { frame: { id: frame.id, title: nameOf(frame) } } : {}),
+    const origins = originsOf(board.id);
+    const marks = activeMarks(ctx.teamId).filter((m) => m.boardId === board.id);
+
+    const buildOne = (it: Item) => {
+      const comments = all<any>(
+        `SELECT c.text, c.created_at, c.author, u.display_name FROM comments c LEFT JOIN users u ON u.id = c.user_id
+         WHERE c.board_id = ? AND c.item_id = ? ORDER BY c.created_at`, board.id, it.id,
+      ).map((c) => ({ by: c.display_name ?? c.author ?? 'Unknown', at: new Date(c.created_at).toISOString().slice(0, 16), text: c.text }));
+      const tasks = all<any>(
+        `SELECT t.id, t.title, t.status FROM task_refs r JOIN tasks t ON t.id = r.task_id
+         WHERE r.board_id = ? AND r.item_id = ? ORDER BY r.created_at`, board.id, it.id,
+      );
+      const out = brief(it, frames, true, origins.get(it.id), st);
+      const frame = typeof out.frame === 'string' ? items[out.frame] : undefined;
+      const connections = it.type === 'line' ? undefined : connectionsOf(it, items, st);
+      const working = marks.filter((m) => !m.itemId || m.itemId === it.id || m.itemId === frame?.id);
+      return {
+        ...out,
+        board: { id: board.id, name: board.name },
+        ...(frame ? { frame: { id: frame.id, title: nameOf(frame) } } : {}),
         ...(connections?.length ? { connections } : {}),
         ...(working.length ? { working_here: working.map((m) => markLine(m)) } : {}),
         ...codeInfo(ctx.teamId, st, it),
-        comments, linked_tasks: tasks,
-      }),
-      summary: tr(ctx.lang, 'api:summary.itemRead', { name: nameOf(it) }),
-      items: [it.id],
+        comments,
+        linked_tasks: tasks,
+      };
+    };
+
+    if (!batch) {
+      const it = items[reqIds[0]];
+      if (!it) oops(`The item “${reqIds[0]}” does not exist on “${board.name}” (anymore).`);
+      return {
+        content: JSON.stringify(buildOne(it)),
+        summary: tr(ctx.lang, 'api:summary.itemRead', { name: nameOf(it) }),
+        items: [it.id],
+        boardId: board.id,
+      };
+    }
+
+    const found: Record<string, unknown>[] = [];
+    const missing: string[] = [];
+    for (const id of reqIds) {
+      const it = items[id];
+      if (!it) { missing.push(id); continue; }
+      const full = buildOne(it);
+      // In Batch-Antworten sparen wir leere Arrays und wiederholte board-Hüllen
+      const compact: Record<string, unknown> = { ...full };
+      delete compact.board;
+      if (Array.isArray(compact.comments) && !compact.comments.length) delete compact.comments;
+      if (Array.isArray(compact.linked_tasks) && !compact.linked_tasks.length) delete compact.linked_tasks;
+      found.push(compact);
+    }
+    return {
+      content: JSON.stringify({ board: { id: board.id, name: board.name }, items: found, ...(missing.length ? { missing } : {}) }),
+      summary: tr(ctx.lang, 'api:summary.boardRead', { count: found.length, board: clip(board.name, 30) }),
+      items: found.map((f) => String(f.id)),
       boardId: board.id,
     };
   },
@@ -2269,6 +2327,7 @@ const listTasks: ToolDef = {
       assignee: { type: 'string', description: 'Username of the assignee.' },
       label: { type: 'string' },
       search: { type: 'string', description: 'Text that occurs in the title or description.' },
+      compact: { type: 'boolean', description: 'true = compact one-line-per-task output (~50% fewer tokens).' },
       limit: { type: 'integer', description: 'At most this many (default 150, maximum 400).' },
     },
     additionalProperties: false,
@@ -2300,10 +2359,23 @@ const listTasks: ToolDef = {
     const page = rows.slice(0, limit);
     const { people, sprints } = lookups(ctx.teamId);
     const refs = refsByTask(ctx.teamId);
+    const compactTaskLine = (t: any) => {
+      const meta: string[] = [];
+      const who = t.assignee_id ? people.get(t.assignee_id) : undefined;
+      if (who) meta.push(`@${who}`);
+      if (t.priority && t.priority !== 'medium') meta.push(t.priority);
+      if (t.effort) meta.push(`${t.effort}pt`);
+      if (t.due_date) meta.push(`due:${t.due_date}`);
+      if (t.label) meta.push(`#${t.label}`);
+      const sp = t.sprint_id ? sprints.get(t.sprint_id) : undefined;
+      if (sp) meta.push(sp);
+      meta.push(`v:${t.updated_at}`);
+      return `[${t.id}] [${t.status}] ${t.title} (${meta.join(' · ')})`;
+    };
     return {
       content: [
         `${total} tasks in the team, ${rows.length} match` + (page.length < rows.length ? `, showing the first ${page.length} (narrow it down with filters).` : '.'),
-        ...page.map((t) => taskLine(t, people, sprints, refs.get(t.id) ?? [])),
+        ...page.map((t) => (input.compact ? compactTaskLine(t) : taskLine(t, people, sprints, refs.get(t.id) ?? []))),
       ].join('\n'),
       summary: tr(ctx.lang, 'api:summary.tasksRead', { count: page.length }),
     };

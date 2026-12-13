@@ -13,7 +13,7 @@ import type { ClipboardEvent, KeyboardEvent as ReactKeyboardEvent, MouseEvent as
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import {
-  ArrowDown, ArrowLeft, ArrowUp, BetweenHorizontalEnd, BetweenHorizontalStart, BetweenVerticalEnd, BetweenVerticalStart, Bold, ChevronDown, ChevronRight, Code, CornerDownRight, Ellipsis, FilePlus2, FileText, Heading1, Heading2, Heading3,
+  ArrowDown, ArrowLeft, ArrowUp, BetweenHorizontalEnd, BetweenHorizontalStart, BetweenVerticalEnd, BetweenVerticalStart, Bold, ChevronDown, ChevronRight, Code, CornerDownRight, Download, Ellipsis, FileDown, FilePlus2, FileText, Heading1, Heading2, Heading3,
   History, IndentIncrease, IndentDecrease, Italic, Link2, List, ListChecks, ListOrdered, Minus, NotebookText, Pilcrow, Plus, Quote, RotateCcw, Search,
   Sparkles, SquareCode, SquareKanban, Strikethrough, Table, Trash2, TriangleAlert, Unlink, Users, WifiOff, X,
 } from 'lucide-react';
@@ -26,7 +26,8 @@ import { live } from '../lib/socket.ts';
 import type { LiveStatus } from '../lib/socket.ts';
 import { cx, pastel, statusLabel } from '../lib/util.ts';
 import { fmtAgo, fmtDateTime } from '../i18n/format.ts';
-import { i18n } from '../i18n/index.ts';
+import { i18n, langHeaders } from '../i18n/index.ts';
+import { nameFrom, save as saveFile } from '../board/export.ts';
 import { useAuth } from '../state/auth.ts';
 import { useTeam } from '../state/team.ts';
 import { Avatar, BoardIcon, confirmDialog, Menu, MenuItem, Modal, Spinner, toast } from '../ui.tsx';
@@ -349,9 +350,9 @@ function TaskModal({ teamId, page, initialTitle, onClose, onLinked }: {
 
 // ───────── Seitenliste ─────────
 
-function PageRow({ row, current, pages, onOpen, onToggle, onAction }: {
-  row: Row; current: boolean; pages: PageInfo[]; onOpen: (id: string) => void; onToggle: (id: string) => void;
-  onAction: (kind: 'sub' | 'up' | 'down' | 'indent' | 'outdent' | 'delete', page: PageInfo) => void;
+function PageRow({ row, current, pages, openUp, onOpen, onToggle, onAction }: {
+  row: Row; current: boolean; pages: PageInfo[]; openUp: boolean; onOpen: (id: string) => void; onToggle: (id: string) => void;
+  onAction: (kind: 'sub' | 'up' | 'down' | 'indent' | 'outdent' | 'exportMd' | 'exportPdf' | 'delete', page: PageInfo) => void;
 }) {
   const { t } = useTranslation(['notebook', 'common']);
   const sibs = siblingsOf(pages, row);
@@ -367,12 +368,16 @@ function PageRow({ row, current, pages, onOpen, onToggle, onAction }: {
         {row.title || <span className="faint">{t('untitled')}</span>}
       </button>
       {row.changedByAi && <span className="nb-ai-dot" title={t('tree.aiChanged', { name: row.changedBy ?? '' })}><Sparkles size={11} /></span>}
-      <Menu button={<Ellipsis size={15} />} label={t('tree.options')} className="nb-row-menu" align="right">
+      <Menu button={<Ellipsis size={15} />} label={t('tree.options')} className="nb-row-menu" align="right" up={openUp}>
         {row.depth < PAGE_LIMITS.depth - 1 && <MenuItem icon={<CornerDownRight size={15} />} onClick={() => onAction('sub', row)}>{t('tree.addSub')}</MenuItem>}
         {i > 0 && <MenuItem icon={<ArrowUp size={15} />} onClick={() => onAction('up', row)}>{t('tree.up')}</MenuItem>}
         {i < sibs.length - 1 && <MenuItem icon={<ArrowDown size={15} />} onClick={() => onAction('down', row)}>{t('tree.down')}</MenuItem>}
         {i > 0 && row.depth < PAGE_LIMITS.depth - 1 && <MenuItem icon={<IndentIncrease size={15} />} onClick={() => onAction('indent', row)}>{t('tree.indent')}</MenuItem>}
         {row.parentId && <MenuItem icon={<IndentDecrease size={15} />} onClick={() => onAction('outdent', row)}>{t('tree.outdent')}</MenuItem>}
+        <div className="menu-sep" />
+        <MenuItem icon={<FileDown size={15} />} onClick={() => onAction('exportMd', row)}>{t('export.markdown')}</MenuItem>
+        <MenuItem icon={<FileDown size={15} />} onClick={() => onAction('exportPdf', row)}>{t('export.pdf')}</MenuItem>
+        <div className="menu-sep" />
         <MenuItem icon={<Trash2 size={15} />} danger onClick={() => onAction('delete', row)}>{t('common:actions.delete')}</MenuItem>
       </Menu>
     </li>
@@ -692,11 +697,40 @@ export default function NotebookPage({ teamId, boardId }: { teamId: string; boar
     }
   }
 
-  async function action(kind: 'sub' | 'up' | 'down' | 'indent' | 'outdent' | 'delete', page: PageInfo) {
+  async function downloadExport(scope: 'page' | 'notebook', format: 'md' | 'pdf', targetPage?: { id: string; title: string }) {
+    if (dirty.current && docRef.current) {
+      await saveNow();
+    }
+    const url = scope === 'page'
+      ? `/api/pages/${encodeURIComponent(targetPage?.id ?? docRef.current?.id ?? '')}/export?format=${format}`
+      : `/api/boards/${encodeURIComponent(boardId)}/pages/export?format=${format}`;
+    const fallbackTitle = scope === 'page'
+      ? (targetPage?.title || titleText.current || t('untitled'))
+      : (board?.name || t('kind'));
+    let res: Response;
+    try {
+      res = await fetch(url, { credentials: 'same-origin', headers: langHeaders() });
+    } catch {
+      toast(t('common:errors.network'), 'error');
+      return;
+    }
+    if (!res.ok) {
+      const data = await res.json().catch(() => null);
+      toast(data?.error || t('export.failed'), 'error', 6000);
+      return;
+    }
+    const name = nameFrom(res.headers.get('Content-Disposition')) ?? `${fallbackTitle.replace(/[\\/:*?"<>|]+/g, '-').slice(0, 90)}.${format}`;
+    saveFile(await res.blob(), name);
+    toast(t('export.saved', { name }), 'ok');
+  }
+
+  async function action(kind: 'sub' | 'up' | 'down' | 'indent' | 'outdent' | 'exportMd' | 'exportPdf' | 'delete', page: PageInfo) {
     const all = pages ?? [];
     const sibs = siblingsOf(all, page);
     const i = sibs.findIndex((s) => s.id === page.id);
     if (kind === 'sub') return create('blank', page.id);
+    if (kind === 'exportMd') return downloadExport('page', 'md', page);
+    if (kind === 'exportPdf') return downloadExport('page', 'pdf', page);
     if (kind === 'up' && i > 0) return move(page, { after: i >= 2 ? sibs[i - 2].id : 'first' });
     if (kind === 'down' && i < sibs.length - 1) return move(page, { after: sibs[i + 1].id });
     if (kind === 'indent' && i > 0) {
@@ -1182,6 +1216,25 @@ export default function NotebookPage({ teamId, boardId }: { teamId: string; boar
           <Link to={`/t/${teamId}/tasks`} className="tool-btn" aria-label={t('board:top.tasks')} data-tip={t('board:top.taskBoard')} data-tip-pos="bottom">
             <SquareKanban size={18} />
           </Link>
+          {(doc || (pages && pages.length > 0)) && (
+            <Menu button={<Download size={17} />} label={t('export.title')} className="tool-btn" align="right">
+              {doc && (
+                <>
+                  <div className="menu-label">{t('export.currentPage')}</div>
+                  <MenuItem icon={<FileDown size={15} />} onClick={() => void downloadExport('page', 'md')}>{t('export.markdown')}</MenuItem>
+                  <MenuItem icon={<FileDown size={15} />} onClick={() => void downloadExport('page', 'pdf')}>{t('export.pdf')}</MenuItem>
+                </>
+              )}
+              {doc && pages && pages.length > 0 && <div className="menu-sep" />}
+              {pages && pages.length > 0 && (
+                <>
+                  <div className="menu-label">{t('export.wholeNotebook')}</div>
+                  <MenuItem icon={<FileDown size={15} />} onClick={() => void downloadExport('notebook', 'md')}>{t('export.markdown')}</MenuItem>
+                  <MenuItem icon={<FileDown size={15} />} onClick={() => void downloadExport('notebook', 'pdf')}>{t('export.pdf')}</MenuItem>
+                </>
+              )}
+            </Menu>
+          )}
           <button
             className={cx('ai-toggle', assistant && 'on')}
             onClick={() => setAssistant(!assistant)}
@@ -1217,15 +1270,15 @@ export default function NotebookPage({ teamId, boardId }: { teamId: string; boar
             </ul>
           ) : !pages ? <div className="nb-center"><Spinner /></div> : (
             <ul className="nb-tree">
-              {rows.map((r) => (
-                <PageRow key={r.id} row={r} current={r.id === currentId} pages={pages} onOpen={open} onToggle={toggle} onAction={(k, p) => void action(k, p)} />
+              {rows.map((r, idx) => (
+                <PageRow key={r.id} row={r} current={r.id === currentId} pages={pages} openUp={idx >= rows.length - 2 && rows.length > 3} onOpen={open} onToggle={toggle} onAction={(k, p) => void action(k, p)} />
               ))}
               {!rows.length && <li className="faint nb-none">{t('tree.empty')}</li>}
             </ul>
           )}
           <div className="nb-side-foot">
             <button className="btn sm primary grow" onClick={() => void create('blank')}><FilePlus2 size={15} />{t('tree.newPage')}</button>
-            <Menu button={<ChevronDown size={15} />} label={t('tree.moreNew')} className="btn sm icon" align="left" up>
+            <Menu button={<ChevronDown size={15} />} label={t('tree.moreNew')} className="btn sm icon" align="right" up>
               <MenuItem icon={<FileText size={15} />} onClick={() => void create('blank')}>{t('tree.blank')}</MenuItem>
               <MenuItem icon={<Users size={15} />} onClick={() => void create('meeting')}>{t('tree.meeting')}</MenuItem>
               <MenuItem icon={<Table size={15} />} onClick={() => void create('table')}>{t('tree.table')}</MenuItem>
