@@ -411,7 +411,7 @@ Draws a whole diagram in one step: flow, user flow, architecture, decision tree,
 | `title` | string |  |  | Heading (frame around diagram if no groups, else title above). |
 | `direction` | string |  | `right`, `down` | Flow: right (default) or down. |
 | `route` | string |  | `elbow`, `straight` | Line routing: elbow (default) or straight. |
-| `nodes` | Liste von Objekten | ja |  |  |
+| `nodes` | Liste von Objekten | ja |  | Diagram nodes with local `id` and `text`. |
 | `nodes[].id` | string | ja |  | Local node alias for `edges`. |
 | `nodes[].text` | string | ja |  | Node label. |
 | `nodes[].shape` | string |  | `rect`, `ellipse`, `diamond`, `note` | rect (default), ellipse, diamond or note. |
@@ -435,7 +435,7 @@ Draws a whole diagram in one step: flow, user flow, architecture, decision tree,
 | `groups[].id` | string | ja |  |  |
 | `groups[].title` | string | ja |  |  |
 | `groups[].color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` |  |
-| `at` | object |  |  |  |
+| `at` | object |  |  | Top-left corner coordinates for placing the diagram. |
 | `at.x` | number | ja |  |  |
 | `at.y` | number | ja |  |  |
 | `rightOf` | string |  |  | Place diagram right of item ID. |
@@ -450,7 +450,7 @@ Changes existing items: text, title, description, stored link, color, checklist 
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `board_id` | string | ja |  | Board ID (from incuzio_get_overview or incuzio_get_briefing). |
-| `updates` | Liste von Objekten | ja |  |  |
+| `updates` | Liste von Objekten | ja |  | Item changes to apply (at most 100 per call). |
 | `updates[].id` | string | ja |  |  |
 | `updates[].if_version` | integer |  |  | Expected item `version`; rejects stale writes without overwriting. |
 | `updates[].text` | string |  |  | New content (note/text/shape). |
@@ -512,12 +512,12 @@ Arranges items neatly: as a grid, in a row or in a column, with even gaps. The o
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `board_id` | string | ja |  | Board ID (from incuzio_get_overview or incuzio_get_briefing). |
-| `ids` | Liste von string | ja |  |  |
-| `mode` | string | ja | `grid`, `row`, `column` |  |
+| `ids` | Liste von string | ja |  | Item or frame IDs to arrange in order (at least 2). |
+| `mode` | string | ja | `grid`, `row`, `column` | Layout mode: grid, row or column. |
 | `columns` | integer |  |  | Grid columns. |
 | `gap` | number |  |  | Gap in px (default 24). |
-| `x` | number |  |  |  |
-| `y` | number |  |  |  |
+| `x` | number |  |  | Optional start X coordinate in px. |
+| `y` | number |  |  | Optional start Y coordinate in px. |
 
 ### incuzio_tidy_board
 
@@ -543,8 +543,8 @@ Groups items by putting a frame with some margin around them. On the board a fra
 |---|---|---|---|---|
 | `board_id` | string | ja |  | Board ID (from incuzio_get_overview or incuzio_get_briefing). |
 | `ids` | Liste von string | ja |  | Item IDs to wrap in a frame. |
-| `title` | string |  |  |  |
-| `color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` |  |
+| `title` | string |  |  | Heading of the new frame. |
+| `color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` | Color of the new frame. |
 
 ### incuzio_create_er_model
 
@@ -557,7 +557,7 @@ Draws an ER model (database design) in one call: tables with columns, primary an
 | `board_id` | string | ja |  | Board ID (from incuzio_get_overview or incuzio_get_briefing). |
 | `title` | string |  |  | Frame title around the model. |
 | `sql` | string |  |  | CREATE TABLE SQL (alternative to tables/relations). |
-| `tables` | Liste von Objekten |  |  |  |
+| `tables` | Liste von Objekten |  |  | Tables with columns (alternative to `sql`). |
 | `tables[].name` | string | ja |  |  |
 | `tables[].color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` |  |
 | `tables[].description` | string |  |  |  |
@@ -577,12 +577,12 @@ Draws an ER model (database design) in one call: tables with columns, primary an
 | `relations[].optional` | boolean |  |  |  |
 | `relations[].label` | string |  |  |  |
 | `notation` | string |  | `crow`, `chen`, `minmax` | crow (default), chen or minmax. |
-| `direction` | string |  | `right`, `down` |  |
-| `at` | object |  |  |  |
+| `direction` | string |  | `right`, `down` | Layout flow: right (default) or down. |
+| `at` | object |  |  | Top-left corner coordinates for placing the ER model. |
 | `at.x` | number | ja |  |  |
 | `at.y` | number | ja |  |  |
-| `rightOf` | string |  |  |  |
-| `below` | string |  |  |  |
+| `rightOf` | string |  |  | Place ER model right of item ID. |
+| `below` | string |  |  | Place ER model below item ID. |
 
 ### incuzio_update_connections
 
@@ -635,7 +635,7 @@ Fetches an image, a screenshot or another file from a public web address and put
 | `name` | string |  |  | Override filename. |
 | `title` | string |  |  | Title/caption (max 200 chars). |
 | `description` | string |  |  | Details description (max 4000 chars). |
-| `link` | string |  |  |  |
+| `link` | string |  |  | Optional http/https reference link in details. |
 | `rightOf` | string |  |  | Place right of existing item ID. |
 | `leftOf` | string |  |  | Place left of existing item ID. |
 | `below` | string |  |  | Place below existing item ID. |
@@ -643,8 +643,8 @@ Fetches an image, a screenshot or another file from a public web address and put
 | `gap` | number |  |  | Gap in px (default 40). |
 | `align` | string |  | `start`, `center`, `end` | Alignment: center (default), start, end. |
 | `frame` | string |  |  | Target frame ID. |
-| `x` | number |  |  |  |
-| `y` | number |  |  |  |
+| `x` | number |  |  | Optional X coordinate in px. |
+| `y` | number |  |  | Optional Y coordinate in px. |
 
 ### incuzio_delete_items
 
@@ -704,7 +704,7 @@ Changes the name, description or color of a board. Only give the fields that cha
 | `board_id` | string | ja |  | Board ID (from incuzio_get_overview or incuzio_get_briefing). |
 | `name` | string |  |  | New name (at most 60 characters). |
 | `description` | string |  |  | New short description (at most 200 characters). |
-| `color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` |  |
+| `color` | string |  | `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray` | New color of the board card. |
 
 ### incuzio_list_tasks
 
@@ -718,7 +718,7 @@ Reads the team's tasks from the task board (Kanban: backlog → todo → doing �
 | `open_only` | boolean |  |  | true = everything except done. |
 | `sprint` | string |  |  | Sprint: `active` for the running sprint, `none` for none, otherwise the sprint ID from incuzio_get_overview. |
 | `assignee` | string |  |  | Username of the assignee. |
-| `label` | string |  |  |  |
+| `label` | string |  |  | Only tasks with this exact label. |
 | `search` | string |  |  | Text that occurs in the title or description. |
 | `compact` | boolean |  |  | true = compact one-line-per-task output (~50% fewer tokens). |
 | `limit` | integer |  |  | At most this many (default 150, maximum 400). |
@@ -892,7 +892,7 @@ Creates tasks on the team's task board – one at a time or a whole batch, e.g. 
 
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
-| `tasks` | Liste von Objekten | ja |  |  |
+| `tasks` | Liste von Objekten | ja |  | Tasks to create (at most 40 per call). |
 | `tasks[].title` | string | ja |  |  |
 | `tasks[].description` | string |  |  |  |
 | `tasks[].status` | string |  | `backlog`, `todo`, `doing`, `review`, `done` |  |
@@ -913,7 +913,7 @@ Changes existing tasks: status (e.g. to done when something is finished), priori
 
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
-| `updates` | Liste von Objekten | ja |  |  |
+| `updates` | Liste von Objekten | ja |  | Task updates to apply (at most 60 per call). |
 | `updates[].id` | string | ja |  |  |
 | `updates[].title` | string |  |  |  |
 | `updates[].description` | string |  |  |  |
@@ -938,11 +938,11 @@ Creates a sprint (without `id`) or changes an existing one (with `id` from incuz
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `id` | string |  |  | Leave out to create a new sprint. |
-| `name` | string |  |  |  |
+| `name` | string |  |  | Sprint name (max 80 chars; required on create). |
 | `goal` | string |  |  | Sprint goal in one or two sentences. |
 | `start_date` | string |  |  | YYYY-MM-DD |
 | `end_date` | string |  |  | YYYY-MM-DD |
-| `status` | string |  | `planned`, `active`, `done` |  |
+| `status` | string |  | `planned`, `active`, `done` | Sprint status: planned (default), active or done. |
 
 ### incuzio_list_timeline
 
@@ -991,7 +991,7 @@ The team's activity log: who recently created, edited, completed, commented on o
 | Parameter | Typ | Pflicht | Werte | Beschreibung |
 |---|---|---|---|---|
 | `hours` | number |  |  | Only entries from the last this many hours. |
-| `category` | string |  | `tasks`, `sprints`, `comments`, `boards`, `items`, `members` |  |
+| `category` | string |  | `tasks`, `sprints`, `comments`, `boards`, `items`, `members` | Filter by activity category. |
 | `limit` | integer |  |  | At most this many, newest first (default 60, maximum 200). |
 
 ### incuzio_get_stats

@@ -2325,7 +2325,7 @@ const listTasks: ToolDef = {
       open_only: { type: 'boolean', description: 'true = everything except done.' },
       sprint: SPRINT_FIELD,
       assignee: { type: 'string', description: 'Username of the assignee.' },
-      label: { type: 'string' },
+      label: { type: 'string', description: 'Only tasks with this exact label.' },
       search: { type: 'string', description: 'Text that occurs in the title or description.' },
       compact: { type: 'boolean', description: 'true = compact one-line-per-task output (~50% fewer tokens).' },
       limit: { type: 'integer', description: 'At most this many (default 150, maximum 400).' },
@@ -2922,6 +2922,7 @@ const createTasks: ToolDef = {
     properties: {
       tasks: {
         type: 'array',
+        description: 'Tasks to create (at most 40 per call).',
         items: {
           type: 'object',
           properties: {
@@ -3009,6 +3010,7 @@ const updateTasks: ToolDef = {
     properties: {
       updates: {
         type: 'array',
+        description: 'Task updates to apply (at most 60 per call).',
         items: {
           type: 'object',
           properties: {
@@ -3231,11 +3233,11 @@ const saveSprint: ToolDef = {
     type: 'object',
     properties: {
       id: { type: 'string', description: 'Leave out to create a new sprint.' },
-      name: { type: 'string' },
+      name: { type: 'string', description: 'Sprint name (max 80 chars; required on create).' },
       goal: { type: 'string', description: 'Sprint goal in one or two sentences.' },
       start_date: { type: 'string', description: 'YYYY-MM-DD' },
       end_date: { type: 'string', description: 'YYYY-MM-DD' },
-      status: { type: 'string', enum: [...SPRINT_STATUSES] },
+      status: { type: 'string', enum: [...SPRINT_STATUSES], description: 'Sprint status: planned (default), active or done.' },
     },
     additionalProperties: false,
   },
@@ -3339,7 +3341,7 @@ const getActivity: ToolDef = {
     type: 'object',
     properties: {
       hours: { type: 'number', description: 'Only entries from the last this many hours.' },
-      category: { type: 'string', enum: ['tasks', 'sprints', 'comments', 'boards', 'items', 'members'] },
+      category: { type: 'string', enum: ['tasks', 'sprints', 'comments', 'boards', 'items', 'members'], description: 'Filter by activity category.' },
       limit: { type: 'integer', description: 'At most this many, newest first (default 60, maximum 200).' },
     },
     additionalProperties: false,

@@ -3,7 +3,7 @@
   "name": "io.github.IboKrb/incuzio",
   "title": "Incuzio",
   "description": "Shared project memory for humans and AI agents: boards, tasks, code map & decisions.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://incuzio.com",
   "repository": {
     "url": "https://github.com/IboKrb/incuzio",
@@ -21,7 +21,15 @@
   "remotes": [
     {
       "type": "streamable-http",
-      "url": "https://app.incuzio.com/mcp"
+      "url": "https://app.incuzio.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional Bearer team API key (starts with qb_) for non-OAuth clients or browser playground. Leave empty when using OAuth 2.1.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
     }
   ]
 }

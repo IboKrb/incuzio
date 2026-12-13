@@ -109,6 +109,7 @@ export const UPDATE_ITEMS_INPUT = {
     board_id: BOARD_ID,
     updates: {
       type: 'array',
+      description: 'Item changes to apply (at most 100 per call).',
       items: {
         type: 'object',
         properties: {
@@ -197,6 +198,7 @@ export const DIAGRAM_INPUT = {
     route: ROUTE,
     nodes: {
       type: 'array',
+      description: 'Diagram nodes with local `id` and `text`.',
       items: {
         type: 'object',
         properties: {
@@ -248,6 +250,7 @@ export const DIAGRAM_INPUT = {
     },
     at: {
       type: 'object',
+      description: 'Top-left corner coordinates for placing the diagram.',
       properties: { x: { type: 'number' }, y: { type: 'number' } },
       required: ['x', 'y'],
       additionalProperties: false,
@@ -263,11 +266,11 @@ export const ARRANGE_ITEMS_INPUT = {
   type: 'object',
   properties: {
     board_id: BOARD_ID,
-    ids: { type: 'array', items: { type: 'string' } },
-    mode: { type: 'string', enum: ['grid', 'row', 'column'] },
+    ids: { type: 'array', items: { type: 'string' }, description: 'Item or frame IDs to arrange in order (at least 2).' },
+    mode: { type: 'string', enum: ['grid', 'row', 'column'], description: 'Layout mode: grid, row or column.' },
     columns: { type: 'integer', description: 'Grid columns.' },
     gap: { type: 'number', description: 'Gap in px (default 24).' },
-    x: { type: 'number' }, y: { type: 'number' },
+    x: { type: 'number', description: 'Optional start X coordinate in px.' }, y: { type: 'number', description: 'Optional start Y coordinate in px.' },
   },
   required: ['ids', 'mode'],
   additionalProperties: false,
@@ -296,6 +299,7 @@ export const ER_MODEL_INPUT = {
     sql: { type: 'string', description: 'CREATE TABLE SQL (alternative to tables/relations).' },
     tables: {
       type: 'array',
+      description: 'Tables with columns (alternative to `sql`).',
       items: {
         type: 'object',
         properties: {
@@ -342,10 +346,10 @@ export const ER_MODEL_INPUT = {
       },
     },
     notation: NOTATION,
-    direction: { type: 'string', enum: ['right', 'down'] },
-    at: { type: 'object', properties: { x: { type: 'number' }, y: { type: 'number' } }, required: ['x', 'y'], additionalProperties: false },
-    rightOf: { type: 'string' },
-    below: { type: 'string' },
+    direction: { type: 'string', enum: ['right', 'down'], description: 'Layout flow: right (default) or down.' },
+    at: { type: 'object', description: 'Top-left corner coordinates for placing the ER model.', properties: { x: { type: 'number' }, y: { type: 'number' } }, required: ['x', 'y'], additionalProperties: false },
+    rightOf: { type: 'string', description: 'Place ER model right of item ID.' },
+    below: { type: 'string', description: 'Place ER model below item ID.' },
   },
   additionalProperties: false,
 };
@@ -391,8 +395,8 @@ export const GROUP_ITEMS_INPUT = {
   properties: {
     board_id: BOARD_ID,
     ids: { type: 'array', items: { type: 'string' }, minItems: 1, description: 'Item IDs to wrap in a frame.' },
-    title: { type: 'string' },
-    color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'] },
+    title: { type: 'string', description: 'Heading of the new frame.' },
+    color: { type: 'string', enum: ['yellow', 'orange', 'red', 'pink', 'purple', 'blue', 'teal', 'green', 'gray'], description: 'Color of the new frame.' },
   },
   required: ['ids'],
   additionalProperties: false,
@@ -463,11 +467,11 @@ export const UPLOAD_URL_INPUT = {
     name: { type: 'string', description: 'Override filename.' },
     title: { type: 'string', description: 'Title/caption (max 200 chars).' },
     description: { type: 'string', description: 'Details description (max 4000 chars).' },
-    link: { type: 'string' },
+    link: { type: 'string', description: 'Optional http/https reference link in details.' },
     ...beside('the item', 'existing item ID'),
     frame: { type: 'string', description: 'Target frame ID.' },
-    x: { type: 'number' },
-    y: { type: 'number' },
+    x: { type: 'number', description: 'Optional X coordinate in px.' },
+    y: { type: 'number', description: 'Optional Y coordinate in px.' },
   },
   required: ['url'],
   additionalProperties: false,

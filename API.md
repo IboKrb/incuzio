@@ -757,7 +757,7 @@ Changes existing items: text, title, description, stored link, color, checklist 
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `updates` | JSON body | list of objects | yes | The changes – one entry per item with `id` and the fields that should change. |
+| `updates` | JSON body | list of objects | yes | Item changes to apply (at most 100 per call). |
 
 Fields of each entry in `updates`:
 
@@ -893,12 +893,12 @@ Arranges items evenly: as a grid, in a row or one below the other, in the order 
 | Parameter | Where | Type | Required | Meaning |
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
-| `ids` | JSON body | list of strings | yes |  |
-| `mode` | JSON body | string | yes | grid, row = side by side in one row, column = one below the other. Allowed: `grid`, `row`, `column`. |
+| `ids` | JSON body | list of strings | yes | Item or frame IDs to arrange in order (at least 2). |
+| `mode` | JSON body | string | yes | Layout mode: grid, row or column. Allowed: `grid`, `row`, `column`. |
 | `columns` | JSON body | integer | – | Grid columns. |
 | `gap` | JSON body | number | – | Gap in px (default 24). |
-| `x` | JSON body | number | – | Left edge in pixels at 100 % zoom (x grows to the right). |
-| `y` | JSON body | number | – | Top edge in pixels (y grows downwards). |
+| `x` | JSON body | number | – | Optional start X coordinate in px. |
+| `y` | JSON body | number | – | Optional start Y coordinate in px. |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/arrange" \
@@ -986,13 +986,13 @@ Draws tables with columns, primary and foreign keys and the relationships betwee
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
 | `title` | JSON body | string | – | Frame title around the model. |
 | `sql` | JSON body | string | – | CREATE TABLE SQL (alternative to tables/relations). |
-| `tables` | JSON body | list of objects | – |  |
+| `tables` | JSON body | list of objects | – | Tables with columns (alternative to `sql`). |
 | `relations` | JSON body | list of objects | – | Extra relationships beyond `references`. |
 | `notation` | JSON body | string | – | crow (default), chen or minmax. Allowed: `crow`, `chen`, `minmax`. |
-| `direction` | JSON body | string | – |  Allowed: `right`, `down`. |
-| `at` | JSON body | object | – |  |
-| `rightOf` | JSON body | string | – |  |
-| `below` | JSON body | string | – |  |
+| `direction` | JSON body | string | – | Layout flow: right (default) or down. Allowed: `right`, `down`. |
+| `at` | JSON body | object | – | Top-left corner coordinates for placing the ER model. |
+| `rightOf` | JSON body | string | – | Place ER model right of item ID. |
+| `below` | JSON body | string | – | Place ER model below item ID. |
 
 Fields of each entry in `tables`:
 
@@ -1090,8 +1090,8 @@ Puts a frame with some margin around the named items. On the board a frame is a 
 | --- | --- | --- | --- | --- |
 | `boardId` | path | string | yes | ID of the board (from GET /boards). |
 | `ids` | JSON body | list of strings | yes | Item IDs to wrap in a frame. |
-| `title` | JSON body | string | – |  |
-| `color` | JSON body | string | – | Color. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
+| `title` | JSON body | string | – | Heading of the new frame. |
+| `color` | JSON body | string | – | Color of the new frame. Allowed: `yellow`, `orange`, `red`, `pink`, `purple`, `blue`, `teal`, `green`, `gray`. |
 
 ```bash
 curl -X POST "https://incuzio.example.com/api/v1/boards/4pXa91LmQz0c/groups" \
@@ -1131,10 +1131,10 @@ Draws a whole diagram in one call: you only name nodes and connections, the serv
 | `title` | JSON body | string | – | Heading (frame around diagram if no groups, else title above). |
 | `direction` | JSON body | string | – | Flow: right (default) or down. Allowed: `right`, `down`. |
 | `route` | JSON body | string | – | Line routing: elbow (default) or straight. Allowed: `elbow`, `straight`. |
-| `nodes` | JSON body | list of objects | yes |  |
+| `nodes` | JSON body | list of objects | yes | Diagram nodes with local `id` and `text`. |
 | `edges` | JSON body | list of objects | – | Connections between node `id`s or existing item IDs. |
 | `groups` | JSON body | list of objects | – | Frames grouping nodes (e.g. layers or phases). |
-| `at` | JSON body | object | – |  |
+| `at` | JSON body | object | – | Top-left corner coordinates for placing the diagram. |
 | `rightOf` | JSON body | string | – | Place diagram right of item ID. |
 | `below` | JSON body | string | – | Place diagram below item ID. |
 
