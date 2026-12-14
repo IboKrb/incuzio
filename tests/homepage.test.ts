@@ -9,7 +9,7 @@ import path from 'node:path';
 import type { AddressInfo } from 'node:net';
 import express from 'express';
 import type { RequestHandler } from 'express';
-import { homepage, homepageFromEnv, parseHosts, normalizeHost, SITE_DIR } from '../server/homepage.ts';
+import { homepage, homepageFromEnv, parseHosts, normalizeHost, SITE_DIR, STATS_ORIGIN } from '../server/homepage.ts';
 
 const HOSTS = 'incuzio.com,www.incuzio.com,incuzio.de,www.incuzio.de,incuzio.eu,www.incuzio.eu';
 // Impressum von incuzio.com: steht so in site/*.html und kommt auf dem Server aus IMPRINT_URL, nicht aus dem Code
@@ -73,7 +73,12 @@ test('Mit Host incuzio.com liefert / die echte Startseite aus site/', async () =
     assert.match(String(r.headers['content-type']), /^text\/html/);
     assert.match(r.body, /<title>Incuzio/);
     assert.equal(r.headers['cache-control'], 'no-cache');
-    assert.match(String(r.headers['content-security-policy']), /script-src 'self'/);
+    const csp = String(r.headers['content-security-policy']);
+    assert.match(csp, /script-src 'self'/);
+    // Besucherstatistik: nur das eigene Umami darf Skript liefern und Aufrufe empfangen, sonst nichts von außen
+    assert.ok(csp.includes(`script-src 'self' ${STATS_ORIGIN};`), csp);
+    assert.ok(csp.includes(`connect-src ${STATS_ORIGIN};`), csp);
+    assert.match(csp, /default-src 'none'/);
     assert.equal(r.body, fs.readFileSync(path.join(SITE_DIR, 'index.html'), 'utf8'));
 
     // Host mit Port, in Großbuchstaben, mit Punkt am Ende; Query stört nicht
@@ -261,6 +266,13 @@ test('Verweise in site/*.html zeigen auf vorhandene Dateien', () => {
     // Keine Inline-Skripte oder -Styles: Die CSP der Startseite würde sie blockieren
     assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${page}: Inline-Skript`);
     assert.doesNotMatch(html, /\sstyle=|<style/i, `${page}: Inline-Style`);
+    // Besucherstatistik auf jeder Seite: nur von STATS_ORIGIN, nur auf den echten Domains, „Do Not Track“ zählt nicht
+    const stats = [...html.matchAll(/<script\b[^>]*\bsrc="https?:\/\/[^"]*"[^>]*>/gi)].map((m) => m[0]);
+    assert.equal(stats.length, 1, `${page}: genau ein externes Skript erwartet`);
+    assert.ok(stats[0].includes(`src="${STATS_ORIGIN}/script.js"`), `${page}: ${stats[0]}`);
+    assert.match(stats[0], /\bdefer\b/, `${page}: Statistik-Skript ohne defer`);
+    assert.match(stats[0], /data-domains="incuzio\.com,/, `${page}: Statistik ohne data-domains`);
+    assert.match(stats[0], /data-do-not-track="true"/, `${page}: Statistik ohne Do Not Track`);
     for (const [, target] of html.matchAll(/(?:href|src|data-de-href)="(\/[^"#?]*)/g)) {
       // "/" ist die Startseite; /media/ sind Screenshots, die noch fehlen dürfen (gezeichneter Platzhalter)
       if (target === '/' || target.startsWith('/media/')) continue;

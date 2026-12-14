@@ -12,6 +12,8 @@
   <link rel="alternate" hreflang="de" href="https://incuzio.com/datenschutz.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <!-- Besucherstatistik: eigenes Umami (ohne Cookies), zählt nur auf den echten Domains und respektiert „Do Not Track“ -->
+  <script defer src="https://stats.ibrahimaldemir.de/script.js" data-website-id="451f36b3-dbfb-42d2-9cd9-91dd06dffcb2" data-domains="incuzio.com,www.incuzio.com,incuzio.de,www.incuzio.de,incuzio.eu,www.incuzio.eu" data-do-not-track="true"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -37,7 +39,7 @@
         <span>Privacy</span>
       </p>
       <h1 id="title">Privacy Policy</h1>
-      <p class="lead">What personal data incuzio.com and app.incuzio.com process, why, how long it is kept and what rights you have. Up front: no analytics, no tracking, no ads.</p>
+      <p class="lead">What personal data incuzio.com and app.incuzio.com process, why, how long it is kept and what rights you have. Up front: no ads, no analytics cookies and no tracking across other sites. Only the homepage counts visits, with its own lean statistics.</p>
       <p class="hero__note">Last updated: December 2026 · <a href="/datenschutz.html" hreflang="de" lang="de">Auf Deutsch lesen</a></p>
     </section>
 
@@ -70,8 +72,8 @@
       </div>
       <ul class="features">
         <li class="feature feature--amber">
-          <h3>No tracking, no ads</h3>
-          <p>Neither the homepage nor the app uses analytics tools, advertising or tracking. Fonts, scripts and stylesheets come from my own server. Incuzio itself sets exactly one cookie: the one that keeps you signed in to the app. Embedded media (after your click) and images from other sites may set cookies of their providers.</p>
+          <h3>No ads, lean statistics</h3>
+          <p>The app uses no analytics tools, no advertising and no tracking. The homepage counts visits with self-hosted statistics without cookies (see “Visitor statistics”). Fonts, scripts and stylesheets come from my own server. Incuzio itself sets exactly one cookie: the one that keeps you signed in to the app. Embedded media (after your click) and images from other sites may set cookies of their providers.</p>
         </li>
         <li class="feature feature--blue">
           <h3>Server in Germany</h3>
@@ -154,9 +156,17 @@
     <section id="homepage" class="section wrap" aria-labelledby="homepage-title">
       <div class="section__head">
         <h2 id="homepage-title">Homepage incuzio.com</h2>
-        <p>The homepage is a small static site with no sign-in, no forms and no cookies. It loads nothing from other servers; a browser security rule (Content Security Policy) also prevents this technically. For the request itself, see “Connection data” above.</p>
+        <p>The homepage is a small static site with no sign-in, no forms and no cookies. Apart from the statistics script from my own server (see “Visitor statistics”), it loads nothing from other servers; a browser security rule (Content Security Policy) also prevents this technically. For the request itself, see “Connection data” above.</p>
       </div>
       <ul class="features">
+        <li class="feature feature--amber">
+          <h3>Visitor statistics</h3>
+          <p><strong>Data:</strong> On every page view, a small script reports to my statistics: the page viewed, the page title, the page you came from (referrer), screen size and language setting. The statistics run on Umami, which I host myself at stats.ibrahimaldemir.de on the same server at DeinServerHost in Germany. For technical reasons, your IP address and browser identifier (user agent) also reach it. From these, Umami derives browser, operating system, device type and country and forms a visit ID as a non-reversible hash of IP address, browser identifier and the current month. Umami does not store the IP address or the browser identifier itself. There are no cookies, nothing is stored on your device, and no profile is built across other websites.</p>
+          <p><strong>Purpose:</strong> Seeing how many people visit the homepage, what they read and where they come from.</p>
+          <p><strong>Legal basis:</strong> Art. 6(1)(f) GDPR (legitimate interest: improving the homepage with as little data as possible).</p>
+          <p><strong>Retention:</strong> As long as the homepage exists. The entries contain neither IP addresses nor names; I only look at totals.</p>
+          <p><strong>Not counted:</strong> Visits with “Do Not Track” switched on in your browser. Script and ad blockers also prevent counting.</p>
+        </li>
         <li class="feature feature--blue">
           <h3>Language choice</h3>
           <p><strong>Data:</strong> When you click EN or DE, your browser stores the choice in local storage (localStorage, key <code>incuzio-lang</code>, value <code>en</code> or <code>de</code>). Nothing is stored without a click. The value never leaves your browser and is not linked to you as a person.</p>
@@ -397,7 +407,7 @@
     <section id="storage" class="section wrap" aria-labelledby="storage-title">
       <div class="section__head">
         <h2 id="storage-title">Cookies and browser storage</h2>
-        <p>Incuzio uses no cookies or storage for analytics or advertising. Neither the homepage nor the app uses sessionStorage, IndexedDB or fingerprinting.</p>
+        <p>Incuzio uses no cookies or storage for analytics or advertising; the homepage’s visitor statistics work without them too. Neither the homepage nor the app uses sessionStorage or IndexedDB.</p>
       </div>
       <ul class="features">
         <li class="feature feature--amber">
@@ -413,7 +423,7 @@
         </li>
         <li class="feature feature--green">
           <h3>Homepage</h3>
-          <p><code>incuzio-lang</code> stores your EN/DE language choice, only after a click, and never leaves your browser. Your browser keeps the stylesheet, script and images in its cache for up to one hour.</p>
+          <p><code>incuzio-lang</code> stores your EN/DE language choice, only after a click, and never leaves your browser. Your browser keeps the stylesheet, script and images in its cache for up to one hour. The statistics script stores nothing in your browser.</p>
           <p><strong>Legal basis:</strong> Section 25(2) no. 2 TDDDG.</p>
         </li>
         <li class="feature feature--pink">

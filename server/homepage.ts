@@ -52,11 +52,15 @@ function withoutTrailingSlash(p: string): string {
   return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
 }
 
-// Die Startseite braucht nichts von außen: keine fremden Skripte, Schriften, Bilder oder Videos.
+/** Besucherstatistik der Startseite: eigenes Umami auf demselben Server (Skript laden + Aufrufe an /api/send melden). */
+export const STATS_ORIGIN = 'https://stats.ibrahimaldemir.de';
+
+// Die Startseite braucht sonst nichts von außen: keine fremden Skripte, Schriften, Bilder oder Videos.
 // media-src: das Tour-Video aus site/media/ (Express liefert es mit Range-Anfragen, damit man darin springen kann)
 const CSP = [
   "default-src 'none'",
-  "script-src 'self'",
+  `script-src 'self' ${STATS_ORIGIN}`,
+  `connect-src ${STATS_ORIGIN}`,
   "style-src 'self'",
   "img-src 'self'",
   "media-src 'self'",

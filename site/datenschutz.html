@@ -12,6 +12,8 @@
   <link rel="alternate" hreflang="en" href="https://incuzio.com/privacy.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/styles.css">
+  <!-- Besucherstatistik: eigenes Umami (ohne Cookies), zählt nur auf den echten Domains und respektiert „Do Not Track“ -->
+  <script defer src="https://stats.ibrahimaldemir.de/script.js" data-website-id="451f36b3-dbfb-42d2-9cd9-91dd06dffcb2" data-domains="incuzio.com,www.incuzio.com,incuzio.de,www.incuzio.de,incuzio.eu,www.incuzio.eu" data-do-not-track="true"></script>
 </head>
 <body>
   <a class="skip" href="#main">Zum Inhalt springen</a>
@@ -37,7 +39,7 @@
         <span>Datenschutz</span>
       </p>
       <h1 id="title">Datenschutz&shy;erklärung</h1>
-      <p class="lead">Welche personenbezogenen Daten incuzio.com und app.incuzio.com verarbeiten, wozu, wie lange sie bleiben und welche Rechte du hast. Vorweg: keine Analyse, kein Tracking, keine Werbung.</p>
+      <p class="lead">Welche personenbezogenen Daten incuzio.com und app.incuzio.com verarbeiten, wozu, wie lange sie bleiben und welche Rechte du hast. Vorweg: keine Werbung, keine Cookies für Analyse und kein Tracking über andere Seiten hinweg. Nur die Startseite zählt Besuche, mit einer eigenen, sparsamen Statistik.</p>
       <p class="hero__note">Stand: Dezember 2026 · <a href="/privacy.html" hreflang="en" lang="en">Read this in English</a></p>
     </section>
 
@@ -70,8 +72,8 @@
       </div>
       <ul class="features">
         <li class="feature feature--amber">
-          <h3>Kein Tracking, keine Werbung</h3>
-          <p>Weder die Startseite noch die App nutzen Analyse-Werkzeuge, Werbung oder Tracking. Schriften, Skripte und Stylesheets kommen vom eigenen Server. Incuzio selbst setzt genau ein Cookie: das für die Anmeldung in der App. Eingebettete Medien (nach deinem Klick) und Bilder von anderen Seiten können Cookies ihrer Anbieter setzen.</p>
+          <h3>Keine Werbung, sparsame Statistik</h3>
+          <p>Die App nutzt keine Analyse-Werkzeuge, keine Werbung und kein Tracking. Die Startseite zählt Besuche mit einer selbst betriebenen Statistik ohne Cookies (siehe „Besucherstatistik“). Schriften, Skripte und Stylesheets kommen vom eigenen Server. Incuzio selbst setzt genau ein Cookie: das für die Anmeldung in der App. Eingebettete Medien (nach deinem Klick) und Bilder von anderen Seiten können Cookies ihrer Anbieter setzen.</p>
         </li>
         <li class="feature feature--blue">
           <h3>Server in Deutschland</h3>
@@ -154,9 +156,17 @@
     <section id="startseite" class="section wrap" aria-labelledby="startseite-title">
       <div class="section__head">
         <h2 id="startseite-title">Startseite incuzio.com</h2>
-        <p>Die Startseite ist eine kleine statische Seite ohne Anmeldung, ohne Formulare und ohne Cookies. Sie lädt nichts von fremden Servern; eine Sicherheitsregel für den Browser (Content Security Policy) verhindert das auch technisch. Für den Aufruf selbst gilt „Verbindungsdaten“ oben.</p>
+        <p>Die Startseite ist eine kleine statische Seite ohne Anmeldung, ohne Formulare und ohne Cookies. Außer dem Statistik-Skript von meinem eigenen Server (siehe „Besucherstatistik“) lädt sie nichts von anderen Servern; eine Sicherheitsregel für den Browser (Content Security Policy) verhindert das auch technisch. Für den Aufruf selbst gilt „Verbindungsdaten“ oben.</p>
       </div>
       <ul class="features">
+        <li class="feature feature--amber">
+          <h3>Besucherstatistik</h3>
+          <p><strong>Daten:</strong> Bei jedem Seitenaufruf meldet ein kleines Skript an meine Statistik: die aufgerufene Seite, den Seitentitel, die Seite, von der du kommst (Referrer), Bildschirmgröße und Spracheinstellung. Die Statistik ist Umami, die ich selbst unter stats.ibrahimaldemir.de betreibe, auf demselben Server bei DeinServerHost in Deutschland. Technisch bedingt kommen dort auch IP-Adresse und Browser-Kennung (User-Agent) an. Daraus ermittelt Umami Browser, Betriebssystem, Gerätetyp und Land und bildet eine Besuchskennung als nicht umkehrbaren Hash aus IP-Adresse, Browser-Kennung und dem laufenden Monat. IP-Adresse und Browser-Kennung selbst speichert Umami nicht. Es gibt keine Cookies, auf deinem Gerät wird nichts gespeichert, und es entsteht kein Profil über andere Webseiten hinweg.</p>
+          <p><strong>Zweck:</strong> Sehen, wie viele Menschen die Startseite besuchen, was sie lesen und woher sie kommen.</p>
+          <p><strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse: die Startseite mit möglichst wenigen Daten verbessern).</p>
+          <p><strong>Speicherdauer:</strong> Solange die Startseite besteht. Die Einträge enthalten weder IP-Adresse noch Namen; ich werte nur Gesamtzahlen aus.</p>
+          <p><strong>Nicht gezählt werden:</strong> Besuche mit eingeschaltetem „Do Not Track“ in deinem Browser. Auch Skript- und Werbeblocker verhindern das Zählen.</p>
+        </li>
         <li class="feature feature--blue">
           <h3>Sprachwahl</h3>
           <p><strong>Daten:</strong> Klickst du auf EN oder DE, speichert dein Browser die Wahl im lokalen Speicher (localStorage, Schlüssel <code>incuzio-lang</code>, Wert <code>en</code> oder <code>de</code>). Ohne Klick wird nichts gespeichert. Der Wert verlässt deinen Browser nie und hat keinen Bezug zu deiner Person.</p>
@@ -397,7 +407,7 @@
     <section id="speicher" class="section wrap" aria-labelledby="speicher-title">
       <div class="section__head">
         <h2 id="speicher-title">Cookies und Speicher im Browser</h2>
-        <p>Incuzio setzt keine Cookies oder Speicher für Analyse oder Werbung ein. sessionStorage, IndexedDB oder Fingerprinting nutzen Startseite und App nicht.</p>
+        <p>Incuzio setzt keine Cookies oder Speicher für Analyse oder Werbung ein; auch die Besucherstatistik der Startseite kommt ohne aus. sessionStorage und IndexedDB nutzen Startseite und App nicht.</p>
       </div>
       <ul class="features">
         <li class="feature feature--amber">
@@ -413,7 +423,7 @@
         </li>
         <li class="feature feature--green">
           <h3>Startseite</h3>
-          <p><code>incuzio-lang</code> speichert deine Sprachwahl EN/DE, nur nach einem Klick, und verlässt deinen Browser nicht. Stylesheet, Skript und Bilder hält dein Browser bis zu einer Stunde im Cache.</p>
+          <p><code>incuzio-lang</code> speichert deine Sprachwahl EN/DE, nur nach einem Klick, und verlässt deinen Browser nicht. Stylesheet, Skript und Bilder hält dein Browser bis zu einer Stunde im Cache. Das Statistik-Skript speichert nichts in deinem Browser.</p>
           <p><strong>Rechtsgrundlage:</strong> § 25 Abs. 2 Nr. 2 TDDDG.</p>
         </li>
         <li class="feature feature--pink">
