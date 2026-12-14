@@ -21,8 +21,6 @@ COPY server ./server
 COPY shared ./shared
 # Texte aller Sprachen (der Server liest sie beim Start, die App hat sie schon im Bündel)
 COPY locales ./locales
-# Startseite (nur aktiv mit HOMEPAGE_HOSTS)
-COPY site ./site
 
 # Datenbank und Uploads liegen in /data – dort ein dauerhaftes Volume einhängen
 RUN mkdir -p /data && chown -R node:node /data /app

@@ -23,7 +23,6 @@ import { flushAllItems, setActivityNotifier } from './activity.ts';
 import { DATA_DIR, DB_FILE } from './db.ts';
 import { backfillTaskDates } from './task-history.ts';
 import { ENDPOINTS, INTERNAL } from './api-catalog.ts';
-import { homepageFromEnv } from './homepage.ts';
 import { langMiddleware } from './i18n.ts';
 import { invalidLegalVars } from './legal.ts';
 
@@ -43,9 +42,6 @@ app.use((_req, res, next) => {
 app.get('/healthz', (_req, res) => {
   res.type('text/plain').send('ok');
 });
-
-// Startseite (z. B. incuzio.com): nur aktiv, wenn HOMEPAGE_HOSTS gesetzt ist; andere Pfade dort leiten zu APP_URL um
-app.use(homepageFromEnv());
 
 // Sprache jeder Anfrage (X-Lang → ?lang= → Accept-Language → 'en') als req.lang – für tr() in allen Routen danach
 app.use(langMiddleware);

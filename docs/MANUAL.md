@@ -978,14 +978,12 @@ The **knowledge graph** stores nothing; it is built from items and arrows on eve
 | `MAX_UPLOAD_MB` | 200 | Maximum size per upload |
 | `PUBLIC_URL` | automatic | public address for links in Discord and API responses |
 | `PRIVACY_URL` | empty (no link) | optional: address of the privacy policy (only `http`/`https`, otherwise ignored with a warning at startup). The app links to it on sign-in, sign-up, invitation, in the user menu and on the placeholder of embeds |
-| `IMPRINT_URL` | empty (no link) | optional: address of the legal notice (imprint) (only `http`/`https`). Appears next to the privacy link on sign-in, invitation and in the user menu. With `HOMEPAGE_HOSTS`, `/imprint` and `/impressum` on the homepage also redirect there (without `IMPRINT_URL`: 404) |
+| `IMPRINT_URL` | empty (no link) | optional: address of the legal notice (imprint) (only `http`/`https`). Appears next to the privacy link on sign-in, invitation and in the user menu. |
 | `ANTHROPIC_API_KEY` | – | Claude key for all teams (a team key takes precedence) |
 | `SECRET_KEY` | – | Secret for the encryption; otherwise `secret.key` in the data folder |
 | `GITHUB_APP_…`, `GITHUB_WEBHOOK_SECRET` | – | GitHub connection (six values, optional) – see [GITHUB-SETUP.md](GITHUB-SETUP.md) |
 | `GITHUB_MAX_REPOS` | 12 | optional: the maximum number of repos that can belong to a project (section 31) |
 | `CODEMAP_BUILD_SLOTS` | 2 | optional: how many code maps the server scans at the same time; more have to wait |
-| `HOMEPAGE_HOSTS` | empty (off) | optional: host names, separated by commas, that show the homepage from `site/` instead of the app (e.g. `incuzio.com,www.incuzio.com`). There, `/privacy` and `/datenschutz` show the privacy policy; `/imprint` and `/impressum` lead to `IMPRINT_URL`. Usually not needed for your own server |
-| `APP_URL` | empty | only with `HOMEPAGE_HOSTS`: where all other paths of these host names redirect to, e.g. `https://app.incuzio.com`. If it is not set, they respond with 404 |
 | `NODE_ENV` | – | `production` in the container |
 
 Local development: `npm install`, `npm run dev` (http://localhost:4700). Checks: `npm run typecheck`, `npm test`.

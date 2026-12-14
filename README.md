@@ -348,10 +348,8 @@ Some names did change, so check your agent setup:
 | `GITHUB_APP_ID`, `GITHUB_APP_SLUG`, `GITHUB_APP_PRIVATE_KEY`, `GITHUB_APP_CLIENT_ID`, `GITHUB_APP_CLIENT_SECRET`, `GITHUB_WEBHOOK_SECRET` | – | Optional: the GitHub App for the code map and branches. Setup: [docs/GITHUB-SETUP.md](docs/GITHUB-SETUP.md) |
 | `GITHUB_MAX_REPOS` | `12` | Optional: how many repositories can belong to one project |
 | `CODEMAP_BUILD_SLOTS` | `2` | Optional: how many code maps the server reads in at the same time; the others wait |
-| `HOMEPAGE_HOSTS` | empty (off) | Optional, comma-separated host names that show the static homepage from `site/` instead of the app, e.g. `incuzio.com,www.incuzio.com`. There, `/privacy` and `/datenschutz` show the privacy policy, and `/imprint` and `/impressum` redirect to `IMPRINT_URL` (404 if it is not set). Most self-hosted servers don't need this |
-| `APP_URL` | empty | Only with `HOMEPAGE_HOSTS`: where all other paths on those hosts are redirected, e.g. `https://app.incuzio.com`. Without it, those paths answer 404 |
 | `PRIVACY_URL` | empty | Optional: http(s) address of your privacy policy. If set, the app links it on the sign-in, registration and invite pages, in the account menu and on the placeholder of embedded media. Self-hosters enter their own page |
-| `IMPRINT_URL` | empty | Optional: http(s) address of your legal notice (imprint), linked on the sign-in, registration and invite pages and in the account menu. With `HOMEPAGE_HOSTS`, `/imprint` and `/impressum` on the homepage redirect there too. Self-hosters enter their own page |
+| `IMPRINT_URL` | empty | Optional: http(s) address of your legal notice (imprint), linked on the sign-in, registration and invite pages and in the account menu. Self-hosters enter their own page |
 
 See also [`.env.example`](.env.example).
 
@@ -440,7 +438,6 @@ src/            React app (Vite)
   pages/        Sign-in, teams, boards, tasks, code, decisions, knowledge graph, reports, settings
   styles/       Design tokens and styles
 locales/        All texts of app and server, one folder per language (en, de, tr), see docs/I18N.md
-site/           Static homepage and privacy policy (incuzio.com), served only when HOMEPAGE_HOSTS is set
 tests/          Tests (node --test)
 scripts/        Generators for API.md and MCP.md, local GitHub stand-in for development
 claude-plugin/  Claude Code plugin
