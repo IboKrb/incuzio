@@ -5,6 +5,7 @@
 [![License: PolyForm NC 1.0.0](https://img.shields.io/badge/license-PolyForm%20NC%201.0.0-blue)](LICENSE)
 [![Node >= 24](https://img.shields.io/badge/node-%3E%3D%2024-339933)](https://nodejs.org/)
 [![mcptry](https://mcptry.com/badge/io.github.IboKrb/incuzio)](https://mcptry.com/servers/io.github.IboKrb/incuzio)
+[![Incuzio — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/io-github-ibokrb-incuzio?utm_source=badge)
 
 [Website](https://incuzio.com) · [Hosted (invite only)](https://app.incuzio.com) · [Docs](docs/README.md)
 
