@@ -14,6 +14,7 @@ import { UPLOAD_DIR } from './db.ts';
 import { HttpError, HUES, originOf } from './routes.ts';
 import { aiActorName, challengeHeader, personalAccess } from './oauth.ts';
 import { rememberOrigin } from './activity.ts';
+import { rateLimit } from './auth.ts';
 import { runTool, toolSpec } from './ai-tools.ts';
 import type { ToolOut } from './ai-tools.ts';
 import { tr } from './i18n.ts';
@@ -445,13 +446,13 @@ function discoveryServer(profile: McpProfile = 'full'): McpServer {
 // ───────── HTTP ─────────
 
 const PUBLIC_DISCOVERY_METHODS = new Set(['tools/list']);
+/** Ohne Schlüssel: höchstens so viele Katalog-Abrufe pro Minute und Adresse (eine Antwort ist rund 75 KB groß). */
+export const DISCOVERY_PER_MINUTE = 30;
+/** Nur eine einzelne tools/list-Nachricht. Ein Stapel (Array) zählt nicht, sonst vervielfacht eine kleine Anfrage die Antwort. */
 function isPublicDiscovery(req: Request): boolean {
   if (req.method !== 'POST' || req.headers.authorization) return false;
-  const body = req.body;
-  const messages = Array.isArray(body) ? body : body && typeof body === 'object' ? [body] : [];
-  return messages.length > 0 && messages.every(
-    (m) => m && typeof m === 'object' && typeof (m as { method?: unknown }).method === 'string' && PUBLIC_DISCOVERY_METHODS.has((m as { method: string }).method),
-  );
+  const m = req.body as { method?: unknown } | null | undefined;
+  return !!m && typeof m === 'object' && !Array.isArray(m) && typeof m.method === 'string' && PUBLIC_DISCOVERY_METHODS.has(m.method);
 }
 
 const handler = createMcpHandler(
@@ -491,6 +492,11 @@ mcp.use((req, res, next) => {
   const profile = parseMcpProfile(req.query.profile);
   // Rein lesendes tools/list ohne Token erlauben (nur Katalog, null Projektdaten); initialize bleibt hinter 401 für automatisches OAuth 2.1
   if (isPublicDiscovery(req)) {
+    if (!rateLimit(`mcp-discovery:${req.ip}`, DISCOVERY_PER_MINUTE, 60_000)) {
+      res.setHeader('Retry-After', '60');
+      rpcError(res, 429, -32000, tr(req.lang, 'api:errors.rateLimit', { max: DISCOVERY_PER_MINUTE }));
+      return;
+    }
     (req as Request & { auth?: unknown }).auth = { token: 'discovery', clientId: 'public-discovery', scopes: [], extra: { discovery: true, profile } };
     next();
     return;

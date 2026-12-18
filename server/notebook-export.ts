@@ -20,11 +20,15 @@ export const NOTEBOOK_EXPORT_MIME: Record<NotebookExportFormat, string> = {
 
 const pageTitle = (p: { title: string }, lang: string) => p.title.trim() || tr(lang, 'server-content:notebook.untitled');
 
-/** Entfernt Inline-Markdown für saubere PDF-Ausgabe und behält Link-Texte sowie Wiki-Namen lesbar. */
-function inlinePlain(s: string): string {
+/**
+ * Entfernt Inline-Markdown für saubere PDF-Ausgabe und behält Link-Texte sowie Wiki-Namen lesbar.
+ * Die Klammer-Muster schließen „[“ bzw. „(“ im Inneren aus: Sonst prüft die Suche bei vielen „[[“ ohne Abschluss
+ * jede Stelle bis zum Textende (quadratisch, 60.000 Zeichen hielten den Server 7 s fest).
+ */
+export function inlinePlain(s: string): string {
   return s
-    .replace(/\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g, (_m, target, label) => (label || target).trim())
-    .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
+    .replace(/\[\[([^\][|]+)(?:\|([^\][]+))?\]\]/g, (_m, target, label) => (label || target).trim())
+    .replace(/\[([^\][]+)\]\(([^()]+)\)/g, '$1')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/__([^_]+)__/g, '$1')
     .replace(/~~([^~]+)~~/g, '$1')

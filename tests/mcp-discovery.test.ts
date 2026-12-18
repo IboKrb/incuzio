@@ -13,6 +13,7 @@ const { langMiddleware } = await import('../server/i18n.ts');
 const { mcp } = await import('../server/mcp.ts');
 
 const app = express();
+app.set('trust proxy', 1); // wie in server/index.ts
 app.use(langMiddleware);
 app.use('/mcp', mcp);
 const server = http.createServer(app);
@@ -106,4 +107,22 @@ test('standalone tools/list ohne Token liefert vollständigen, vollständig besc
   assert.equal(planRes.status, 200);
   const planTools = parseRpcPayload(planRes.text).result.tools as any[];
   assert.equal(planTools.length, 36);
+});
+
+test('ohne Token: kein Stapel aus tools/list und höchstens DISCOVERY_PER_MINUTE Abrufe pro Minute', async () => {
+  const { DISCOVERY_PER_MINUTE } = await import('../server/mcp.ts');
+  // Ein Stapel vervielfacht die Antwort – er braucht wie jeder andere Aufruf eine Anmeldung
+  const batch = await postMcp(Array.from({ length: 5 }, (_, i) => ({ jsonrpc: '2.0', id: 100 + i, method: 'tools/list', params: {} })));
+  assert.equal(batch.status, 401);
+  assert.match(batch.headers.get('www-authenticate') ?? '', /resource_metadata=/);
+
+  // Eigene Adresse für diesen Test, damit die Abrufe aus dem Test davor nicht mitzählen
+  const from = { 'X-Forwarded-For': '203.0.113.9' };
+  const statuses: number[] = [];
+  for (let i = 0; i <= DISCOVERY_PER_MINUTE; i++) statuses.push((await postMcp({ jsonrpc: '2.0', id: 200 + i, method: 'tools/list', params: {} }, '', from)).status);
+  assert.deepEqual(statuses.slice(0, DISCOVERY_PER_MINUTE), Array(DISCOVERY_PER_MINUTE).fill(200));
+  const limited = await postMcp({ jsonrpc: '2.0', id: 999, method: 'tools/list', params: {} }, '', from);
+  assert.equal(limited.status, 429);
+  assert.equal(limited.headers.get('retry-after'), '60');
+  assert.match(parseRpcPayload(limited.text).error.message, /30/);
 });

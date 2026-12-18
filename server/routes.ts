@@ -131,7 +131,6 @@ api.use((req, _res, next) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') {
     if (!sameOrigin(req.headers.origin, host)) fail(403, 'server-errors:common.invalidOrigin');
   }
-  if (host) rememberOrigin(req.protocol + '://' + host);
   next();
 });
 
@@ -139,6 +138,9 @@ export function auth(req: Request, res: Response, next: NextFunction) {
   const user = userFromCookies(req.headers.cookie);
   if (!user) fail(401, 'server-errors:common.notSignedIn');
   res.locals.user = user;
+  // Adresse für Links (ohne PUBLIC_URL) nur von angemeldeten Personen merken – sonst könnte jeder sie mit einem falschen Host verbiegen
+  const host = (req.headers['x-forwarded-host'] as string | undefined) || req.headers.host;
+  if (host) rememberOrigin(req.protocol + '://' + host);
   next();
 }
 

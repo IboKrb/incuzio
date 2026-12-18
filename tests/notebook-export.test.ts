@@ -141,3 +141,17 @@ test('Einzelne Seite und ganzes Notizbuch als Markdown und PDF exportieren (inkl
   assert.equal((await fremd('GET', `/pages/${p1Id}/export?format=md`)).status, 404);
   assert.equal((await fremd('GET', `/boards/${boardId}/pages/export?format=pdf`)).status, 404);
 });
+
+test('inlinePlain bleibt bei vielen offenen Klammern schnell (kein Ausbremsen des Servers)', async () => {
+  const { inlinePlain } = await import('../server/notebook-export.ts');
+  // Gewöhnliche Fälle bleiben gleich
+  assert.equal(inlinePlain('Siehe [[Plan|den Plan]] und [Doku](https://x.test/a) mit **fett**'), 'Siehe den Plan und Doku mit fett');
+  assert.equal(inlinePlain('[[Startseite]]'), 'Startseite');
+  // Böswillige Eingaben: früher quadratisch (60.000 Zeichen „[[“ = 7 s)
+  for (const evil of ['[['.repeat(50_000), '['.repeat(100_000), '[a]('.repeat(25_000), '[[a|'.repeat(25_000)]) {
+    const t0 = performance.now();
+    inlinePlain(evil);
+    const ms = performance.now() - t0;
+    assert.ok(ms < 500, `${evil.slice(0, 4)}… brauchte ${Math.round(ms)} ms`);
+  }
+});

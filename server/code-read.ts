@@ -1065,7 +1065,7 @@ const MD_IN = 2000;
 const plainMd = (s: string) => s
   .slice(0, MD_IN)
   .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
-  .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+  .replace(/\[([^\][]+)\]\([^()]*\)/g, '$1') // ohne „[“/„(“ im Inneren, sonst quadratisch bei vielen „[“
   .replace(/<[^>]+>/g, ' ')
   .replace(/(\*\*|__)(.+?)\1/g, '$2')
   .replace(/(^|[\s(])[*_]([^*_\s][^*_]*)[*_](?=[\s).,;:!?]|$)/g, '$1$2')
